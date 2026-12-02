@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>页面不存在 — BOSS智能筛选</title>
+<meta name="description" content="你访问的页面不存在或已移动。回到 BOSS智能筛选 官网继续下载与了解。">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<style>
+:root{
+  --bg:#fbfbfc;--panel:#fff;--line:rgba(15,18,30,.09);--line2:rgba(15,18,30,.18);
+  --tx:#16181d;--tx2:#565b6b;--tx3:#6b7280;
+  --ac:#2f6bf0;--ac-deep:#1f56d6;--ac-soft:#eef3fe;--ac-line:rgba(47,107,240,.35);
+  --sh-md:0 12px 32px -12px rgba(16,24,40,.14);--gridln:rgba(15,18,30,.035);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;line-height:1.6;display:flex;flex-direction:column;position:relative;overflow:hidden}
+body::before{content:"";position:fixed;inset:-20% -10% auto;height:520px;pointer-events:none;background:radial-gradient(560px 280px at 50% 12%,rgba(47,107,240,.11),transparent 68%);animation:breathe 7s ease-in-out infinite}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(var(--gridln) 1px,transparent 1px) 0 0/100% 56px;mask-image:linear-gradient(#000 20%,transparent 78%);-webkit-mask-image:linear-gradient(#000 20%,transparent 78%)}
+@keyframes breathe{0%,100%{opacity:.75;transform:scale(1)}50%{opacity:1;transform:scale(1.05)}}
+main{position:relative;z-index:1;flex:1;display:flex;align-items:center;justify-content:center;padding:40px 24px}
+.card{width:min(560px,100%);background:var(--panel);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh-md);padding:38px 34px 30px;text-align:center;position:relative}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:conic-gradient(from 0deg,transparent 0deg 210deg,rgba(47,107,240,.45) 265deg,rgba(122,165,247,.9) 310deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:.8}
+.brand{display:inline-flex;align-items:center;gap:9px;font-size:14px;font-weight:650;color:var(--tx2)}
+.brand svg{width:24px;height:24px;display:block}
+.code{font-size:clamp(64px,16vw,104px);font-weight:750;letter-spacing:-.05em;line-height:1;margin:22px 0 6px;background:linear-gradient(120deg,var(--ac) 25%,#7aa5f7 55%,var(--ac) 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;animation:shine 6s linear infinite}
+@keyframes shine{from{background-position:110% 0}to{background-position:-110% 0}}
+h1{font-size:21px;font-weight:700;letter-spacing:-.02em;margin-top:6px}
+p{color:var(--tx2);font-size:14px;margin-top:10px}
+.cta{display:flex;gap:12px;justify-content:center;margin-top:26px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:12px;padding:12px 22px;font-size:14.5px;font-weight:600;transition:transform .16s,box-shadow .16s,border-color .16s,background .16s}
+.btn-p{background:var(--ac);color:#fff;box-shadow:0 1px 2px rgba(31,86,214,.35),0 12px 28px -10px rgba(47,107,240,.45)}
+.btn-p:hover{transform:translateY(-2px);background:var(--ac-deep)}
+.btn-s{border:1px solid var(--line2);color:var(--tx);background:var(--panel)}
+.btn-s:hover{border-color:var(--tx3);transform:translateY(-2px)}
+.tips{margin-top:24px;padding-top:18px;border-top:1px dashed var(--line);font-size:12.5px;color:var(--tx3);line-height:1.8}
+.tips a{color:var(--ac)}
+footer{position:relative;z-index:1;text-align:center;padding:18px 20px 26px;font-size:12px;color:var(--tx3)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.code{-webkit-text-fill-color:var(--ac);color:var(--ac);background:none}}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#0e1014;--panel:#161a21;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--tx:#e9ebf1;--tx2:#a8aebc;--tx3:#8a91a1;--ac:#4f8cf0;--ac-deep:#3a76dd;--ac-soft:rgba(79,140,240,.14);--ac-line:rgba(79,140,240,.45);--sh-md:0 12px 32px -12px rgba(0,0,0,.6);--gridln:rgba(255,255,255,.05)}
+  .code{background:linear-gradient(120deg,#6ea0f5 25%,#9db6f0 55%,#6ea0f5 85%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <span class="brand">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BOSS智能筛选
+    </span>
+    <div class="code">404</div>
+    <h1>这个页面不存在</h1>
+    <p>链接可能已失效或地址写错了。可以回到首页看看最新版本，或直接下载应用。</p>
+    <div class="cta">
+      <a class="btn btn-p" href="/">返回首页<span>→</span></a>
+      <a class="btn btn-s" href="/#download">下载应用</a>
+    </div>
+    <div class="tips">
+      最新版本与安装包：<a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">GitHub Releases</a><br>
+      问题反馈：<a href="mailto:a1207379244@163.com">a1207379244@163.com</a>
+    </div>
+  </div>
+</main>
+<footer>© 2026 BOSS智能筛选 · 独立工具，与 BOSS 直聘官方无关联</footer>
+</body>
+</html>

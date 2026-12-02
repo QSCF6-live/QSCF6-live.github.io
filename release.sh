@@ -97,7 +97,7 @@ fi
 # ---------- 4. 页面版本号替换 ----------
 echo "== 更新页面版本号 → $VER =="
 python3 - "$PAGE" "$README" "$VER" "$TODAY" "$SUFFIX" <<'PYEOF'
-import re, sys
+import re, os, sys
 page, readme, ver, today = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
 TAG_SUFFIX = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] else "通用版"
 src = open(page, encoding="utf-8").read()
@@ -118,6 +118,15 @@ if md is not None:
     md, m3 = re.subn(r'\*\*v[\d.]+ [^*]+\*\*', f'**v{ver} {TAG_SUFFIX}**', md)
     open(readme, "w", encoding="utf-8").write(md)
     print(f"  readme versions:{m1} assets:{m2} heading:{m3}")
+sitemap = os.path.join(os.path.dirname(page), 'sitemap.xml')
+try:
+    sm = open(sitemap, encoding="utf-8").read()
+except FileNotFoundError:
+    sm = None
+if sm is not None:
+    sm, s1 = re.subn(r'<lastmod>[\d-]+</lastmod>', f'<lastmod>{today}</lastmod>', sm)
+    open(sitemap, "w", encoding="utf-8").write(sm)
+    print(f"  sitemap lastmod:{s1}")
 PYEOF
 
 # ---------- 5. 提交 + 推送 ----------

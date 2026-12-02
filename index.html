@@ -521,8 +521,9 @@ render();window.addEventListener('resize',moveThumb);
   (function(){
     const cv=document.getElementById('fx');if(!cv||!cv.getContext)return;
     const ctx=cv.getContext('2d'),mqDark=window.matchMedia('(prefers-color-scheme: dark)'),dpr=Math.min(2,window.devicePixelRatio||1);
-    let W=0,H=0,cols=0,rows=0,pts=[],RGB='47,107,240',raf=0,lastFrame=0;const SP=46,R=132,LINK=112,mouse={x:-999,y:-999,on:false},ripples=[];
+    let W=0,H=0,cols=0,rows=0,pts=[],RGB='47,107,240',raf=0,lastFrame=0,lastAct=0;const SP=46,R=132,LINK=112,mouse={x:-999,y:-999,on:false},ripples=[];
     function palette(){RGB=mqDark.matches?'104,158,248':'47,107,240'}palette();
+    function tNow(){return performance.now()}
     function build(){cols=Math.ceil(W/SP)+1;rows=Math.ceil(H/SP)+1;pts=new Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const bx=i*SP+(j%2?SP/2:0),by=j*SP;pts[j*cols+i]={bx,by,x:bx,y:by}}}
     function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=Math.max(1,Math.floor(W*dpr));cv.height=Math.max(1,Math.floor(H*dpr));cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);build();if(reduce)draw(0)}
     function link(a,b){const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);if(d>LINK)return;ctx.strokeStyle='rgba('+RGB+','+(0.11*(1-d/LINK)).toFixed(3)+')';ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.stroke()}
@@ -537,14 +538,17 @@ render();window.addEventListener('resize',moveThumb);
       for(let i=0;i<pts.length;i++){const p=pts[i];let near=0;if(mouse.on){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<R)near=1-d/R}ctx.fillStyle='rgba('+RGB+','+(0.15+near*0.72).toFixed(3)+')';ctx.beginPath();ctx.arc(p.x,p.y,1.1+near*1.8,0,6.2832);ctx.fill()}
       if(mouse.on){const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,270);g.addColorStop(0,'rgba('+RGB+',0.15)');g.addColorStop(1,'rgba('+RGB+',0)');ctx.fillStyle=g;ctx.fillRect(mouse.x-270,mouse.y-270,540,540)}
     }
-    function frame(t){raf=requestAnimationFrame(frame);if(t-lastFrame<33)return;lastFrame=t;try{draw(t)}catch(e){}}
+    /* 帧率策略：交互时 30fps，静止 4 秒后降到 ~11fps；页面隐藏时完全停 */
+    function frame(t){raf=requestAnimationFrame(frame);const gap=(t-lastAct>4000)?90:33;if(t-lastFrame<gap)return;lastFrame=t;try{draw(t)}catch(e){}}
     function start(){if(!raf&&!reduce)raf=requestAnimationFrame(frame)}
     function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
-    window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true},{passive:true});window.addEventListener('pointerleave',()=>mouse.on=false);document.addEventListener('mouseleave',()=>mouse.on=false);
-    window.addEventListener('pointerdown',e=>{if(reduce)return;ripples.push({x:e.clientX,y:e.clientY,t0:performance.now(),r:0,a:1});if(ripples.length>4)ripples.shift()});
-    window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+    window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;lastAct=tNow()},{passive:true});window.addEventListener('pointerleave',()=>mouse.on=false);document.addEventListener('mouseleave',()=>mouse.on=false);
+    window.addEventListener('pointerdown',e=>{lastAct=tNow();if(reduce)return;ripples.push({x:e.clientX,y:e.clientY,t0:performance.now(),r:0,a:1});if(ripples.length>4)ripples.shift()});
+    window.addEventListener('scroll',()=>{lastAct=tNow()},{passive:true});
+    window.addEventListener('keydown',()=>{lastAct=tNow()});
+    window.addEventListener('resize',resize);document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else{lastAct=tNow();start()}});
     const onScheme=()=>{palette();if(reduce)draw(0)};if(mqDark.addEventListener)mqDark.addEventListener('change',onScheme);else if(mqDark.addListener)mqDark.addListener(onScheme);
-    resize();start();
+    resize();lastAct=tNow();start();
   })();
 
   const groups=[].slice.call(document.querySelectorAll('.stats,.caps,.flow,.faq,.shots'));
