@@ -17,10 +17,14 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.4/BOSS.1.0.4-arm64.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.4/BOSS.1.0.4-arm64-mac.zip) | 仅支持 Apple Silicon（M 系列） |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.4/BOSS.1.0.4-win64.exe) | 64 位，支持 Windows 10 / 11 |
+| macOS | [DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.5/BOSS.1.0.5-arm64.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.5/BOSS.1.0.5-arm64-mac.zip) | 仅支持 Apple Silicon（M 系列） |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.5/BOSS.1.0.5-win64.exe) | 64 位，支持 Windows 10 / 11 |
 
-最新版本：**v1.0.4 安全修复版**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.0.5 体验版**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+
+## 3 天免费体验
+
+装好后打开程序的「授权」页，点「免费领取 3 天体验」即可 —— **不用注册、不用手机号**，自动领取一个绑定本机的体验码。领取时需要联网一次，之后全程离线可用。一台电脑只能领一次。
 
 ## 使用前说明
 
