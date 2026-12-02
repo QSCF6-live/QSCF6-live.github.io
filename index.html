@@ -120,6 +120,18 @@ section{padding:76px 0;scroll-margin-top:78px}
 .shot figcaption{padding:13px 19px;font-size:12.8px;color:var(--tx2);border-top:1px solid var(--line);min-height:58px;display:flex;align-items:flex-start}
 .shot figcaption b{color:var(--tx);font-weight:600;flex:none;white-space:nowrap;margin-right:2px}
 .mock-tag{flex:none;align-self:flex-start;margin-left:auto;font-size:10.5px;line-height:1.5;color:var(--tx3);border:1px solid var(--line);background:var(--tipsbg);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.demo-shot{position:relative;margin:0;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-md);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
+.demo-shot:hover{transform:translateY(-3px);border-color:var(--ac-line);box-shadow:0 18px 44px -14px rgba(16,24,40,.18)}
+.demo-shot::after{content:"";position:absolute;inset:10px;border-radius:10px;pointer-events:none;opacity:.42;transition:opacity .25s;background:linear-gradient(var(--ac),var(--ac)) left top/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) left top/1px 17px no-repeat,linear-gradient(var(--ac),var(--ac)) right top/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) right top/1px 17px no-repeat,linear-gradient(var(--ac),var(--ac)) left bottom/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) left bottom/1px 17px no-repeat,linear-gradient(var(--ac),var(--ac)) right bottom/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) right bottom/1px 17px no-repeat}
+.demo-shot:hover::after{opacity:.95}
+.demo-bar{display:flex;align-items:center;gap:10px;padding:11px 15px;border-bottom:1px solid var(--line);background:var(--tipsbg);font-size:12.5px;color:var(--tx2)}
+.demo-dots{display:flex;gap:6px;flex:none}
+.demo-dots i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line3)}
+.demo-title{font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
+.demo-shot picture{display:block;margin:0}
+.demo-shot img{display:block;width:100%;height:auto;background:#0e1014}
+.demo-shot figcaption{padding:13px 19px;font-size:12.8px;color:var(--tx2);border-top:1px solid var(--line);display:flex;align-items:flex-start}
+.demo-shot figcaption b{color:var(--tx);font-weight:600;flex:none;white-space:nowrap;margin-right:2px}
 
 /* capabilities */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
@@ -316,6 +328,7 @@ body.modal-open{overflow:hidden}
     <div class="nav-r" id="nav-links">
       <a href="#capabilities">能力</a>
       <a href="#showcase">界面</a>
+      <a href="#demo">演示</a>
       <a href="#download">下载</a>
       <a href="#support">常见问题</a>
       <a class="nav-cta" href="#download">获取应用</a>
@@ -378,6 +391,20 @@ body.modal-open{overflow:hidden}
         <figcaption><b>过程流</b> · 每一步都有结论、依据和耗时<span class="mock-tag">界面示意</span></figcaption>
       </figure>
     </div>
+  </div>
+</section>
+
+<section id="demo">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="kicker">Live Demo</div><h2>真实录屏，不是效果图</h2><p>下面这段是程序实际运行的画面：消息、推荐人、搜索条件与设置页，未做后期特效，也未替换任何界面内容。</p></div>
+    <figure class="demo-shot rv">
+      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 · 实际运行录屏</span><span class="mock-tag">录屏实拍</span></div>
+      <picture>
+        <source media="(max-width: 720px)" srcset="assets/demo-520.gif">
+        <img src="assets/demo-800.gif" width="800" height="439" alt="BOSS智能筛选 程序实际运行录屏，依次经过消息、推荐人、搜索条件与设置页" loading="lazy" decoding="async">
+      </picture>
+      <figcaption><b>15 秒实拍</b> · 从消息到推荐人、搜索条件与设置，全程无后期处理<span class="mock-tag">录屏实拍</span></figcaption>
+    </figure>
   </div>
 </section>
 
