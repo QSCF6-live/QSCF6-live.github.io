@@ -5,12 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>BOSS智能筛选 — AI 招聘筛选助手</title>
 <meta name="description" content="BOSS 直聘智能筛选助手：条件可解释、数字可核对、过程可追溯。本地运行，密钥只存在本机。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://qscf6-live.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOSS智能筛选">
+<meta property="og:title" content="BOSS智能筛选 — 每一句话都有据可查">
+<meta property="og:description" content="条件可解释、数字可核对、过程可追溯的 AI 招聘筛选助手。支持 macOS 与 Windows，密钥只保存在本机。">
+<meta property="og:url" content="https://qscf6-live.github.io/">
+<meta property="og:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="BOSS智能筛选 — 每一句话都有据可查">
+<meta name="twitter:description" content="条件可解释、数字可核对、过程可追溯的 AI 招聘筛选助手。">
+<meta name="twitter:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"条件可解释、数字可核对、过程可追溯的 AI 招聘筛选助手。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.0.4","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+</script>
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 <style>
 @property --edge-angle{syntax:"<angle>";initial-value:0deg;inherits:false}
 :root{
   --bg:#fbfbfc;--panel:#fff;--line:rgba(15,18,30,.09);--line2:rgba(15,18,30,.18);--line3:rgba(15,18,30,.28);
-  --tx:#16181d;--tx2:#565b6b;--tx3:#8a8f9e;
+  --tx:#16181d;--tx2:#565b6b;--tx3:#6b7280;
   --ac:#2f6bf0;--ac-deep:#1f56d6;--ac-soft:#eef3fe;--ac-line:rgba(47,107,240,.35);
   --sh-sm:0 1px 2px rgba(16,24,40,.05);--sh-md:0 12px 32px -12px rgba(16,24,40,.14);
   --navbg:rgba(251,251,252,.82);--gridln:rgba(15,18,30,.035);--dimbg:rgba(15,18,30,.08);
@@ -24,6 +42,8 @@ a{color:inherit;text-decoration:none}
 button{font:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 28px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--ac);outline-offset:3px;border-radius:7px}
+.skip-link{position:fixed;left:16px;top:-60px;z-index:100;background:var(--ac);color:#fff;padding:10px 15px;border-radius:10px;font-size:13px;transition:top .2s}
+.skip-link:focus{top:12px}
 
 /* navigation */
 nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--navbg);border-bottom:1px solid var(--line)}
@@ -37,7 +57,7 @@ nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop
 .nav-r a.on::after{content:"";position:absolute;left:50%;bottom:-9px;width:16px;height:2px;border-radius:2px;background:var(--ac);transform:translateX(-50%)}
 .nav-cta{background:var(--ac);color:#fff;font-weight:600;font-size:13px;padding:7px 16px;border-radius:9px;transition:transform .15s,opacity .15s}
 .nav-cta:hover{transform:translateY(-1px);opacity:.9}
-.nav-toggle{display:none;width:36px;height:36px;border:1px solid var(--line);border-radius:10px;background:var(--panel);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
+.nav-toggle{display:none;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;background:var(--panel);align-items:center;justify-content:center;flex-direction:column;gap:5px;cursor:pointer}
 .nav-toggle span{display:block;width:16px;height:1.5px;border-radius:2px;background:var(--tx2);transition:transform .2s,opacity .2s}
 .nav-toggle[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}
 .nav-toggle[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}
@@ -68,7 +88,7 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--ac) 30%,#7aa5f7 
 
 /* trust rail */
 .trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.66);box-shadow:var(--sh-sm);overflow:hidden}
-.trust-item{display:flex;align-items:center;gap:13px;padding:17px 20px;position:relative}
+.trust-item{display:flex;align-items:center;gap:13px;padding:17px 22px;position:relative;min-width:0}
 .trust-item+.trust-item{border-left:1px solid var(--line)}
 .trust-item svg{width:20px;height:20px;stroke:var(--ac);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .trust-item b{display:block;font-size:13.5px;font-weight:600}
@@ -83,7 +103,7 @@ section{padding:76px 0;scroll-margin-top:78px}
 
 /* animated gradient border */
 .edge{position:relative;isolation:isolate}
-.edge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--edge-angle),transparent 0deg 205deg,rgba(47,107,240,.42) 258deg,rgba(122,165,247,.92) 305deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.72;transition:opacity .3s;z-index:3}
+.edge::before{content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;background:conic-gradient(from var(--edge-angle,0deg),transparent 0deg 205deg,rgba(47,107,240,.42) 258deg,rgba(122,165,247,.92) 305deg,transparent 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.72;transition:opacity .3s;z-index:3}
 .edge:hover::before{opacity:1;animation:edge-spin 5s linear infinite}
 .edge::after{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(47,107,240,.10),transparent 66%);opacity:0;transition:opacity .3s;pointer-events:none;z-index:0}
 .edge:hover::after{opacity:1}
@@ -99,6 +119,7 @@ section{padding:76px 0;scroll-margin-top:78px}
 .shot svg{display:block;width:100%;height:auto}
 .shot figcaption{padding:13px 19px;font-size:12.8px;color:var(--tx2);border-top:1px solid var(--line);min-height:58px;display:flex;align-items:flex-start}
 .shot figcaption b{color:var(--tx);font-weight:600;flex:none;white-space:nowrap;margin-right:2px}
+.mock-tag{flex:none;align-self:flex-start;margin-left:auto;font-size:10.5px;line-height:1.5;color:var(--tx3);border:1px solid var(--line);background:var(--tipsbg);padding:2px 7px;border-radius:999px;white-space:nowrap}
 
 /* capabilities */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
@@ -163,10 +184,11 @@ a.dl-main:hover::after{transform:translateX(130%)}
 .faq{display:grid;gap:9px}
 .qa{background:var(--panel);border:1px solid var(--line);border-radius:13px;overflow:hidden;transition:border-color .22s,box-shadow .22s}
 .qa.open{border-color:var(--ac-line);box-shadow:var(--sh-sm)}
-.qa h4{font-size:15.5px;font-weight:600;padding:15px 47px 15px 18px;cursor:pointer;position:relative;list-style:none;letter-spacing:-.01em}
-.qa h4::-webkit-details-marker{display:none}
-.qa h4::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:400;color:var(--ac);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
-.qa.open h4::after{transform:translateY(-50%) rotate(45deg)}
+.qa h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.qa h3 button{all:unset;box-sizing:border-box;display:block;width:100%;padding:15px 47px 15px 18px;cursor:pointer;position:relative;border-radius:inherit}
+.qa h3 button:focus-visible{outline:2px solid var(--ac);outline-offset:-3px}
+.qa h3 button::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:400;color:var(--ac);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.qa.open h3 button::after{transform:translateY(-50%) rotate(45deg)}
 .qa .ans{max-height:0;overflow:hidden;transition:max-height .36s cubic-bezier(.22,.61,.36,1)}
 .qa .ans p{padding:0 18px 16px;font-size:13px;color:var(--tx2);line-height:1.82}
 .qa .ans p b{color:var(--tx);font-weight:600}
@@ -179,7 +201,7 @@ a.dl-main:hover::after{transform:translateX(130%)}
 .contact-row .v{font-size:13px;color:var(--tx);font-weight:600;word-break:break-all;text-align:right}
 .contact-row .v a{color:var(--ac)}
 .contact-row .v a:hover{text-decoration:underline}
-.copy-btn{border:1px solid var(--line2);background:var(--tipsbg);color:var(--tx2);font-size:11.5px;padding:4px 9px;border-radius:7px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;flex:none}
+.copy-btn{min-height:34px;border:1px solid var(--line2);background:var(--tipsbg);color:var(--tx2);font-size:11.5px;padding:5px 11px;border-radius:8px;cursor:pointer;transition:border-color .15s,color .15s,background .15s;flex:none}
 .copy-btn:hover{border-color:var(--ac-line);color:var(--ac-deep);background:var(--ac-soft)}
 .support-note{margin-top:13px;padding-top:13px;border-top:1px dashed var(--line);font-size:11.8px;color:var(--tx3);line-height:1.7}
 
@@ -187,8 +209,25 @@ a.dl-main:hover::after{transform:translateX(130%)}
 footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;background:var(--panel)}
 .foot-in{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.2px;color:var(--tx3)}
 .foot-in .brand{font-size:13px;color:var(--tx2)}
-.foot-links{display:flex;gap:18px}
-.foot-links a:hover{color:var(--tx)}
+.foot-links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.foot-links a:hover,.link-btn:hover{color:var(--tx)}
+.link-btn{border:0;background:none;color:inherit;font:inherit;padding:0;cursor:pointer}
+.foot-disclaimer{max-width:1080px;margin:14px auto 0;padding:0 28px;font-size:11.5px;color:var(--tx3);line-height:1.7}
+
+/* dialogs */
+body.modal-open{overflow:hidden}
+.info-dialog{width:min(560px,calc(100% - 32px));max-height:min(760px,calc(100dvh - 48px));overflow:auto;border:1px solid var(--line2);border-radius:20px;background:var(--panel);color:var(--tx);padding:0;box-shadow:0 28px 80px -24px rgba(16,24,40,.38)}
+.info-dialog::backdrop{background:rgba(15,18,30,.42);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.dialog-head{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:calc(20px + env(safe-area-inset-top)) 22px 15px;background:var(--panel);border-bottom:1px solid var(--line)}
+.dialog-head h2{font-size:19px;font-weight:680;letter-spacing:-.02em}
+.dialog-close{width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:var(--tipsbg);color:var(--tx2);font-size:20px;line-height:1;cursor:pointer}
+.dialog-close:hover{border-color:var(--ac-line);color:var(--ac-deep);background:var(--ac-soft)}
+.dialog-body{padding:19px 22px 23px;font-size:13.5px;color:var(--tx2);line-height:1.85}
+.dialog-body h3{font-size:14.5px;color:var(--tx);margin:16px 0 5px}
+.dialog-body h3:first-child{margin-top:0}
+.dialog-body p+p{margin-top:9px}
+.dialog-body ul{padding-left:19px;margin-top:6px}
+.dialog-body .version{display:inline-block;font-size:11px;font-weight:700;color:var(--ac-deep);background:var(--ac-soft);border:1px solid var(--ac-line);padding:1px 8px;border-radius:999px;margin-right:7px}
 
 /* effects */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
@@ -216,7 +255,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
   #progress{display:none}
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0e1014;--panel:#161a21;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--line3:rgba(255,255,255,.30);--tx:#e9ebf1;--tx2:#a8aebc;--tx3:#707684;--ac:#4f8cf0;--ac-deep:#3a76dd;--ac-soft:rgba(79,140,240,.14);--ac-line:rgba(79,140,240,.45);--sh-sm:0 1px 2px rgba(0,0,0,.45);--sh-md:0 12px 32px -12px rgba(0,0,0,.6);--navbg:rgba(14,16,20,.82);--gridln:rgba(255,255,255,.05);--dimbg:rgba(255,255,255,.10);--segtrack:#0e1014;--tipsbg:#12151b}
+  :root{--bg:#0e1014;--panel:#161a21;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--line3:rgba(255,255,255,.30);--tx:#e9ebf1;--tx2:#a8aebc;--tx3:#8a91a1;--ac:#4f8cf0;--ac-deep:#3a76dd;--ac-soft:rgba(79,140,240,.14);--ac-line:rgba(79,140,240,.45);--sh-sm:0 1px 2px rgba(0,0,0,.45);--sh-md:0 12px 32px -12px rgba(0,0,0,.6);--navbg:rgba(14,16,20,.82);--gridln:rgba(255,255,255,.05);--dimbg:rgba(255,255,255,.10);--segtrack:#0e1014;--tipsbg:#12151b}
   ::selection{background:rgba(79,140,240,.35)}
   .badge{color:#8fb4f7;border-color:rgba(143,180,247,.3);box-shadow:none}
   .badge i::after{background:rgba(143,180,247,.35)}
@@ -254,12 +293,16 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
   .stat .l{margin-top:0}
   .dl{padding:24px 19px}
   .dl-main{padding:18px 19px}
+  .seg button{min-height:44px}
+  .copy-btn{min-height:44px;padding:0 14px}
+  .foot-disclaimer{padding:0 20px}
   .sec-head{margin-bottom:30px}
 }
 </style>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip-link" href="#main">跳到主要内容</a>
 <div id="progress" aria-hidden="true"></div>
 <canvas id="fx" aria-hidden="true"></canvas>
 <div id="toast" role="status" aria-live="polite"></div>
@@ -281,16 +324,17 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
   </div>
 </nav>
 
+<main id="main">
 <header class="hero">
   <div class="wrap">
     <span class="badge"><i></i>v1.0.4 · 安全修复版</span>
     <h1>AI 招聘筛选，<br>每一句话都<em>有据可查</em></h1>
     <p class="sub">条件写得清楚，数字核得准确，拿不准的留给人。让程序做重复劳动，把判断权留给你。</p>
     <div class="cta-row">
-      <a class="btn btn-p" id="btn-primary" href="#download">下载 macOS 版<span>↓</span></a>
-      <a class="btn btn-s" href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">查看 Releases</a>
+      <a class="btn btn-p" id="btn-primary" href="#download">下载 macOS（M 系列）<span>↓</span></a>
+      <a class="btn btn-s" href="#flow">查看四步流程<span>→</span></a>
     </div>
-    <div class="meta"><span>更新于 2026-12-02</span><span>macOS / Windows</span><span>密钥仅保存在本机</span></div>
+    <div class="meta"><span>更新于 2026-12-02</span><span>macOS M 系列 / Windows 10+</span><span>密钥仅保存在本机</span></div>
     <div class="trust rv">
       <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.5c0 4.4-3.2 7.7-8 9-4.8-1.3-8-4.6-8-9V6l8-2.5z"/><path d="m8.7 12 2.2 2.2 4.5-4.7"/></svg><div><b>本地优先</b><small>程序与密钥都在本机</small></div></div>
       <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><div><b>结论可解释</b><small>每条判断都能翻回原文</small></div></div>
@@ -320,7 +364,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
           <rect x="276" y="164" width="164" height="62" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="164" width="3" height="62" rx="1.5" fill="#07a35c"/><rect x="286" y="171" width="13" height="13" rx="4" fill="#e8f8ee"/><path d="M289.5 177.5l2 2 4-4.5" fill="none" stroke="#07a35c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="304" y="180" font-size="7.5" fill="#16181d">评估通过 · 82 分</text><text x="432" y="180" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="190" font-size="6" fill="#2f6bf0">代码 +3 行</text><rect x="286" y="194" width="146" height="26" rx="6" fill="#0f1420"/><text x="293" y="203" font-size="5.6" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">const score = evaluate(resume);</text><text x="293" y="211" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">if (score &gt;= 80) greet();</text><text x="293" y="218" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">return { score };</text>
           <rect x="276" y="232" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="232" width="3" height="28" rx="1.5" fill="#07a35c"/><text x="288" y="248" font-size="7.5" fill="#16181d">招呼已发送</text><text x="432" y="248" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text><text x="288" y="257" font-size="6" fill="#2f6bf0">原始输出</text><rect x="276" y="266" width="164" height="20" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="266" width="3" height="20" rx="1.5" fill="#c3d4fb"/><text x="288" y="279" font-size="7.5" fill="#16181d">本批结束 · 处理 248 人</text><text x="432" y="279" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text>
         </svg>
-        <figcaption><b>工作台</b> · 指令、过程与结果集中在同一屏</figcaption>
+        <figcaption><b>工作台</b> · 指令、过程与结果集中在同一屏<span class="mock-tag">界面示意</span></figcaption>
       </figure>
       <figure class="shot">
         <svg viewBox="0 0 460 300" role="img" aria-label="过程流示意：步骤、耗时与判断依据">
@@ -331,7 +375,7 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
             <rect x="26" y="182" width="408" height="92" rx="9" fill="#fff" stroke="#eef0f2"/><rect x="26" y="182" width="3" height="92" rx="1.5" fill="#07a35c"/><rect x="40" y="192" width="18" height="18" rx="5" fill="#e8f8ee"/><path d="M44.5 201l3 3 6-6.5" fill="none" stroke="#07a35c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="198" font-size="9.5" font-weight="600" fill="#10131a">评估通过 · 82 分</text><text x="66" y="210" font-size="8" fill="#2f6bf0">依据已展开</text><text x="420" y="198" font-size="8" fill="#8b95a3" text-anchor="end">09:24:19</text><rect x="40" y="216" width="380" height="48" rx="7" fill="#0f1420"/><text x="50" y="227" font-size="6.5" fill="#6b7890" font-family="ui-monospace,Menlo,monospace" letter-spacing=".5">EVIDENCE</text><rect x="384" y="220" width="28" height="11" rx="4" fill="none" stroke="#2b3546"/><text x="398" y="228" font-size="6" fill="#9aa7bd" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif">复制</text><text x="50" y="240" font-size="7" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">matched: 相关岗位经历 / 48 months</text><text x="50" y="251" font-size="7" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">evidence: 简历原文第 12–18 行</text><text x="50" y="261" font-size="7" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">decision: pass · score 82</text>
           </g>
         </svg>
-        <figcaption><b>过程流</b> · 每一步都有结论、依据和耗时</figcaption>
+        <figcaption><b>过程流</b> · 每一步都有结论、依据和耗时<span class="mock-tag">界面示意</span></figcaption>
       </figure>
     </div>
   </div>
@@ -341,11 +385,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
   <div class="wrap">
     <div class="sec-head rv"><div class="kicker">Capabilities</div><h2>把重复劳动交给程序，把判断留给你</h2><p>不追求“全自动替你做决定”，而是让每一次筛选都更快、更清楚、更可复核。</p></div>
     <div class="stats rv">
-      <div class="stat tilt"><div class="n"><span data-count="96">0</span><span class="u">%</span></div><div class="l">结论可回看依据</div></div>
-      <div class="stat tilt"><div class="n"><span data-count="24">0</span><span class="u">条</span></div><div class="l">筛选条件集中配置</div></div>
-      <div class="stat tilt"><div class="n"><span data-count="1">0</span><span class="u">次</span></div><div class="l">同一候选人只打扰一次</div></div>
+      <div class="stat tilt"><div class="n"><span data-count="2">0</span><span class="u">个</span></div><div class="l">支持平台<br>macOS / Windows</div></div>
+      <div class="stat tilt"><div class="n"><span data-count="4">0</span><span class="u">步</span></div><div class="l">完成一批筛选<br>配置到复盘</div></div>
+      <div class="stat tilt"><div class="n"><span data-count="0">0</span><span class="u">个</span></div><div class="l">硬编码密钥<br>安装包不携带密钥</div></div>
     </div>
-    <p class="note rv">↑ 示意数字，用来说明产品能力</p>
     <div class="caps rv" style="margin-top:22px">
       <article class="cap tilt"><span class="no">01</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9.2h16M4 14.8h16M10.2 3.5 8.4 20.5M16.2 3.5l-1.8 17"/></svg></div><h3>数字自己核对</h3><p>年限、空档、多版简历差异由程序重算；对不上的地方直接标记，不让模型猜。</p><div class="why"><b>适合：</b> experienced 岗位、硬性门槛较多的筛选</div></article>
       <article class="cap tilt"><span class="no">02</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>结论有据可查</h3><p>通过、待人工、否决都能翻回原文依据；程序只标疑点，不替你偷偷改判。</p><div class="why"><b>适合：</b>需要解释、需要复盘、需要多人协作的招聘</div></article>
@@ -371,9 +414,9 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
   <div class="wrap">
     <div class="sec-head"><div class="kicker">Download</div><h2>获取 BOSS智能筛选</h2><p>应用免费 · 安装后按向导配置 AI 服务</p></div>
     <div class="dl edge">
-      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.0.4 · Apple Silicon / Windows 10+</div></div><div class="seg" id="seg"><span class="seg-thumb" id="seg-thumb"></span><button id="seg-mac" class="on" onclick="pick('mac')">macOS</button><button id="seg-win" onclick="pick('win')">Windows</button></div></div>
+      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.0.4 · Apple Silicon / Windows 10+</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
-      <div class="tips"><div><b>首次使用</b>：按应用内向导完成密钥、岗位和筛选条件配置。</div><div><b>macOS</b>：未做付费签名，如被拦截请右键 → 打开。</div><div><b>Windows</b>：如遇 SmartScreen，请选择“仍要运行”。</div></div>
+      <div class="tips"><div><b>首次使用</b>：按应用内向导完成密钥、岗位和筛选条件配置。</div><div><b>费用说明</b>：应用免费，AI/OCR 服务使用你自己的密钥，可能产生第三方费用。</div><div><b>macOS</b>：当前仅支持 Apple Silicon（M 系列）；未做付费签名，如被拦截请右键 → 打开。</div><div><b>Windows</b>：如遇 SmartScreen，请选择“仍要运行”。</div></div>
     </div>
   </div>
 </section>
@@ -383,10 +426,10 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
     <div class="sec-head rv"><div class="kicker">Support</div><h2>常见问题与联系方式</h2><p>先把最关键的几件事说清楚。</p></div>
     <div class="support-grid">
       <div class="faq rv">
-        <div class="qa tilt"><h4>会不会给同一个候选人发两次招呼？</h4><div class="ans"><p>不会。打过招呼的人会记录在名单和材料库中，任何一处有记录都不会重复发送；重投的新简历只会重新评估。</p></div></div>
-        <div class="qa tilt"><h4>简历和密钥会上传到哪里？</h4><div class="ans"><p>程序跑在你自己的电脑上，<b>密钥只存在本机</b>。简历在本机处理，仅在请求 AI 判断时携带当次需要判断的内容。</p></div></div>
-        <div class="qa tilt"><h4>AI 判错了怎么办？</h4><div class="ans"><p>每条结论都能查看依据。年限不符、多版简历冲突、结论与原文矛盾都会进入“待人工核实”，程序不会静默放行。</p></div></div>
-        <div class="qa tilt"><h4>筛选条件可以自己改吗？</h4><div class="ans"><p>可以。修改 <b>config/screening-criteria.md</b> 即可，试跑和批量跑读取同一份配置，下次运行生效。</p></div></div>
+        <div class="qa tilt"><h3><button type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">会不会给同一个候选人发两次招呼？</button></h3><div class="ans" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>不会。打过招呼的人会记录在名单和材料库中，任何一处有记录都不会重复发送；重投的新简历只会重新评估。</p></div></div>
+        <div class="qa tilt"><h3><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">简历和密钥会上传到哪里？</button></h3><div class="ans" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>程序跑在你自己的电脑上，<b>密钥只存在本机</b>。简历在本机处理，仅在请求 AI 判断时携带当次需要判断的内容。</p></div></div>
+        <div class="qa tilt"><h3><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">AI 判错了怎么办？</button></h3><div class="ans" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>每条结论都能查看依据。年限不符、多版简历冲突、结论与原文矛盾都会进入“待人工核实”，程序不会静默放行。</p></div></div>
+        <div class="qa tilt"><h3><button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">筛选条件可以自己改吗？</button></h3><div class="ans" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>可以。修改 <b>config/screening-criteria.md</b> 即可，试跑和批量跑读取同一份配置，下次运行生效。</p></div></div>
       </div>
       <aside class="support-card edge rv">
         <h3>直接找我</h3><p>安装、配置、定制筛选规则，都可以先聊一句。</p>
@@ -401,14 +444,36 @@ footer{border-top:1px solid var(--line);padding:32px 0 38px;margin-top:12px;back
     </div>
   </div>
 </section>
+</main>
 
 <footer>
   <div class="wrap foot-in">
     <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
-    <div class="foot-links"><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a></div>
     <span>© 2026 BOSS智能筛选 · v1.0.4</span>
   </div>
+  <div class="foot-disclaimer">本工具为独立产品，与 BOSS 直聘官方无关联。AI/OCR 服务由用户自备密钥，可能产生第三方费用。</div>
 </footer>
+
+<dialog class="info-dialog" id="changelog-dialog" aria-labelledby="changelog-title">
+  <div class="dialog-head"><h2 id="changelog-title">更新日志</h2><button class="dialog-close" type="button" data-close aria-label="关闭更新日志">×</button></div>
+  <div class="dialog-body">
+    <h3><span class="version">v1.0.4</span>安全修复版</h3>
+    <ul><li>移除安装包中的硬编码密钥，密钥只从本机配置读取。</li><li>安装包加入空的 .env.example，方便用户了解配置项。</li><li>完善本地服务访问限制、设置页密钥打码与登录防爆破。</li><li>客户端接入联网撤销名单，并保留本地离线撤销记录。</li></ul>
+    <h3><span class="version">v1.0.3</span>工作台与复盘</h3>
+    <ul><li>统一工作台：指令、过程流、历史、复盘与设置集中展示。</li><li>支持批量处理、复盘报告和面试结果回填。</li></ul>
+  </div>
+</dialog>
+
+<dialog class="info-dialog" id="privacy-dialog" aria-labelledby="privacy-title">
+  <div class="dialog-head"><h2 id="privacy-title">隐私与数据说明</h2><button class="dialog-close" type="button" data-close aria-label="关闭隐私说明">×</button></div>
+  <div class="dialog-body">
+    <h3>程序与密钥</h3><p>程序运行在你自己的电脑上，配置与 API 密钥保存在本机。安装包不包含你的 .env 或私钥文件。</p>
+    <h3>简历处理</h3><p>简历在本机完成解析与预处理；仅在调用 AI 判断时，向你所配置的服务发送当次需要判断的内容。</p>
+    <h3>撤销与留档</h3><p>授权码撤销名单用于校验授权状态；签发与撤销记录可写入你自己的 GitHub 留档仓库。</p>
+    <h3>官网</h3><p>官网本身不收集简历、API 密钥或授权码。页面中的联系信息仅用于沟通与反馈。</p>
+  </div>
+</dialog>
 
 <script>
 const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.0.4';
@@ -422,7 +487,8 @@ function moveThumb(){const btn=document.getElementById(os==='win'?'seg-win':'seg
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function render(){
   document.getElementById('seg-mac').classList.toggle('on',os==='mac');document.getElementById('seg-win').classList.toggle('on',os==='win');
-  document.getElementById('dl-title').textContent=FILES[os].label;document.getElementById('btn-primary').innerHTML=(os==='mac'?'下载 macOS 版':'获取 Windows 版')+'<span>↓</span>';
+  document.getElementById('seg-mac').setAttribute('aria-pressed',os==='mac'?'true':'false');document.getElementById('seg-win').setAttribute('aria-pressed',os==='win'?'true':'false');
+  document.getElementById('dl-title').textContent=FILES[os].label;document.getElementById('btn-primary').innerHTML=(os==='mac'?'下载 macOS（M 系列）':'获取 Windows 版')+'<span>↓</span>';
   const p=FILES[os],body=document.getElementById('dl-body');
   body.innerHTML=`<a class="dl-main" href="${esc(p.primary.href)}" download><div><div class="t">${esc(p.primary.t)}</div><div class="d">${esc(p.primary.d)}</div></div><div class="sz">${esc(p.primary.sz)}</div></a>`+(p.alt?`<a class="dl-alt" href="${esc(p.alt.href)}" download><span>${esc(p.alt.t)}</span><span>${esc(p.alt.sz)}</span></a>`:'');
   moveThumb();
@@ -430,11 +496,20 @@ function render(){
 render();window.addEventListener('resize',moveThumb);
 
 (function(){
-  const toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links');
+  const toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links'),nav=toggle&&toggle.closest('nav');
+  function closeMenu(returnFocus){if(!toggle||!links)return;links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','打开菜单');if(returnFocus)toggle.focus()}
   if(toggle&&links){
     toggle.addEventListener('click',()=>{const open=links.classList.toggle('open');toggle.setAttribute('aria-expanded',open?'true':'false');toggle.setAttribute('aria-label',open?'关闭菜单':'打开菜单')});
-    [].slice.call(links.querySelectorAll('a')).forEach(a=>a.addEventListener('click',()=>{links.classList.remove('open');toggle.setAttribute('aria-expanded','false');toggle.setAttribute('aria-label','打开菜单')}));
+    [].slice.call(links.querySelectorAll('a')).forEach(a=>a.addEventListener('click',()=>closeMenu(false)));
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&links.classList.contains('open'))closeMenu(true)});
+    document.addEventListener('click',e=>{if(links.classList.contains('open')&&nav&&!nav.contains(e.target))closeMenu(false)});
   }
+  [].slice.call(document.querySelectorAll('[data-dialog]')).forEach(btn=>btn.addEventListener('click',()=>{const d=document.getElementById(btn.getAttribute('data-dialog'));if(!d)return;if(typeof d.showModal==='function')d.showModal();else d.setAttribute('open','');document.body.classList.add('modal-open')}));
+  [].slice.call(document.querySelectorAll('.info-dialog')).forEach(d=>{
+    [].slice.call(d.querySelectorAll('[data-close]')).forEach(b=>b.addEventListener('click',()=>{if(typeof d.close==='function')d.close();else{d.removeAttribute('open');document.body.classList.remove('modal-open')}}));
+    d.addEventListener('close',()=>document.body.classList.remove('modal-open'));
+    d.addEventListener('click',e=>{if(e.target===d){if(typeof d.close==='function')d.close();else{document.body.classList.remove('modal-open')}}});
+  });
 })();
 
 (function(){
@@ -446,7 +521,7 @@ render();window.addEventListener('resize',moveThumb);
   (function(){
     const cv=document.getElementById('fx');if(!cv||!cv.getContext)return;
     const ctx=cv.getContext('2d'),mqDark=window.matchMedia('(prefers-color-scheme: dark)'),dpr=Math.min(2,window.devicePixelRatio||1);
-    let W=0,H=0,cols=0,rows=0,pts=[],RGB='47,107,240',raf=0;const SP=46,R=132,LINK=112,mouse={x:-999,y:-999,on:false},ripples=[];
+    let W=0,H=0,cols=0,rows=0,pts=[],RGB='47,107,240',raf=0,lastFrame=0;const SP=46,R=132,LINK=112,mouse={x:-999,y:-999,on:false},ripples=[];
     function palette(){RGB=mqDark.matches?'104,158,248':'47,107,240'}palette();
     function build(){cols=Math.ceil(W/SP)+1;rows=Math.ceil(H/SP)+1;pts=new Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const bx=i*SP+(j%2?SP/2:0),by=j*SP;pts[j*cols+i]={bx,by,x:bx,y:by}}}
     function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=Math.max(1,Math.floor(W*dpr));cv.height=Math.max(1,Math.floor(H*dpr));cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);build();if(reduce)draw(0)}
@@ -462,7 +537,7 @@ render();window.addEventListener('resize',moveThumb);
       for(let i=0;i<pts.length;i++){const p=pts[i];let near=0;if(mouse.on){const dx=p.x-mouse.x,dy=p.y-mouse.y,d=Math.sqrt(dx*dx+dy*dy);if(d<R)near=1-d/R}ctx.fillStyle='rgba('+RGB+','+(0.15+near*0.72).toFixed(3)+')';ctx.beginPath();ctx.arc(p.x,p.y,1.1+near*1.8,0,6.2832);ctx.fill()}
       if(mouse.on){const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,270);g.addColorStop(0,'rgba('+RGB+',0.15)');g.addColorStop(1,'rgba('+RGB+',0)');ctx.fillStyle=g;ctx.fillRect(mouse.x-270,mouse.y-270,540,540)}
     }
-    function frame(t){raf=requestAnimationFrame(frame);try{draw(t)}catch(e){}}
+    function frame(t){raf=requestAnimationFrame(frame);if(t-lastFrame<33)return;lastFrame=t;try{draw(t)}catch(e){}}
     function start(){if(!raf&&!reduce)raf=requestAnimationFrame(frame)}
     function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
     window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true},{passive:true});window.addEventListener('pointerleave',()=>mouse.on=false);document.addEventListener('mouseleave',()=>mouse.on=false);
@@ -488,8 +563,8 @@ render();window.addEventListener('resize',moveThumb);
   }
 
   let openQA=null;
-  function setOpen(qa,open){const h=qa.querySelector('h4'),ans=qa.querySelector('.ans');if(!h||!ans)return;qa.classList.toggle('open',open);h.setAttribute('aria-expanded',open?'true':'false');ans.style.maxHeight=open?(ans.scrollHeight+'px'):'0px'}
-  [].slice.call(document.querySelectorAll('.qa')).forEach(qa=>{const h=qa.querySelector('h4'),ans=qa.querySelector('.ans');if(!h||!ans)return;h.setAttribute('role','button');h.setAttribute('tabindex','0');h.setAttribute('aria-expanded','false');function toggle(){const willOpen=!qa.classList.contains('open');if(openQA&&openQA!==qa)setOpen(openQA,false);setOpen(qa,willOpen);openQA=willOpen?qa:null}h.addEventListener('click',toggle);h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '||e.key==='Spacebar'){e.preventDefault();toggle()}})});
+  function setOpen(qa,open){const h=qa.querySelector('h3 button'),ans=qa.querySelector('.ans');if(!h||!ans)return;qa.classList.toggle('open',open);h.setAttribute('aria-expanded',open?'true':'false');ans.style.maxHeight=open?(ans.scrollHeight+'px'):'0px'}
+  [].slice.call(document.querySelectorAll('.qa')).forEach(qa=>{const h=qa.querySelector('h3 button'),ans=qa.querySelector('.ans');if(!h||!ans)return;h.setAttribute('aria-expanded','false');function toggle(){const willOpen=!qa.classList.contains('open');if(openQA&&openQA!==qa)setOpen(openQA,false);setOpen(qa,willOpen);openQA=willOpen?qa:null}h.addEventListener('click',toggle)});
   window.addEventListener('resize',()=>{if(openQA)setOpen(openQA,true)});
 
   const links=[].slice.call(document.querySelectorAll('.nav-r a[href^="#"]')),secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);

@@ -25,6 +25,7 @@ fi
 
 DIR="$(cd "$(dirname "$0")" && pwd)"
 PAGE="$DIR/index.html"
+README="$DIR/README.md"
 TOKEN="$(python3 -c "import json;print(json.load(open('$HOME/.dsh/github.json'))['token'])")"
 API="https://api.github.com/repos/QSCF6-live/QSCF6-live.github.io"
 UP="https://uploads.github.com/repos/QSCF6-live/QSCF6-live.github.io/releases"
@@ -95,10 +96,10 @@ fi
 
 # ---------- 4. 页面版本号替换 ----------
 echo "== 更新页面版本号 → $VER =="
-python3 - "$PAGE" "$VER" "$TODAY" "$SUFFIX" <<'PYEOF'
+python3 - "$PAGE" "$README" "$VER" "$TODAY" "$SUFFIX" <<'PYEOF'
 import re, sys
-page, ver, today = sys.argv[1], sys.argv[2], sys.argv[3]
-TAG_SUFFIX = sys.argv[4] if len(sys.argv) > 4 and sys.argv[4] else "通用版"
+page, readme, ver, today = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+TAG_SUFFIX = sys.argv[5] if len(sys.argv) > 5 and sys.argv[5] else "通用版"
 src = open(page, encoding="utf-8").read()
 src, n1 = re.subn(r'v\d+\.\d+\.\d+ · [^<"]+', f'v{ver} · {TAG_SUFFIX}', src)
 src, n2 = re.subn(r'© \d{4} BOSS智能筛选 · v[\d.]+', f'© 2026 BOSS智能筛选 · v{ver}', src)
@@ -107,11 +108,21 @@ src, n4 = re.subn(r'BOSS\.\d+\.\d+\.\d+', f'BOSS.{ver}', src)
 src, n5 = re.subn(r'更新于 [\d -]+', f'更新于 {today}', src)
 open(page, "w", encoding="utf-8").write(src)
 print(f"  badge:{n1} copyright:{n2} REL:{n3} assets:{n4} date:{n5}")
+try:
+    md = open(readme, encoding="utf-8").read()
+except FileNotFoundError:
+    md = None
+if md is not None:
+    md, m1 = re.subn(r'v\d+\.\d+\.\d+', f'v{ver}', md)
+    md, m2 = re.subn(r'BOSS\.\d+\.\d+\.\d+', f'BOSS.{ver}', md)
+    md, m3 = re.subn(r'\*\*v[\d.]+ [^*]+\*\*', f'**v{ver} {TAG_SUFFIX}**', md)
+    open(readme, "w", encoding="utf-8").write(md)
+    print(f"  readme versions:{m1} assets:{m2} heading:{m3}")
 PYEOF
 
 # ---------- 5. 提交 + 推送 ----------
 cd "$DIR"
-git add index.html
+git add index.html README.md
 git commit -m "v$VER: 版本更新 $( [[ -n "$REL_ID" ]] && echo "+ 资产上线" || echo "(仅版本号)" )" || echo "  (无改动，跳过提交)"
 TOKEN="$TOKEN" git -c credential.helper= \
   -c credential.helper='!f(){ echo username=QSCF6-live; echo password='"$TOKEN"'; };f' \
