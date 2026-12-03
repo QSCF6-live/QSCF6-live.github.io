@@ -128,8 +128,8 @@ section{padding:76px 0;scroll-margin-top:78px}
 .demo-dots{display:flex;gap:6px;flex:none}
 .demo-dots i{display:block;width:9px;height:9px;border-radius:50%;background:var(--line3)}
 .demo-title{font-weight:600;color:var(--tx);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1 1 auto}
-.demo-shot picture{display:block;margin:0}
-.demo-shot img{display:block;width:100%;height:auto;background:#0e1014}
+.demo-shot picture,.demo-shot video{display:block;margin:0}
+.demo-shot img,.demo-shot video{display:block;width:100%;height:auto;background:#0e1014}
 .demo-shot figcaption{padding:13px 19px;font-size:12.8px;color:var(--tx2);border-top:1px solid var(--line);display:flex;align-items:flex-start;line-break:strict}
 .demo-shot figcaption b{color:var(--tx);font-weight:600;flex:none;white-space:nowrap;margin-right:2px}
 
@@ -399,10 +399,10 @@ body.modal-open{overflow:hidden}
     <div class="sec-head rv"><div class="kicker">Live Demo</div><h2>真实运行，不用想象</h2><p>从收到的第一条消息到筛完一批，再到配好搜索条件，程序每一步都留在界面上。</p></div>
     <figure class="demo-shot rv">
       <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 · 运行实录</span><span class="mock-tag">15 秒循环</span></div>
-      <picture>
-        <source media="(max-width: 720px)" srcset="assets/demo-520.gif">
-        <img src="assets/demo-800.gif" width="800" height="439" alt="BOSS智能筛选 运行实录：依次经过消息、推荐人、搜索条件与设置页" loading="lazy" decoding="async">
-      </picture>
+      <video width="1000" height="548" autoplay muted loop playsinline preload="metadata" poster="assets/demo-poster-1000.jpg" aria-label="BOSS智能筛选 运行实录：依次经过消息、推荐人、搜索条件与设置页">
+        <source src="assets/demo-1000.mp4" type="video/mp4" media="(min-width: 721px)">
+        <source src="assets/demo-640.mp4" type="video/mp4">
+      </video>
       <figcaption><b>实机录屏</b> · 消息、推荐人、搜索条件与设置页，逐屏呈现</figcaption>
     </figure>
   </div>
