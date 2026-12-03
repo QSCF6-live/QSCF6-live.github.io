@@ -33,6 +33,7 @@
   --sh-sm:0 1px 2px rgba(16,24,40,.05);--sh-md:0 12px 32px -12px rgba(16,24,40,.14);
   --navbg:rgba(251,251,252,.82);--gridln:rgba(15,18,30,.035);--dimbg:rgba(15,18,30,.08);
   --segtrack:#f1f2f5;--tipsbg:#f6f7f9;--r:16px;
+  --warn:#a4530a;--warn-bg:#fff7ea;--warn-line:rgba(164,83,10,.26);--warn-soft:rgba(164,83,10,.07);
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth;background:var(--bg)}
@@ -85,6 +86,32 @@ h1 em{font-style:normal;background:linear-gradient(100deg,var(--ac) 30%,#7aa5f7 
 .meta{display:flex;gap:18px;justify-content:center;margin-top:23px;font-size:12.8px;color:var(--tx3);flex-wrap:wrap}
 .meta span{display:inline-flex;align-items:center;gap:7px}
 .meta span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ac);opacity:.65}
+
+/* risk notice */
+.risk-bar{display:flex;align-items:flex-start;gap:12px;margin:26px auto 0;max-width:720px;padding:13px 17px;border:1px solid var(--warn-line);border-radius:13px;background:var(--warn-bg);text-align:left;box-shadow:var(--sh-sm)}
+.risk-bar .rb-ic{flex:none;width:19px;height:19px;margin-top:1px;stroke:var(--warn);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.risk-bar p{margin:0;font-size:13px;line-height:1.72;color:var(--tx2)}
+.risk-bar b{color:var(--warn);font-weight:600}
+.risk-bar a{color:var(--warn);text-decoration:underline;text-underline-offset:2px;white-space:nowrap;font-weight:600}
+.risk-bar a:hover{opacity:.78}
+.notice-wrap{border:1px solid var(--warn-line);border-radius:var(--r);background:var(--warn-bg);padding:30px 30px 26px}
+.notice-lead{display:flex;gap:13px;align-items:flex-start;margin-bottom:22px}
+.notice-lead svg{flex:none;width:21px;height:21px;margin-top:2px;stroke:var(--warn);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.notice-lead p{margin:0;font-size:14.5px;line-height:1.78;color:var(--tx2)}
+.notice-lead b{color:var(--warn);font-weight:600}
+.notice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
+.notice-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px 18px 15px}
+.notice-card h3{margin:0 0 7px;font-size:13.5px;font-weight:650;color:var(--tx);display:flex;align-items:center;gap:8px}
+.notice-card h3 i{font-style:normal;flex:none;width:19px;height:19px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:var(--warn);background:var(--warn-soft)}
+.notice-card p{margin:0;font-size:12.6px;line-height:1.75;color:var(--tx3)}
+.notice-card p+p{margin-top:7px}
+.notice-card ul{margin:0;padding-left:16px;font-size:12.6px;line-height:1.75;color:var(--tx3)}
+.notice-card li+li{margin-top:5px}
+.notice-card li b{color:var(--tx2);font-weight:600}
+.notice-foot{margin-top:18px;padding-top:15px;border-top:1px dashed var(--warn-line);font-size:12.8px;line-height:1.8;color:var(--tx2)}
+.notice-foot b{color:var(--warn);font-weight:600}
+.notice-foot ol{margin:0;padding-left:19px}
+.notice-foot li+li{margin-top:4px}
 
 /* trust rail */
 .trust{display:grid;grid-template-columns:repeat(3,1fr);margin-top:42px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.66);box-shadow:var(--sh-sm);overflow:hidden}
@@ -267,7 +294,7 @@ body.modal-open{overflow:hidden}
   #progress{display:none}
 }
 @media (prefers-color-scheme:dark){
-  :root{--bg:#0e1014;--panel:#161a21;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--line3:rgba(255,255,255,.30);--tx:#e9ebf1;--tx2:#a8aebc;--tx3:#8a91a1;--ac:#4f8cf0;--ac-deep:#3a76dd;--ac-soft:rgba(79,140,240,.14);--ac-line:rgba(79,140,240,.45);--sh-sm:0 1px 2px rgba(0,0,0,.45);--sh-md:0 12px 32px -12px rgba(0,0,0,.6);--navbg:rgba(14,16,20,.82);--gridln:rgba(255,255,255,.05);--dimbg:rgba(255,255,255,.10);--segtrack:#0e1014;--tipsbg:#12151b}
+  :root{--bg:#0e1014;--panel:#161a21;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--line3:rgba(255,255,255,.30);--tx:#e9ebf1;--tx2:#a8aebc;--tx3:#8a91a1;--ac:#4f8cf0;--ac-deep:#3a76dd;--ac-soft:rgba(79,140,240,.14);--ac-line:rgba(79,140,240,.45);--sh-sm:0 1px 2px rgba(0,0,0,.45);--sh-md:0 12px 32px -12px rgba(0,0,0,.6);--navbg:rgba(14,16,20,.82);--gridln:rgba(255,255,255,.05);--dimbg:rgba(255,255,255,.10);--segtrack:#0e1014;--tipsbg:#12151b;--warn:#f0b45c;--warn-bg:#1d1710;--warn-line:rgba(240,180,92,.28);--warn-soft:rgba(240,180,92,.14)}
   ::selection{background:rgba(79,140,240,.35)}
   .badge{color:#8fb4f7;border-color:rgba(143,180,247,.3);box-shadow:none}
   .badge i::after{background:rgba(143,180,247,.35)}
@@ -309,6 +336,10 @@ body.modal-open{overflow:hidden}
   .copy-btn{min-height:44px;padding:0 14px}
   .foot-disclaimer{padding:0 20px}
   .sec-head{margin-bottom:30px}
+  .risk-bar{padding:12px 14px}
+  .notice-wrap{padding:20px 16px 18px}
+  .notice-grid{grid-template-columns:1fr}
+  .notice-lead{margin-bottom:16px}
 }
 </style>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
@@ -329,6 +360,7 @@ body.modal-open{overflow:hidden}
       <a href="#capabilities">能力</a>
       <a href="#showcase">界面</a>
       <a href="#demo">演示</a>
+      <a href="#notice">须知</a>
       <a href="#download">下载</a>
       <a href="#support">常见问题</a>
       <a class="nav-cta" href="#download">获取应用</a>
@@ -348,6 +380,10 @@ body.modal-open{overflow:hidden}
       <a class="btn btn-s" href="#flow">查看四步流程<span>→</span></a>
     </div>
     <div class="meta"><span>更新于 2026-12-02</span><span>macOS M 系列 / Windows 10+</span><span>密钥仅保存在本机</span></div>
+    <div class="risk-bar">
+      <svg class="rb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 20h18.8L12 4.2z"/><path d="M12 10v4.3M12 17.5v.1"/></svg>
+      <p><b>使用前请先看这一条</b>：BOSS 直聘的规则禁止使用脚本、插件等第三方工具做自动化操作，账号可能被限流或封禁。本工具只能降低风险，<b>不能完全消除账号风险</b>。<a href="#notice">查看使用须知</a></p>
+    </div>
     <div class="trust rv">
       <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.5c0 4.4-3.2 7.7-8 9-4.8-1.3-8-4.6-8-9V6l8-2.5z"/><path d="m8.7 12 2.2 2.2 4.5-4.7"/></svg><div><b>本地优先</b><small>程序与密钥都在本机</small></div></div>
       <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><div><b>结论可解释</b><small>每条判断都能翻回原文</small></div></div>
@@ -437,13 +473,61 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<section id="notice">
+  <div class="wrap">
+    <div class="sec-head rv"><div class="kicker">Before you start</div><h2>使用须知：把话说在前面</h2><p>它能提高效率，但不会让平台的规则消失。账号是否安全最终由平台判定，不由这个程序判定。</p></div>
+    <div class="notice-wrap rv">
+      <div class="notice-lead">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 20h18.8L12 4.2z"/><path d="M12 10v4.3M12 17.5v.1"/></svg>
+        <p><b>BOSS 直聘的用户协议与平台规则明确禁止</b>使用任何插件、外挂、脚本、工具或 ATS 访问、接入其系统，涵盖浏览简历、筛选匹配、定向推送消息与自动沟通等行为。本工具属于这一类自动化工具；决定使用，就等于自行承担由此产生的账号风险与合规责任。</p>
+      </div>
+      <div class="notice-grid">
+        <article class="notice-card">
+          <h3><i>1</i>可能的后果</h3>
+          <ul>
+            <li>账号功能被<b>限制</b>：搜索曝光下降、消息发送受限、频繁要求验证。</li>
+            <li>账号被<b>冻结或封禁</b>，同一用户名下的关联账号也可能一并受影响。</li>
+            <li>账号一旦被标记，<b>事后无法挽回</b>，只能申诉，结果不可控。</li>
+          </ul>
+        </article>
+        <article class="notice-card">
+          <h3><i>2</i>程序做了什么</h3>
+          <ul>
+            <li>操作加入<b>随机延迟</b>，不按固定节奏机械执行。</li>
+            <li>启动浏览器时<b>去掉自动化特征参数</b>，避免一眼被认出是脚本。</li>
+            <li>提供<b>每日打招呼总量上限</b>与单次上限，避免超出账号额度。</li>
+            <li>检测到<b>人机验证或风控弹层立即熔断</b>，不在风控期内继续自动操作。</li>
+          </ul>
+        </article>
+        <article class="notice-card">
+          <h3><i>3</i>程序做不到什么</h3>
+          <ul>
+            <li>不改变「这是自动化操作」这一定性，<b>无法让你变合规</b>。</li>
+            <li>无法保证不被识别——风控看的是<b>行为时序、设备指纹与语义</b>，不是单一特征。</li>
+            <li>账号被标记之后，<b>没有任何补救手段</b>。</li>
+          </ul>
+        </article>
+      </div>
+      <div class="notice-foot">
+        <b>如果仍要使用，请把风险控制在自己手里：</b>
+        <ol>
+          <li>先用<b>备用账号</b>试跑，不要一上来就用承载主力招聘业务的账号。</li>
+          <li>把单次与每日打招呼量压到自己能承受的范围，宁可慢。</li>
+          <li>出现滑块验证、异地登录提醒、频繁验证码时<b>立刻停手</b>，人工完成验证并隔一段时间再跑。</li>
+          <li>能用平台自带功能（自动打招呼语、快捷回复）解决的，优先用平台自带的。</li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="download">
   <div class="wrap">
     <div class="sec-head"><div class="kicker">Download</div><h2>获取 BOSS智能筛选</h2><p>应用免费 · 安装后按向导配置 AI 服务</p></div>
     <div class="dl edge">
       <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.0.6 · 安装向导版</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
-      <div class="tips"><div><b>安装方式</b>：两个平台都是独立安装向导，可自选安装位置，装完自动在桌面创建快捷方式。</div><div><b>还没决定？</b>装好后进「授权」页点一下「免费领取 3 天体验」，不用注册、不用手机号。</div><div><b>首次使用</b>：按应用内向导完成密钥、岗位和筛选条件配置。</div><div><b>费用说明</b>：应用免费，AI/OCR 服务使用你自己的密钥，可能产生第三方费用。</div><div><b>macOS</b>：当前仅支持 Apple Silicon（M 系列）；未做付费签名，如被拦截请右键 → 打开。</div><div><b>Windows</b>：如遇 SmartScreen，请选择“仍要运行”。</div></div>
+      <div class="tips"><div><b>账号风险</b>：平台规则禁止第三方工具做自动化操作，账号可能被限流或封禁，本工具不能完全消除该风险，请先看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div><div><b>安装方式</b>：两个平台都是独立安装向导，可自选安装位置，装完自动在桌面创建快捷方式。</div><div><b>还没决定？</b>装好后进「授权」页点一下「免费领取 3 天体验」，不用注册、不用手机号。</div><div><b>首次使用</b>：按应用内向导完成密钥、岗位和筛选条件配置。</div><div><b>费用说明</b>：应用免费，AI/OCR 服务使用你自己的密钥，可能产生第三方费用。</div><div><b>macOS</b>：当前仅支持 Apple Silicon（M 系列）；未做付费签名，如被拦截请右键 → 打开。</div><div><b>Windows</b>：如遇 SmartScreen，请选择“仍要运行”。</div></div>
     </div>
   </div>
 </section>
@@ -453,6 +537,7 @@ body.modal-open{overflow:hidden}
     <div class="sec-head rv"><div class="kicker">Support</div><h2>常见问题与联系方式</h2><p>先把最关键的几件事说清楚。</p></div>
     <div class="support-grid">
       <div class="faq rv">
+        <div class="qa tilt"><h3><button type="button" id="faq-q0" aria-expanded="false" aria-controls="faq-a0">用这个会不会被限流或封号？</button></h3><div class="ans" id="faq-a0" role="region" aria-labelledby="faq-q0"><p><b>有可能，这个风险不能靠软件消除。</b>平台规则禁止第三方工具做自动化操作，程序只能降低被识别的概率——随机延迟、去掉自动化特征、每日打招呼上限、遇到风控弹层立即熔断——但无法改变「这是自动化操作」这一定性。请下载前先看<a href="#notice" style="color:var(--ac);font-weight:600">使用须知</a>，并优先用平台自带功能。</p></div></div>
         <div class="qa tilt"><h3><button type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">会不会给同一个候选人发两次招呼？</button></h3><div class="ans" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>不会。打过招呼的人会记录在名单和材料库中，任何一处有记录都不会重复发送；重投的新简历只会重新评估。</p></div></div>
         <div class="qa tilt"><h3><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">简历和密钥会上传到哪里？</button></h3><div class="ans" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>程序跑在你自己的电脑上，<b>密钥只存在本机</b>。简历在本机处理，仅在请求 AI 判断时携带当次需要判断的内容。</p></div></div>
         <div class="qa tilt"><h3><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">AI 判错了怎么办？</button></h3><div class="ans" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>每条结论都能查看依据。年限不符、多版简历冲突、结论与原文矛盾都会进入“待人工核实”，程序不会静默放行。</p></div></div>
@@ -476,10 +561,10 @@ body.modal-open{overflow:hidden}
 <footer>
   <div class="wrap foot-in">
     <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
-    <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a></div>
+    <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="#notice">使用须知</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a></div>
     <span>© 2026 BOSS智能筛选 · v1.0.6</span>
   </div>
-  <div class="foot-disclaimer">本工具为独立产品，与 BOSS 直聘官方无关联。AI/OCR 服务由用户自备密钥，可能产生第三方费用。</div>
+  <div class="foot-disclaimer">本工具为独立产品，与 BOSS 直聘官方无关联。AI/OCR 服务由用户自备密钥，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="#notice" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
 </footer>
 
 <dialog class="info-dialog" id="changelog-dialog" aria-labelledby="changelog-title">
@@ -503,6 +588,7 @@ body.modal-open{overflow:hidden}
     <h3>简历处理</h3><p>简历在本机完成解析与预处理；仅在调用 AI 判断时，向你所配置的服务发送当次需要判断的内容。</p>
     <h3>撤销与留档</h3><p>授权码撤销名单用于校验授权状态；签发与撤销记录可写入你自己的 GitHub 留档仓库。</p>
     <h3>官网</h3><p>官网本身不收集简历、API 密钥或授权码。页面中的联系信息仅用于沟通与反馈。</p>
+    <h3>平台规则与账号风险</h3><p>BOSS 直聘的用户协议与平台规则禁止使用插件、外挂、脚本等第三方工具做自动化操作。本工具只降低被识别的概率，<b>不能完全消除账号被限流、冻结或封禁的风险</b>，该风险由使用者自行承担。完整说明见首页「<a href="#notice">使用须知</a>」。</p>
   </div>
 </dialog>
 
