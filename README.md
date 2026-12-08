@@ -20,12 +20,12 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.1.0/BOSS.1.1.0-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.1.0/BOSS.1.1.0-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.1.0/BOSS.1.1.0-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.2.0/BOSS.1.2.0-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.2.0/BOSS.1.2.0-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.2.0/BOSS.1.2.0-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.1.0 更新**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.2.0 首启体验重做**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 3 天免费体验
 
