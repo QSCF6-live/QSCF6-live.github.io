@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # 一键发布：新版本资产上传 GitHub Release + 页面版本号更新 + 推送 Pages + 线上验证
 # 用法:
-#   ./release.sh 1.0.1 --dmg ../../release/BOSS智能筛选-1.0.1-arm64.dmg \
-#                      --zip ../../release/BOSS智能筛选-1.0.1-arm64-mac.zip \
+#   ./release.sh 1.0.1 --dmg ../../release/BOSS智能筛选-1.0.1-universal.dmg \
+#                      --zip ../../release/BOSS智能筛选-1.0.1-universal-mac.zip \
 #                      [--exe ../../release/BOSS智能筛选-1.0.1-win64.exe]
 # 全部参数可选：只改版本号不发资产也可以。PAT 从 ~/.dsh/github.json 读取。
 set -euo pipefail
@@ -76,7 +76,7 @@ if [[ -n "$DMG" || -n "$ZIP" || -n "$EXE" ]]; then
   echo "== 建立/获取 Release $TAG =="
   REL_ID=$(mk_release)
   echo "  release id: $REL_ID"
-  for spec in "${DMG:+$DMG:BOSS.$VER-arm64.dmg}" "${ZIP:+$ZIP:BOSS.$VER-arm64-mac.zip}" "${EXE:+$EXE:BOSS.$VER-win64.exe}"; do
+  for spec in "${DMG:+$DMG:BOSS.$VER-universal.dmg}" "${ZIP:+$ZIP:BOSS.$VER-universal-mac.zip}" "${EXE:+$EXE:BOSS.$VER-win64.exe}"; do
     [[ -n "$spec" ]] || continue
     f="${spec%%:*}"; name="${spec##*:}"
     [[ -f "$f" ]] || { echo "❌ 文件不存在: $f" >&2; exit 1; }
@@ -85,7 +85,7 @@ if [[ -n "$DMG" || -n "$ZIP" || -n "$EXE" ]]; then
   done
   # 线上可达性抽验（Range 206）
   sleep 5
-  for name in "${DMG:+BOSS.$VER-arm64.dmg}" "${ZIP:+BOSS.$VER-arm64-mac.zip}" "${EXE:+BOSS.$VER-win64.exe}"; do
+  for name in "${DMG:+BOSS.$VER-universal.dmg}" "${ZIP:+BOSS.$VER-universal-mac.zip}" "${EXE:+BOSS.$VER-win64.exe}"; do
     [[ -n "$name" ]] || continue
     code=$(curl -s -o /dev/null -w "%{http_code}" -L -r 0-1023 \
       "https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/$TAG/$name")
@@ -104,7 +104,7 @@ src = open(page, encoding="utf-8").read()
 src, n1 = re.subn(r'v\d+\.\d+\.\d+ · [^<"]+', f'v{ver} · {TAG_SUFFIX}', src)
 src, n2 = re.subn(r'© \d{4} BOSS智能筛选 · v[\d.]+', f'© 2026 BOSS智能筛选 · v{ver}', src)
 src, n3 = re.subn(r'releases/download/v[\d.]+', f'releases/download/v{ver}', src)
-    src, n3b = re.subn(r'releases/tag/v[\d.]+', f'releases/tag/v{ver}', src)
+src, n3b = re.subn(r'releases/tag/v[\d.]+', f'releases/tag/v{ver}', src)
 src, n4 = re.subn(r'BOSS\.\d+\.\d+\.\d+', f'BOSS.{ver}', src)
 src, n5 = re.subn(r'更新于 [\d -]+', f'更新于 {today}', src)
 open(page, "w", encoding="utf-8").write(src)
@@ -132,7 +132,7 @@ PYEOF
 
 # ---------- 5. 提交 + 推送 ----------
 cd "$DIR"
-git add index.html README.md
+git add index.html README.md sitemap.xml
 git commit -m "v$VER: 版本更新 $( [[ -n "$REL_ID" ]] && echo "+ 资产上线" || echo "(仅版本号)" )" || echo "  (无改动，跳过提交)"
 TOKEN="$TOKEN" git -c credential.helper= \
   -c credential.helper='!f(){ echo username=QSCF6-live; echo password='"$TOKEN"'; };f' \
@@ -143,9 +143,9 @@ echo "== 等待 Pages 部署并验证 =="
 sleep 45
 live=$(curl -s "https://qscf6-live.github.io/?nocache=$(date +%s)")
 if echo "$live" | grep -q "v$VER"; then
-  echo "✓ 页面已显示 v$VER"
+  echo "✓ 页面已显示 v${VER}"
 else
-  echo "⚠ 页面尚未出现 v$VER（部署可能未完成，稍后手动刷新确认）"
+  echo "⚠ 页面尚未出现 v${VER}（部署可能未完成，稍后手动刷新确认）"
 fi
 stale=$(echo "$live" | grep -o 'v[0-9]\+\.[0-9]\+\.[0-9]\+' | sort -u | grep -v "v$VER" || true)
 [[ -z "$stale" ]] && echo "✓ 无残留旧版本号" || echo "⚠ 残留旧版本号: $stale"
