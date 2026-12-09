@@ -104,10 +104,11 @@ src = open(page, encoding="utf-8").read()
 src, n1 = re.subn(r'v\d+\.\d+\.\d+ · [^<"]+', f'v{ver} · {TAG_SUFFIX}', src)
 src, n2 = re.subn(r'© \d{4} BOSS智能筛选 · v[\d.]+', f'© 2026 BOSS智能筛选 · v{ver}', src)
 src, n3 = re.subn(r'releases/download/v[\d.]+', f'releases/download/v{ver}', src)
+    src, n3b = re.subn(r'releases/tag/v[\d.]+', f'releases/tag/v{ver}', src)
 src, n4 = re.subn(r'BOSS\.\d+\.\d+\.\d+', f'BOSS.{ver}', src)
 src, n5 = re.subn(r'更新于 [\d -]+', f'更新于 {today}', src)
 open(page, "w", encoding="utf-8").write(src)
-print(f"  badge:{n1} copyright:{n2} REL:{n3} assets:{n4} date:{n5}")
+print(f"  badge:{n1} copyright:{n2} REL:{n3} tag:{n3b} assets:{n4} date:{n5}")
 try:
     md = open(readme, encoding="utf-8").read()
 except FileNotFoundError:
