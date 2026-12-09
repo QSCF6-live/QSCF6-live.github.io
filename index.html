@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="条件可解释、数字可核对、过程可追溯的 AI 招聘筛选助手。">
 <meta name="twitter:image" content="https://qscf6-live.github.io/assets/social-card.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"条件可解释、数字可核对、过程可追溯的 AI 招聘筛选助手。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.2.1","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"条件可解释、数字可核对、过程可追溯的 AI 招聘筛选助手。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.2.2","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 <style>
@@ -139,7 +139,6 @@ section{padding:76px 0;scroll-margin-top:78px}
 
 /* showcase */
 .shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
-.shots .shot:nth-child(3){grid-column:1/-1;max-width:620px;width:100%;justify-self:center}
 .shot{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-md);overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s}
 .shot:hover{transform:translateY(-3px);border-color:var(--ac-line);box-shadow:0 18px 44px -14px rgba(16,24,40,.18)}
 .shot::after{content:"";position:absolute;inset:10px;border-radius:10px;pointer-events:none;opacity:.42;transition:opacity .25s;background:linear-gradient(var(--ac),var(--ac)) left top/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) left top/1px 17px no-repeat,linear-gradient(var(--ac),var(--ac)) right top/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) right top/1px 17px no-repeat,linear-gradient(var(--ac),var(--ac)) left bottom/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) left bottom/1px 17px no-repeat,linear-gradient(var(--ac),var(--ac)) right bottom/17px 1px no-repeat,linear-gradient(var(--ac),var(--ac)) right bottom/1px 17px no-repeat}
@@ -327,7 +326,6 @@ body.modal-open{overflow:hidden}
   .trust{grid-template-columns:1fr;margin-top:34px}
   .trust-item+.trust-item{border-left:0;border-top:1px solid var(--line)}
   .shots,.caps,.flow,.support-grid{grid-template-columns:1fr}
-  .shots .shot:nth-child(3){max-width:none}
   .caps .cap:last-child{grid-column:auto}
   .stats{grid-template-columns:1fr;gap:10px}
   .stat{display:flex;align-items:baseline;gap:14px;padding:15px 18px}
@@ -374,7 +372,7 @@ body.modal-open{overflow:hidden}
 <main id="main">
 <header class="hero">
   <div class="wrap">
-    <span class="badge"><i></i>v1.2.1 · 极简模式</span>
+    <span class="badge"><i></i>v1.2.2 · 撤销界面模式</span>
     <h1>AI 招聘筛选，<br>每一句话都<em>有据可查</em></h1>
     <p class="sub">条件写得清楚，数字核得准确，拿不准的留给人。让程序做重复劳动，把判断权留给你。</p>
     <div class="cta-row">
@@ -396,77 +394,8 @@ body.modal-open{overflow:hidden}
 
 <section id="showcase">
   <div class="wrap">
-    <div class="sec-head rv"><div class="kicker">Showcase</div><h2>两种界面，各按各的习惯</h2><p>刚上手用「极简」：选一个岗位点跑就行，条件和过程都替你收好了；熟了再切「专业」，下指令、看过程、查依据，同一屏里全有。</p></div>
+    <div class="sec-head rv"><div class="kicker">Showcase</div><h2>一个工作台，看清整批筛选</h2><p>下指令、看过程、查依据，不用在多个窗口之间来回切换。</p></div>
     <div class="shots">
-      <figure class="shot">
-        <svg viewBox="0 0 460 300" role="img" aria-label="极简模式示意：选一个岗位，点跑，下面看运行记录">
-          <rect width="460" height="300" fill="#fff"/>
-          <rect width="460" height="26" fill="#f6f7f9"/>
-          <circle cx="16" cy="13" r="4" fill="#f26d6d"/><circle cx="30" cy="13" r="4" fill="#f5c445"/><circle cx="44" cy="13" r="4" fill="#5fc46d"/>
-          <rect x="64" y="8" width="108" height="10" rx="5" fill="#e7e9ee"/>
-          <circle cx="356" cy="13" r="3" fill="#07a35c"/><text x="363" y="16" font-size="7" fill="#8a8f9e">实时连接</text><text x="446" y="16" font-size="7" fill="#8a8f9e" text-anchor="end">10:32</text>
-          <rect y="26" width="92" height="274" fill="#f6f7f9"/>
-          <line x1="92" y1="26" x2="92" y2="300" stroke="#e6e9ef"/>
-          <rect x="10" y="34" width="18" height="18" rx="6" fill="#2f6bf0"/>
-          <path d="M14.5 39h9l-3.2 3.6v3.6l-2.6 1.4v-5z" fill="#fff"/>
-          <text x="33" y="43" font-size="7.5" font-weight="700" fill="#10131a">智能筛选</text>
-          <text x="33" y="51" font-size="5.5" fill="#8b95a3">v1.2.1 · 本机运行</text>
-          <rect x="8" y="60" width="76" height="34" rx="8" fill="#fff" stroke="#e6e9ef"/>
-          <text x="13" y="70" font-size="5.8" fill="#8b95a3">今天</text>
-          <circle cx="72" cy="68" r="2.2" fill="#07a35c"/><text x="77" y="70.5" font-size="5" fill="#07a35c">实时</text>
-          <g fill="#d9dce3"><rect x="13" y="76" width="16" height="7" rx="3"/><rect x="33" y="76" width="16" height="7" rx="3"/><rect x="53" y="76" width="24" height="7" rx="3"/></g>
-          <rect x="8" y="102" width="76" height="48" rx="8" fill="#e8f0fe" stroke="#c3d4fb"/>
-          <text x="14" y="113" font-size="5.4" fill="#2f6bf0" font-weight="600">● 准备好了</text>
-          <text x="14" y="122" font-size="6.2" font-weight="700" fill="#10131a">开始筛第一批</text>
-          <rect x="14" y="126" width="64" height="11" rx="4" fill="#2f6bf0"/>
-          <text x="46" y="134" font-size="5.2" fill="#fff" text-anchor="middle">就在下面选岗位 ↓</text>
-          <text x="14" y="145" font-size="5" fill="#5a6472">选好岗位点右边的「跑」</text>
-          <g font-size="6.2" fill="#5a6472">
-            <text x="13" y="168">▸ 工作台</text>
-            <text x="13" y="183">▸ 看结果</text>
-            <text x="13" y="198">▸ 岗位与条件</text>
-            <text x="13" y="213">▸ 设置</text>
-          </g>
-          <rect x="8" y="228" width="76" height="46" rx="8" fill="#fff" stroke="#e6e9ef"/>
-          <text x="14" y="240" font-size="5.5" fill="#8b95a3">开工检查</text>
-          <circle cx="15" cy="249" r="1.6" fill="#07a35c"/><text x="20" y="251" font-size="5.2" fill="#5a6472">读简历</text><text x="78" y="251" font-size="5.2" fill="#07a35c" text-anchor="end">已配</text>
-          <circle cx="15" cy="259" r="1.6" fill="#07a35c"/><text x="20" y="261" font-size="5.2" fill="#5a6472">做判断</text><text x="78" y="261" font-size="5.2" fill="#07a35c" text-anchor="end">已配</text>
-          <circle cx="15" cy="269" r="1.6" fill="#07a35c"/><text x="20" y="271" font-size="5.2" fill="#5a6472">授权</text><text x="78" y="271" font-size="5.2" fill="#07a35c" text-anchor="end">剩 23 天</text>
-          <rect x="102" y="36" width="346" height="24" rx="7" fill="#eef3fe" stroke="#c3d4fb"/>
-          <text x="111" y="51" font-size="6.5" fill="#2f6bf0" font-weight="600">先选一个岗位，点「跑」。跑完到「看结果」看结论。</text>
-          <rect x="102" y="68" width="346" height="62" rx="9" fill="#fff" stroke="#e6e9ef"/>
-          <path d="M112 79h7l-2.6 3v2.2l-1.8 1v-3.2z" fill="none" stroke="#2f6bf0" stroke-width="1.2" stroke-linejoin="round"/>
-          <text x="123" y="86" font-size="7.5" font-weight="700" fill="#10131a">开始筛选</text>
-          <line x1="102" y1="94" x2="448" y2="94" stroke="#e6e9ef"/>
-          <text x="111" y="105" font-size="6" fill="#8b95a3">选一个岗位</text>
-          <rect x="111" y="109" width="328" height="16" rx="5" fill="#f7f8fa" stroke="#e6e9ef"/>
-          <text x="118" y="120" font-size="6.5" fill="#10131a">内容运营（成都）</text>
-          <rect x="404" y="111" width="30" height="12" rx="4.5" fill="#2f6bf0"/>
-          <text x="419" y="119.5" font-size="6" fill="#fff" text-anchor="middle" font-weight="600">跑</text>
-          <rect x="102" y="138" width="346" height="152" rx="9" fill="#fff" stroke="#e6e9ef"/>
-          <path d="M112 146h7M112 149.5h5M112 153h6" fill="none" stroke="#2f6bf0" stroke-width="1.2" stroke-linecap="round"/>
-          <text x="123" y="153" font-size="7.5" font-weight="700" fill="#10131a">运行记录</text>
-          <rect x="402" y="143" width="34" height="12" rx="4" fill="#f7f8fa" stroke="#e6e9ef"/><text x="419" y="151.5" font-size="5.2" fill="#5a6472" text-anchor="middle">无人值守</text>
-          <line x1="102" y1="161" x2="448" y2="161" stroke="#e6e9ef"/>
-          <rect x="112" y="171" width="326" height="26" rx="7" fill="#fff" stroke="#eef0f2"/>
-          <rect x="112" y="171" width="2.5" height="26" rx="1" fill="#2f6bf0"/>
-          <text x="122" y="182" font-size="6.5" fill="#16181d">已启动：内容运营（成都）</text>
-          <text x="428" y="182" font-size="5.2" fill="#8b95a3" text-anchor="end">10:31</text>
-          <text x="122" y="191" font-size="5.2" fill="#2f6bf0">处理中 12 / 248</text>
-          <rect x="112" y="203" width="326" height="26" rx="7" fill="#fff" stroke="#eef0f2"/>
-          <rect x="112" y="203" width="2.5" height="26" rx="1" fill="#07a35c"/>
-          <text x="122" y="214" font-size="6.5" fill="#16181d">评估通过 · 82 分</text>
-          <text x="428" y="214" font-size="5.2" fill="#8b95a3" text-anchor="end">10:32</text>
-          <text x="122" y="223" font-size="5.2" fill="#07a35c">依据可展开</text>
-          <rect x="112" y="235" width="326" height="26" rx="7" fill="#fff" stroke="#eef0f2"/>
-          <rect x="112" y="235" width="2.5" height="26" rx="1" fill="#07a35c"/>
-          <text x="122" y="246" font-size="6.5" fill="#16181d">招呼已发送</text>
-          <text x="428" y="246" font-size="5.2" fill="#8b95a3" text-anchor="end">10:32</text>
-          <text x="122" y="255" font-size="5.2" fill="#2f6bf0">已记入今日台账</text>
-          <text x="112" y="277" font-size="5.5" fill="#8b95a3">跑起来每一步都留在下面，不用一直盯着屏幕。</text>
-        </svg>
-        <figcaption><b>极简模式</b> · 选岗位、点跑，两步开筛<span class="mock-tag">界面示意</span></figcaption>
-      </figure>
       <figure class="shot">
         <svg viewBox="0 0 460 300" role="img" aria-label="工作台示意：左侧下指令，右侧看执行过程">
           <rect width="460" height="300" fill="#fff"/><rect width="460" height="26" fill="#f6f7f9"/>
@@ -484,7 +413,7 @@ body.modal-open{overflow:hidden}
           <rect x="276" y="164" width="164" height="62" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="164" width="3" height="62" rx="1.5" fill="#07a35c"/><rect x="286" y="171" width="13" height="13" rx="4" fill="#e8f8ee"/><path d="M289.5 177.5l2 2 4-4.5" fill="none" stroke="#07a35c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="304" y="180" font-size="7.5" fill="#16181d">评估通过 · 82 分</text><text x="432" y="180" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="190" font-size="6" fill="#2f6bf0">代码 +3 行</text><rect x="286" y="194" width="146" height="26" rx="6" fill="#0f1420"/><text x="293" y="203" font-size="5.6" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">const score = evaluate(resume);</text><text x="293" y="211" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">if (score &gt;= 80) greet();</text><text x="293" y="218" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">return { score };</text>
           <rect x="276" y="232" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="232" width="3" height="28" rx="1.5" fill="#07a35c"/><text x="288" y="248" font-size="7.5" fill="#16181d">招呼已发送</text><text x="432" y="248" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text><text x="288" y="257" font-size="6" fill="#2f6bf0">原始输出</text><rect x="276" y="266" width="164" height="20" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="266" width="3" height="20" rx="1.5" fill="#c3d4fb"/><text x="288" y="279" font-size="7.5" fill="#16181d">本批结束 · 处理 248 人</text><text x="432" y="279" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text>
         </svg>
-        <figcaption><b>专业模式</b> · 指令、过程与结果集中在同一屏<span class="mock-tag">界面示意</span></figcaption>
+        <figcaption><b>工作台</b> · 指令、过程与结果集中在同一屏<span class="mock-tag">界面示意</span></figcaption>
       </figure>
       <figure class="shot">
         <svg viewBox="0 0 460 300" role="img" aria-label="过程流示意：步骤、耗时与判断依据">
@@ -596,7 +525,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><div class="kicker">Download</div><h2>获取 BOSS智能筛选</h2><p>应用免费 · 安装后按向导配置 AI 服务</p></div>
     <div class="dl edge">
-      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.2.1 · 极简模式</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
+      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.2.2 · 撤销界面模式</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
       <div class="tips"><div><b>账号风险</b>：平台规则禁止第三方工具做自动化操作，账号可能被限流或封禁，本工具不能完全消除该风险，请先看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div><div><b>首次打开</b>：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对着它<b>右键 → 打开</b>，或到「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。</div><div><b>macOS</b>：通用版，Apple 芯片（M 系列）与 Intel 电脑都能装；把 App 拖进「应用程序」即可，首次启动会自动在桌面生成快捷方式。</div><div><b>Windows</b>：简体中文安装向导，可自选安装位置，装完自动创建桌面与开始菜单快捷方式。</div><div><b>还没决定？</b>装好后进「授权」页点一下「免费领取 3 天体验」，免注册、免手机号。</div><div><b>费用说明</b>：应用免费，AI/OCR 服务使用你自己的密钥，可能产生第三方费用。</div></div>
     </div>
@@ -633,7 +562,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap foot-in">
     <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
     <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="#notice">使用须知</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a></div>
-    <span>© 2026 BOSS智能筛选 · v1.2.1</span>
+    <span>© 2026 BOSS智能筛选 · v1.2.2</span>
   </div>
   <div class="foot-disclaimer">本工具为独立产品，与 BOSS 直聘官方无关联。AI/OCR 服务由用户自备密钥，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="#notice" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
 </footer>
@@ -641,8 +570,10 @@ body.modal-open{overflow:hidden}
 <dialog class="info-dialog" id="changelog-dialog" aria-labelledby="changelog-title">
   <div class="dialog-head"><h2 id="changelog-title">更新日志</h2><button class="dialog-close" type="button" data-close aria-label="关闭更新日志">×</button></div>
   <div class="dialog-body">
-    <h3><span class="version">v1.2.1</span>极简模式落地</h3>
-    <ul><li>极简模式改成真正的工作台：单列布局，只留「选岗位 → 跑 → 看运行记录」，对话和指令收进专业模式</li><li>极简下把「命令面板 / 过程流 / 任务起点」换成白话：「开始筛选 / 运行记录 / 选一个岗位」；「跑」升级为主按钮，「全部启动」收起，避免一次跑全部岗位</li><li>新增岗位后不再对着空条件框发呆：给三条可直接点的示例，点「用这条」即写入，并附「别写沟通能力强」这类提醒</li><li>侧边栏「下一步」不再指错路：当前就在该页时只说「就在下面」，不再给一个跳回原地的按钮</li></ul>
+    <h3><span class="version">v1.2.2</span>撤销界面模式</h3>
+    <ul><li>1.2.1 引入的「极简 / 专业」切换已移除。它实质只是把对话区藏起来，撑不起一个模式的名称，工作台回到单一布局</li><li>配套的引导条、单列布局、模式开关一并删除；本次之前的中文标题与按钮文案全部复原</li></ul>
+    <h3><span class="version">v1.2.1</span>条件示例与「下一步」修正</h3>
+    <ul><li>新增岗位后不再对着空条件框发呆：给三条可直接点的示例，点「用这条」即写入，并附「别写沟通能力强」这类提醒</li><li>侧边栏「下一步」不再指错路：当前就在该页时只说「就在下面」，不再给一个跳回原地的按钮</li></ul>
     <h3><span class="version">v1.2.0</span>首启体验重做</h3>
     <ul><li>引导从整页 5 步改成居中 4 步弹窗，中途可以关掉、回头接着填</li><li>引导第 1 步直接给你看跑完之后的界面长什么样，并能当场领 3 天试用</li><li>第 2 步原地填 OCR / AI 密钥，不再跳到设置页</li><li>授权页重写：这是什么、现在能不能用、这台电脑跑过多少次</li><li>侧边栏重做：今日状态、下一步该做什么、开工检查、极简 / 专业切换</li><li>「看结果」的四个视图合并到一页，顶部标签切换</li><li>文案去掉「落盘」「闸门」「ATS」这类内部说法</li><li>版本号改为读程序自身，不会再和实际版本对不上</li></ul>
     <h3><span class="version">v1.1.0</span>更新</h3>
@@ -678,10 +609,10 @@ body.modal-open{overflow:hidden}
 </dialog>
 
 <script>
-const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.2.1';
+const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.2.2';
 const FILES={
-  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.2.1-universal.dmg',t:'下载 for macOS',d:'拖拽安装 · 通用版同时支持 Apple 芯片与 Intel',sz:'189 MB'},alt:{href:REL+'/BOSS.1.2.1-universal-mac.zip',t:'备选：.zip 压缩包',sz:'184 MB'}},
-  win:{label:'Windows',primary:{href:REL+'/BOSS.1.2.1-win64.exe',t:'下载 for Windows',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'92 MB'}}
+  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.2.2-universal.dmg',t:'下载 for macOS',d:'拖拽安装 · 通用版同时支持 Apple 芯片与 Intel',sz:'190 MB'},alt:{href:REL+'/BOSS.1.2.2-universal-mac.zip',t:'备选：.zip 压缩包',sz:'184 MB'}},
+  win:{label:'Windows',primary:{href:REL+'/BOSS.1.2.2-win64.exe',t:'下载 for Windows',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'93 MB'}}
 };
 let os=/Windows/i.test(navigator.userAgent)?'win':'mac';
 function pick(o){if(o===os)return;os=o;const body=document.getElementById('dl-body');body.classList.add('sw');setTimeout(()=>{render();body.classList.remove('sw')},190);render()}
