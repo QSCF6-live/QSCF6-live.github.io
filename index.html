@@ -196,18 +196,23 @@ section{padding:76px 0;scroll-margin-top:78px}
 
 /* download */
 .dl{max-width:720px;margin:0 auto;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px 32px 27px;box-shadow:var(--sh-md)}
+.pair{max-width:720px;margin:14px auto 0;display:flex;align-items:center;justify-content:space-between;gap:22px;padding:17px 22px;background:var(--panel);border:1px solid var(--line);border-radius:16px;box-shadow:var(--sh-sm)}
+.pair b{display:block;font-size:14px;color:var(--tx);margin-bottom:4px;font-weight:600}
+.pair p{margin:0;font-size:13px;color:var(--tx3);line-height:1.75;max-width:60ch}
+.pair .btn{flex-shrink:0;white-space:nowrap}
+@media(max-width:760px){.pair{flex-direction:column;align-items:flex-start;gap:12px;padding:16px 19px}}
 .dl-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:19px;flex-wrap:wrap;gap:10px}
 .dl-top h3{font-size:18px;font-weight:700}
 .dl-ver{font-size:11.8px;color:var(--tx3);margin-top:2px}
 .seg{display:flex;position:relative;background:var(--segtrack);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
-.seg .seg-thumb{position:absolute;top:3px;left:3px;height:calc(100% - 6px);width:0;pointer-events:none;background:var(--panel);border-radius:8px;box-shadow:var(--sh-sm);transition:transform .34s cubic-bezier(.22,.61,.36,1),width .34s cubic-bezier(.22,.61,.36,1)}
+.seg .seg-thumb{position:absolute;top:3px;left:3px;height:calc(100% - 6px);width:0;pointer-events:none;background:var(--panel);border-radius:8px;box-shadow:var(--sh-sm);transition:transform .26s cubic-bezier(.22,.61,.36,1),width .26s cubic-bezier(.22,.61,.36,1)}
 .seg .seg-thumb::after{content:"";position:absolute;left:50%;bottom:2px;width:18px;height:2px;border-radius:2px;background:var(--ac);transform:translateX(-50%);opacity:.9}
-.seg button{position:relative;z-index:1;background:transparent;border:0;color:var(--tx2);font-size:13px;font-weight:500;padding:6px 16px;border-radius:8px;cursor:pointer;transition:all .15s}
+.seg button{position:relative;z-index:1;background:transparent;border:0;color:var(--tx2);font-size:13px;font-weight:500;padding:6px 16px;border-radius:8px;cursor:pointer;transition:background .15s,color .15s}
 .seg button.on{color:var(--ac-deep);font-weight:600}
 #dl-body{transition:opacity .22s ease,transform .28s cubic-bezier(.22,.61,.36,1)}
 #dl-body.sw{opacity:0;transform:translateY(8px)}
 .dl-main{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:var(--ac);border-radius:14px;padding:19px 23px;color:#fff;box-shadow:0 14px 32px -10px rgba(47,107,240,.42);transition:transform .16s,box-shadow .16s,background .16s}
-.dl-main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.20) 48%,transparent 64%);transform:translateX(-130%);transition:transform .85s cubic-bezier(.22,.61,.36,1)}
+.dl-main::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 32%,rgba(255,255,255,.20) 48%,transparent 64%);transform:translateX(-130%);transition:transform .62s cubic-bezier(.22,.61,.36,1)}
 a.dl-main:hover{transform:translateY(-2px);background:var(--ac-deep);box-shadow:0 18px 40px -10px rgba(47,107,240,.5)}
 a.dl-main:hover::after{transform:translateX(130%)}
 .dl-main .t{font-size:16.5px;font-weight:650}
@@ -226,9 +231,9 @@ a.dl-main:hover::after{transform:translateX(130%)}
 .qa h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
 .qa h3 button{all:unset;box-sizing:border-box;display:block;width:100%;padding:15px 47px 15px 18px;cursor:pointer;position:relative;border-radius:inherit}
 .qa h3 button:focus-visible{outline:2px solid var(--ac);outline-offset:-3px}
-.qa h3 button::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:400;color:var(--ac);transition:transform .3s cubic-bezier(.22,.61,.36,1)}
+.qa h3 button::after{content:"+";position:absolute;right:18px;top:50%;transform:translateY(-50%);font-size:17px;font-weight:400;color:var(--ac);transition:transform .22s cubic-bezier(.22,.61,.36,1)}
 .qa.open h3 button::after{transform:translateY(-50%) rotate(45deg)}
-.qa .ans{max-height:0;overflow:hidden;transition:max-height .36s cubic-bezier(.22,.61,.36,1)}
+.qa .ans{max-height:0;overflow:hidden;transition:max-height .28s cubic-bezier(.22,.61,.36,1)}
 .qa .ans p{padding:0 18px 16px;font-size:13px;color:var(--tx2);line-height:1.82}
 .qa .ans p b{color:var(--tx);font-weight:600}
 .support-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px 23px 20px;box-shadow:var(--sh-md)}
@@ -270,13 +275,13 @@ body.modal-open{overflow:hidden}
 
 /* effects */
 #fx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;display:block}
-#progress{position:fixed;left:0;top:0;height:2.5px;width:0;z-index:60;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--ac),#7aa5f7 45%,var(--ac));background-size:200% 100%;box-shadow:0 0 14px rgba(47,107,240,.55);transition:width .08s linear;pointer-events:none}
-.rv{opacity:0;transform:translateY(24px) scale(.99);filter:blur(5px);transition:opacity .7s cubic-bezier(.22,.61,.36,1),transform .7s cubic-bezier(.22,.61,.36,1),filter .7s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
-.rv.in{opacity:1;transform:none;filter:blur(0)}
-.tilt{position:relative;transform-style:preserve-3d;--rx:0deg;--ry:0deg;transform:perspective(760px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .22s}
+#progress{position:fixed;left:0;top:0;height:2.5px;width:100%;z-index:60;border-radius:0 2px 2px 0;background:linear-gradient(90deg,var(--ac),#7aa5f7 45%,var(--ac));background-size:200% 100%;box-shadow:0 0 14px rgba(47,107,240,.55);transform:scaleX(0);transform-origin:left;transition:transform .08s linear;pointer-events:none}
+.rv{opacity:0;transform:translateY(24px) scale(.99);filter:blur(3px);transition:opacity .52s cubic-bezier(.22,.61,.36,1),transform .52s cubic-bezier(.22,.61,.36,1),filter .52s cubic-bezier(.22,.61,.36,1);will-change:opacity,transform}
+.rv.in{opacity:1;transform:none;filter:blur(0);will-change:auto}
+.tilt{position:relative;transform-style:preserve-3d;--rx:0deg;--ry:0deg;transform:perspective(760px) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s,border-color .22s}
 .tilt::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:2;background:radial-gradient(240px circle at var(--mx,50%) var(--my,50%),rgba(47,107,240,.13),transparent 62%);opacity:0;transition:opacity .3s}
 .tilt:hover::after{opacity:1}
-.stg{opacity:0;transition:opacity .58s cubic-bezier(.22,.61,.36,1),transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .22s;transition-delay:var(--d,0ms),0s,0s,0s}
+.stg{opacity:0;transition:opacity .42s cubic-bezier(.22,.61,.36,1),transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .22s;transition-delay:var(--d,0ms),0s,0s,0s}
 .stg.in{opacity:1}
 #toast{position:fixed;left:50%;bottom:32px;z-index:60;transform:translate(-50%,12px);opacity:0;pointer-events:none;background:var(--panel);border:1px solid var(--ac-line);color:var(--tx);font-size:13px;padding:11px 19px 13px;border-radius:12px;box-shadow:var(--sh-md);overflow:hidden;transition:opacity .22s ease,transform .22s cubic-bezier(.22,.61,.36,1)}
 #toast.show{opacity:1;transform:translate(-50%,0)}
@@ -291,7 +296,11 @@ body.modal-open{overflow:hidden}
   .rv{opacity:1!important;transform:none!important;filter:none!important}
   .stg{opacity:1!important}
   .tilt:hover{transform:none}
-  #progress{display:none}
+  #progress{transition:none}
+}
+@media (hover:none){
+  .nav-cta:hover,.btn-p:hover,.btn-s:hover,.shot:hover,.demo-shot:hover,.step:hover,.cap:hover{transform:none;box-shadow:var(--sh-sm)}
+  .cap:hover{transform:none}
 }
 @media (prefers-color-scheme:dark){
   :root{--bg:#0e1014;--panel:#161a21;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.18);--line3:rgba(255,255,255,.30);--tx:#e9ebf1;--tx2:#a8aebc;--tx3:#8a91a1;--ac:#4f8cf0;--ac-deep:#3a76dd;--ac-soft:rgba(79,140,240,.14);--ac-line:rgba(79,140,240,.45);--sh-sm:0 1px 2px rgba(0,0,0,.45);--sh-md:0 12px 32px -12px rgba(0,0,0,.6);--navbg:rgba(14,16,20,.82);--gridln:rgba(255,255,255,.05);--dimbg:rgba(255,255,255,.10);--segtrack:#0e1014;--tipsbg:#12151b;--warn:#f0b45c;--warn-bg:#1d1710;--warn-line:rgba(240,180,92,.28);--warn-soft:rgba(240,180,92,.14)}
@@ -379,7 +388,7 @@ body.modal-open{overflow:hidden}
       <a class="btn btn-p" id="btn-primary" href="#download">下载 macOS 版<span>↓</span></a>
       <a class="btn btn-s" href="#flow">查看四步流程<span>→</span></a>
     </div>
-    <div class="meta"><span>更新于 2026-12-09</span><span>macOS 通用（Apple 芯片 &amp; Intel）/ Windows 10+</span><span>密钥仅保存在本机</span></div>
+    <div class="meta"><span>更新于 2026-12-11</span><span>macOS 通用（Apple 芯片 &amp; Intel）/ Windows 10+</span><span>密钥仅保存在本机</span></div>
     <div class="risk-bar">
       <svg class="rb-ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 20h18.8L12 4.2z"/><path d="M12 10v4.3M12 17.5v.1"/></svg>
       <p><b>使用前请先看这一条</b>：BOSS 直聘的规则禁止使用脚本、插件等第三方工具做自动化操作，账号可能被限流或封禁。本工具只能降低风险，<b>不能完全消除账号风险</b>。<a href="#notice">查看使用须知</a></p>
@@ -465,7 +474,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head rv"><div class="kicker">How it works</div><h2>四步跑完一批筛选</h2><p>你负责定标准，程序负责执行和记录。</p></div>
     <div class="flow rv">
-      <article class="step tilt"><div class="no">01</div><h3>配置岗位</h3><p>选岗位、写条件。没想好怎么写？页面里给了能一键采用的示例。</p></article>
+      <article class="step tilt"><div class="no">01</div><h3>配置岗位</h3><p>选岗位、写条件。没想好怎么写？页面里有能一键采用的示例；岗位画像也可以从「招聘分析与面试工具包」导入，判据照着需求方原话生成。</p></article>
       <article class="step tilt"><div class="no">02</div><h3>启动筛选</h3><p>程序读取名单、核对数字、调用 AI，并记录每一步。</p></article>
       <article class="step tilt"><div class="no">03</div><h3>人工复核</h3><p>疑点进入待核实清单；达标候选人才会收到招呼。</p></article>
       <article class="step tilt"><div class="no">04</div><h3>复盘迭代</h3><p>每批自动出报告，面试结果可回填，持续调整标准。</p></article>
@@ -528,6 +537,13 @@ body.modal-open{overflow:hidden}
       <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.3.1 · 头像统一</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
       <div class="tips"><div><b>账号风险</b>：平台规则禁止第三方工具做自动化操作，账号可能被限流或封禁，本工具不能完全消除该风险，请先看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div><div><b>首次打开</b>：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对着它<b>右键 → 打开</b>，或到「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。</div><div><b>macOS</b>：通用版，Apple 芯片（M 系列）与 Intel 电脑都能装；把 App 拖进「应用程序」即可，首次启动会自动在桌面生成快捷方式。</div><div><b>Windows</b>：简体中文安装向导，可自选安装位置，装完自动创建桌面与开始菜单快捷方式。</div><div><b>还没决定？</b>装好后进「授权」页点一下「免费领取 3 天体验」，免注册、免手机号。</div><div><b>费用说明</b>：应用免费，AI/OCR 服务使用你自己的密钥，可能产生第三方费用。</div></div>
+    </div>
+    <div class="pair rv">
+      <div>
+        <b>配套：招聘分析与面试工具包</b>
+        <p>岗位画像在那边画完，导出成一份文件，这里直接导入。「管理团队可以入职后培养」这种话，不会再被写成硬性门槛。</p>
+      </div>
+      <a class="btn btn-s" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener">看看这个工具<span>↗</span></a>
     </div>
   </div>
 </section>
@@ -652,17 +668,18 @@ render();window.addEventListener('resize',moveThumb);
 (function(){
   const reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const bar=document.getElementById('progress');
-  function onScroll(){if(!bar)return;const h=document.documentElement.scrollHeight-window.innerHeight,p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;bar.style.width=(p*100).toFixed(2)+'%'}
+  function onScroll(){if(!bar)return;const h=document.documentElement.scrollHeight-window.innerHeight,p=h>0?Math.min(1,Math.max(0,window.scrollY/h)):0;bar.style.transform='scaleX('+p.toFixed(4)+')'}
   window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);onScroll();
 
   (function(){
     const cv=document.getElementById('fx');if(!cv||!cv.getContext)return;
-    const ctx=cv.getContext('2d',{alpha:true}),mqDark=window.matchMedia('(prefers-color-scheme: dark)'),dpr=Math.min(2,window.devicePixelRatio||1);
-    let W=0,H=0,cols=0,rows=0,pts=[],RGB='47,107,240',raf=0,lastFrame=0,lastAct=0;const SP=46,R=132,LINK=112,mouse={x:-999,y:-999,on:false},ripples=[];
+    const ctx=cv.getContext('2d',{alpha:true}),mqDark=window.matchMedia('(prefers-color-scheme: dark)'),dpr=Math.min(1.5,window.devicePixelRatio||1);
+    let W=0,H=0,cols=0,rows=0,pts=[],RGB='47,107,240',raf=0,lastFrame=0,lastAct=0,glow=document.createElement('canvas'),glowRGB='';const SP=46,R=132,LINK=112,mouse={x:-999,y:-999,on:false},ripples=[];
     function palette(){RGB=mqDark.matches?'104,158,248':'47,107,240'}palette();
+    function buildGlow(){const S=540,px=Math.round(S*dpr);glow.width=px;glow.height=px;const g2=glow.getContext('2d');const grd=g2.createRadialGradient(px/2,px/2,0,px/2,px/2,px/2);grd.addColorStop(0,'rgba('+RGB+',0.15)');grd.addColorStop(1,'rgba('+RGB+',0)');g2.fillStyle=grd;g2.fillRect(0,0,px,px);glowRGB=RGB}
     function tNow(){return performance.now()}
     function build(){cols=Math.ceil(W/SP)+1;rows=Math.ceil(H/SP)+1;pts=new Array(cols*rows);for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const bx=i*SP+(j%2?SP/2:0),by=j*SP;pts[j*cols+i]={bx,by,x:bx,y:by}}}
-    function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=Math.max(1,Math.floor(W*dpr));cv.height=Math.max(1,Math.floor(H*dpr));cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);build();if(reduce)draw(0)}
+    function resize(){W=window.innerWidth;H=window.innerHeight;cv.width=Math.max(1,Math.floor(W*dpr));cv.height=Math.max(1,Math.floor(H*dpr));cv.style.width=W+'px';cv.style.height=H+'px';ctx.setTransform(dpr,0,0,dpr,0,0);build();if(glowRGB!==RGB)buildGlow();if(reduce)draw(0)}
     function draw(t){
       ctx.clearRect(0,0,W,H);const time=t*0.001;
       for(let ri=ripples.length-1;ri>=0;ri--){const rp=ripples[ri],age=t-rp.t0;if(age>950){ripples.splice(ri,1);continue}rp.r=age*0.42;rp.a=1-age/950}
@@ -683,10 +700,10 @@ render();window.addEventListener('resize',moveThumb);
         else{base.moveTo(p.x+1.1,p.y);base.arc(p.x,p.y,1.1,0,6.2832)}
       }
       ctx.fillStyle='rgba('+RGB+',0.15)';ctx.fill(base);
-      if(mouse.on){const g=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,270);g.addColorStop(0,'rgba('+RGB+',0.15)');g.addColorStop(1,'rgba('+RGB+',0)');ctx.fillStyle=g;ctx.fillRect(mouse.x-270,mouse.y-270,540,540)}
+      if(mouse.on){if(glowRGB!==RGB)buildGlow();ctx.drawImage(glow,mouse.x-270,mouse.y-270,540,540)}
     }
-    /* 帧率策略：交互时 30fps，静止 4 秒后降到 ~11fps；页面隐藏时完全停 */
-    function frame(t){raf=requestAnimationFrame(frame);const gap=(t-lastAct>4000)?90:33;if(t-lastFrame<gap)return;lastFrame=t;try{draw(t)}catch(e){}}
+    /* 帧率策略：交互时不限帧（跟手），静止 4 秒后降到 ~11fps（省电）；页面隐藏时完全停 */
+    function frame(t){raf=requestAnimationFrame(frame);const gap=(t-lastAct>4000)?90:0;if(t-lastFrame<gap)return;lastFrame=t;try{draw(t)}catch(e){}}
     function start(){if(!raf&&!reduce)raf=requestAnimationFrame(frame)}
     function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
     window.addEventListener('pointermove',e=>{mouse.x=e.clientX;mouse.y=e.clientY;mouse.on=true;lastAct=tNow()},{passive:true});window.addEventListener('pointerleave',()=>mouse.on=false);document.addEventListener('mouseleave',()=>mouse.on=false);
@@ -706,7 +723,7 @@ render();window.addEventListener('resize',moveThumb);
     [].slice.call(document.querySelectorAll('.rv')).concat(groups).forEach(el=>io.observe(el));
     const numIO=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;countUp(e.target);numIO.unobserve(e.target)})},{threshold:0.4});[].slice.call(document.querySelectorAll('[data-count]')).forEach(el=>numIO.observe(el));
   }else{[].slice.call(document.querySelectorAll('.rv')).forEach(el=>el.classList.add('in'));[].slice.call(document.querySelectorAll('[data-count]')).forEach(el=>el.textContent=el.dataset.count)}
-  function countUp(el){const target=parseFloat(el.dataset.count)||0;if(reduce){el.textContent=target;return}const dur=1200,t0=performance.now();function frame(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+  function countUp(el){const target=parseFloat(el.dataset.count)||0;if(reduce){el.textContent=target;return}const dur=900,t0=performance.now();function frame(t){const k=Math.min(1,(t-t0)/dur),e=k===1?1:1-Math.pow(2,-10*k);el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
 
   if(!reduce){
     [].slice.call(document.querySelectorAll('.tilt')).forEach(el=>{el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.style.setProperty('--mx',(x*100).toFixed(1)+'%');el.style.setProperty('--my',(y*100).toFixed(1)+'%');el.style.setProperty('--ry',((x-0.5)*7).toFixed(2)+'deg');el.style.setProperty('--rx',((0.5-y)*6).toFixed(2)+'deg')});el.addEventListener('pointerleave',()=>{el.style.setProperty('--rx','0deg');el.style.setProperty('--ry','0deg')})});
