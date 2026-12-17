@@ -145,6 +145,53 @@ section{padding:72px 0;scroll-margin-top:78px}
 .demo-shot figcaption{padding:14px 19px;font-size:13.5px;color:var(--tx2);border-top:1px solid var(--line);display:flex;align-items:flex-start;line-break:strict}
 .demo-shot figcaption b{color:var(--tx);font-weight:600;flex:none;white-space:nowrap;margin-right:2px}
 
+/* highlights: proof & usecases & demo tabs */
+.demo-tabs{display:flex;gap:4px;padding:10px 14px 0;border-bottom:1px solid var(--line);background:var(--panel);overflow-x:auto;scrollbar-width:none}
+.demo-tabs::-webkit-scrollbar{display:none}
+.demo-tab{position:relative;border:0;background:transparent;color:var(--tx2);font-size:13px;font-weight:500;padding:9px 13px 12px;border-radius:8px 8px 0 0;cursor:pointer;white-space:nowrap;transition:color .18s,background .18s}
+.demo-tab:hover{color:var(--tx);background:var(--tipsbg)}
+.demo-tab.on{color:var(--ac-deep);font-weight:600}
+.demo-tab.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;border-radius:2px;background:var(--ac)}
+.demo-tab .n{font-variant-numeric:tabular-nums;margin-right:6px;color:var(--tx3);font-weight:600;font-size:11.5px}
+.demo-tab.on .n{color:var(--ac-deep)}
+.demo-stage{position:relative;aspect-ratio:1440/900;background:#eef2f8;overflow:hidden}
+.demo-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .45s ease;will-change:opacity}
+.demo-stage img.on{opacity:1}
+.demo-progress{height:2px;background:var(--line);overflow:hidden}
+.demo-progress i{display:block;height:100%;width:100%;background:var(--ac);transform-origin:left;transform:scaleX(0)}
+.demo-progress i.run{animation:demoBar 4.5s linear forwards}
+@keyframes demoBar{to{transform:scaleX(1)}}
+.demo-caption{display:flex;align-items:flex-start;gap:10px;padding:13px 19px;border-top:1px solid var(--line);background:var(--panel);font-size:13.5px;color:var(--tx2);line-height:1.75;min-height:52px;line-break:strict}
+.demo-caption b{color:var(--tx);font-weight:600;flex:none;white-space:nowrap}
+.demo-caption .mock-tag{margin-left:auto;margin-top:0}
+.demo-shot:hover .demo-progress i.run{animation-play-state:paused}
+.proof{margin-top:18px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px 20px;box-shadow:var(--sh-sm)}
+.proof-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:15px}
+.proof-head h3{font-size:17px;font-weight:600;margin-top:3px}
+.proof-kicker{font-size:11.5px;font-weight:600;color:var(--ac-deep);letter-spacing:.04em}
+.proof-grid{display:grid;grid-template-columns:1.02fr 1fr 1.22fr;gap:12px}
+.proof-col{background:var(--tipsbg);border:1px solid var(--line);border-radius:12px;padding:14px 15px 12px;min-width:0}
+.proof-k{display:block;font-size:11.5px;font-weight:600;color:var(--tx3);letter-spacing:.04em;margin-bottom:7px}
+.proof-col p{font-size:13.5px;line-height:1.75;color:var(--tx)}
+.proof-col small{display:block;margin-top:8px;font-size:12px;line-height:1.65;color:var(--tx3)}
+.proof-col .ok{display:inline-flex;align-items:center;font-size:11.5px;font-weight:600;color:#0b7a45;background:#e8f8ee;border:1px solid rgba(7,163,92,.25);border-radius:999px;padding:1px 8px;margin-right:5px;vertical-align:1px}
+.usecases{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+.usc{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:17px 19px 15px}
+.usc .u-no{font-size:11.5px;font-weight:700;color:var(--ac-deep);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.usc h3{font-size:15.5px;font-weight:600;margin:7px 0 5px}
+.usc p{font-size:13.5px;color:var(--tx2);line-height:1.8}
+.step-out{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--tx3);display:flex;gap:6px;align-items:flex-start;line-height:1.65}
+.step-out span{flex:none;color:var(--ac-deep);font-weight:600;background:var(--ac-soft);border:1px solid var(--ac-line);border-radius:5px;padding:0 5px;font-size:11px;line-height:1.65;margin-top:1px}
+@media(max-width:760px){
+  .proof{padding:18px 16px 15px}
+  .proof-grid,.usecases{grid-template-columns:1fr}
+  .demo-tab{font-size:12.5px;padding:9px 10px 11px}
+  .demo-caption{flex-wrap:wrap;gap:5px 10px}
+  .demo-caption .mock-tag{margin-left:0}
+}
+@media (prefers-color-scheme:dark){
+  .proof-col .ok{background:rgba(7,163,92,.16);color:#7ad6a5;border-color:rgba(7,163,92,.3)}
+}
 /* capabilities */
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
 .stat{position:relative;overflow:hidden;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px 18px}
@@ -286,7 +333,7 @@ body.modal-open{overflow:hidden}
 }
 @media (max-width:900px){
   .caps{grid-template-columns:1fr 1fr}
-  .caps .cap:last-child{grid-column:1/-1}
+  .caps .cap:last-child{grid-column:auto}
   .flow{grid-template-columns:1fr 1fr}
   .support-grid{grid-template-columns:1fr}
   .notice-grid{grid-template-columns:1fr}
@@ -361,7 +408,7 @@ body.modal-open{overflow:hidden}
     <p class="sub">条件写得清楚，数字核得准，拿不准的留给人。</p>
     <div class="cta-row">
       <a class="btn btn-p" id="btn-primary" href="#download">下载macOS版</a>
-      <a class="btn btn-s" href="#flow">查看四步流程</a>
+      <a class="btn btn-s" href="#capabilities">看核心亮点</a>
     </div>
     <div class="meta"><span>更新于2026-12-15</span><span>macOS通用（Apple芯片 &amp; Intel）/ Windows 10+</span><span>密钥仅保存在本机</span></div>
     <div class="risk-bar">
@@ -369,24 +416,79 @@ body.modal-open{overflow:hidden}
       <p><b>使用前请先看这一条</b>：BOSS直聘的规则禁止使用脚本、插件等第三方工具做自动化操作，账号可能被限流或封禁。本工具只能降低风险，<b>不能完全消除账号风险</b>。<a href="#notice">查看使用须知</a></p>
     </div>
     <div class="trust rv">
-      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.5c0 4.4-3.2 7.7-8 9-4.8-1.3-8-4.6-8-9V6l8-2.5z"/><path d="m8.7 12 2.2 2.2 4.5-4.7"/></svg><div><b>本地优先</b><small>程序与密钥都在本机</small></div></div>
-      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><div><b>结论可解释</b><small>每条判断都能翻回原文</small></div></div>
-      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg><div><b>结果可复盘</b><small>每批结束都有数据反馈</small></div></div>
+      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 9.2h16M4 14.8h16M10.2 3.5 8.4 20.5M16.2 3.5l-1.8 17"/></svg><div><b>数字自己核对</b><small>年限、空档、多版冲突不交给模型</small></div></div>
+      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg><div><b>每条结论挂原文</b><small>通过、待人工、否决都能回查</small></div></div>
+      <div class="trust-item"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.5c0 4.4-3.2 7.7-8 9-4.8-1.3-8-4.6-8-9V6l8-2.5z"/><path d="m8.7 12 2.2 2.2 4.5-4.7"/></svg><div><b>本地运行</b><small>程序、配置与密钥都在本机</small></div></div>
     </div>
   </div>
 </header>
+
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>筛得准，也查得到为什么</h2><p>数字由程序算，判断由AI做，拿不准的留给人；试跑、批量与复盘共用同一份标准。</p></div>
+    <div class="stats rv">
+      <div class="stat"><div class="n"><span data-count="3">0</span><span class="u">类</span></div><div class="l">数字由程序重算<br>年限 · 空档 · 多版简历冲突</div></div>
+      <div class="stat"><div class="n"><span data-count="1">0</span><span class="u">份</span></div><div class="l">试跑、批量、复盘共用<br>不拿新标准倒查旧结果</div></div>
+      <div class="stat"><div class="n"><span data-count="0">0</span><span class="u">个</span></div><div class="l">硬编码密钥<br>安装包不携带密钥</div></div>
+    </div>
+    <div class="caps rv">
+      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9.2h16M4 14.8h16M10.2 3.5 8.4 20.5M16.2 3.5l-1.8 17"/></svg></div><h3>数字自己核对</h3><p>年限、空档、多版简历差异由程序重算；对不上的地方直接标记「待人工核实」，不让模型猜。</p><div class="why"><b>适合：</b>硬门槛多、简历版本杂的岗位</div></article>
+      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>每条结论挂原文</h3><p>通过、待人工、否决都能翻回简历原句；拿不准的交给人工，程序不擅自改判。</p><div class="why"><b>适合：</b>需要解释、复盘和多人协作的招聘</div></article>
+      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 12h7M8.5 16h4"/></svg></div><h3>试跑批量同一标准</h3><p>条件逐条可查，改一条就升一版；试跑先看效果，批量照着同一份判据跑。</p><div class="why"><b>适合：</b>边跑边调条件的团队</div></article>
+      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3"/><path d="M4.5 18c.8-2.6 2.5-3.8 4.5-3.8s3.7 1.2 4.5 3.8"/><path d="M15.5 6.8a3 3 0 0 1 0 5.4M19.5 18c-.5-1.8-1.5-3-2.9-3.5"/></svg></div><h3>重复打招呼有记录</h3><p>名单与材料库双记录：打过招呼的人不再打扰，重投简历只重新评估、不重复发消息。</p><div class="why"><b>适合：</b>长期招聘、候选人反复投递</div></article>
+      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18V9M10 18V5M16 18v-6M22 18H2"/></svg></div><h3>每批都有复盘</h3><p>判定分布、处理结果、回复率与各岗位对比一屏看全；可回填面试结果，台账能导出CSV。</p><div class="why"><b>适合：</b>要看筛选质量和投入产出</div></article>
+      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.5c0 4.4-3.2 7.7-8 9-4.8-1.3-8-4.6-8-9V6l8-2.5z"/><path d="m8.7 12 2.2 2.2 4.5-4.7"/></svg></div><h3>本地运行更可控</h3><p>程序、配置和密钥都在本机；简历在本机预处理，仅在调用AI判断时发送当次内容。</p><div class="why"><b>适合：</b>重视数据边界、想自己管密钥</div></article>
+    </div>
+    <div class="proof rv">
+      <div class="proof-head"><div><span class="proof-kicker">一条结论的来历</span><h3>条件 → 程序核对 → 原文依据</h3></div><span class="mock-tag">判定示例</span></div>
+      <div class="proof-grid">
+        <div class="proof-col"><span class="proof-k">筛选条件</span><p>统招本科 · 3年以上ToB SaaS销售 · 接受出差</p><small>条件是能逐条核对的规则，不是一句“要优秀”。</small></div>
+        <div class="proof-col"><span class="proof-k">程序重算</span><p>学历：本科 ✓<br>工作时间：2021.03–2024.08<br>程序核算：3年5个月 ✓</p><small>年限、空档与多版冲突不交给模型猜。</small></div>
+        <div class="proof-col"><span class="proof-k">判定 + 原文</span><p><span class="ok">通过</span>“2021.03–2024.08 · XX公司 · 大客户销售”</p><small>点开结论就能翻回简历原句。</small></div>
+      </div>
+    </div>
+    <div class="usecases rv">
+      <div class="usc"><span class="u-no">01 / 高频初筛</span><h3>每天几百份简历</h3><p>硬门槛先由程序跑一遍，人只看值得看的那一部分，不用从头翻到尾。</p></div>
+      <div class="usc"><span class="u-no">02 / 硬门槛岗位</span><h3>年限、空档、学历要卡死</h3><p>这些数字先算清楚，多版简历对不上直接标出来，AI只判该判的条件。</p></div>
+      <div class="usc"><span class="u-no">03 / 团队复盘</span><h3>换个人也能看懂</h3><p>每批判定有依据、有台账、有报告，面试结果能回填，下一批照着数据改条件。</p></div>
+    </div>
+    <div class="next-strip rv"><span class="label">接下来</span><div class="items"><span>筛选条件模板库</span><span>Excel 导出</span><span>多语言简历</span><span>猎聘、智联适配中</span></div></div>
+  </div>
+</section>
 
 <section id="showcase">
   <div class="wrap">
     <div class="sec-head rv"><h2>一个工作台，看清整批筛选</h2><p>下指令、看过程、查依据，不用在多个窗口之间来回切换。</p></div>
     <div class="shots">
       <figure class="shot">
-        <img src="assets/shot-workbench.jpg" alt="BOSS智能筛选 v1.3.1 实机工作台：左侧命令面板选择岗位并启动，右侧过程流按步骤显示结论与依据" width="1440" height="900" loading="lazy" decoding="async">
-        <figcaption><b>工作台</b> · 左侧下指令，右侧过程流实时回显每一步<span class="mock-tag">v1.3.1 实机截图</span></figcaption>
+        <svg viewBox="0 0 460 300" role="img" aria-label="工作台示意：左侧下指令，右侧看执行过程">
+          <rect width="460" height="300" fill="#fff"/><rect width="460" height="26" fill="#f6f7f9"/>
+          <circle cx="16" cy="13" r="4" fill="#f26d6d"/><circle cx="30" cy="13" r="4" fill="#f5c445"/><circle cx="44" cy="13" r="4" fill="#5fc46d"/><rect x="64" y="8" width="108" height="10" rx="5" fill="#e7e9ee"/>
+          <rect y="26" width="460" height="26" fill="#fbfcfd"/><line x1="0" y1="51.5" x2="460" y2="51.5" stroke="#e6e9ef"/><rect x="12" y="33" width="12" height="12" rx="3.5" fill="#2f6bf0"/><path d="M14.4 35.4h7.2l-2.7 3.1v2.4l-1.8 1.1v-3.5z" fill="#fff"/><text x="30" y="42.5" font-size="9" font-weight="600" fill="#16181d">智能筛选</text><circle cx="76" cy="39" r="3" fill="#07a35c"/><text x="83" y="42" font-size="8" fill="#8a8f9e">实时连接</text><rect x="402" y="35" width="46" height="8" rx="4" fill="#eef0f4"/>
+          <rect y="52" width="92" height="248" fill="#f6f7f9"/><line x1="92" y1="52" x2="92" y2="300" stroke="#e6e9ef"/><rect x="8" y="62" width="76" height="16" rx="7" fill="#e8f0fe"/><path d="M14 68h9l-3.3 3.7v2.6l-2.2 1.3v-3.9z" fill="#2f6bf0"/><text x="29" y="73.5" font-size="8" font-weight="600" fill="#2f6bf0">工作台</text>
+          <g fill="#d9dce3"><rect x="14" y="90" width="9" height="9" rx="2"/><rect x="29" y="92" width="24" height="5" rx="2.5"/><rect x="14" y="110" width="9" height="9" rx="2"/><rect x="29" y="112" width="32" height="5" rx="2.5"/><rect x="14" y="130" width="9" height="9" rx="2"/><rect x="29" y="132" width="28" height="5" rx="2.5"/><rect x="14" y="150" width="9" height="9" rx="2"/><rect x="29" y="152" width="36" height="5" rx="2.5"/><rect x="14" y="170" width="9" height="9" rx="2"/><rect x="29" y="172" width="20" height="5" rx="2.5"/></g>
+          <rect x="100" y="60" width="156" height="232" rx="12" fill="#fff" stroke="#e6e9ef"/><path d="M106 71h9l-3.3 3.7v2.6l-2.2 1.3v-3.9z" fill="none" stroke="#2f6bf0" stroke-width="1.3" stroke-linejoin="round"/><text x="119" y="78" font-size="9" font-weight="700" fill="#10131a">命令面板</text><line x1="100" y1="88" x2="256" y2="88" stroke="#e6e9ef"/><text x="112" y="102" font-size="7" fill="#8b95a3">任务起点</text><rect x="204" y="93" width="40" height="12" rx="6" fill="#fff" stroke="#e6e9ef"/><text x="224" y="101.5" font-size="6.5" fill="#5a6472" text-anchor="middle">全部启动</text><rect x="112" y="108" width="132" height="20" rx="7" fill="#f7f8fa" stroke="#e6e9ef"/><text x="120" y="121" font-size="7.5" fill="#10131a">前端工程师</text><rect x="226" y="112" width="14" height="12" rx="5" fill="#eef3fe" stroke="#c3d4fb"/><text x="233" y="120.5" font-size="6.5" fill="#2f6bf0" text-anchor="middle">跑</text>
+          <circle cx="118" cy="150" r="8" fill="#2f6bf0"/><text x="118" y="152.5" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">AI</text><rect x="132" y="136" width="112" height="30" rx="9" fill="#fff" stroke="#e6e9ef"/><text x="140" y="148" font-size="7" fill="#5a6472">要跑哪个岗位，直接说：</text><text x="140" y="159" font-size="7" fill="#5a6472">也可以点下面的快捷按钮。</text>
+          <g fill="#f7f8fa" stroke="#e6e9ef"><rect x="112" y="174" width="30" height="12" rx="6"/><rect x="146" y="174" width="24" height="12" rx="6"/><rect x="174" y="174" width="32" height="12" rx="6"/><rect x="210" y="174" width="26" height="12" rx="6"/></g><g font-size="6.5" fill="#5a6472" text-anchor="middle"><text x="127" y="182">全部启动</text><text x="158" y="182">停止</text><text x="190" y="182">快速筛选</text><text x="223" y="182">看复盘</text></g>
+          <rect x="112" y="268" width="112" height="18" rx="8" fill="#f7f8fa" stroke="#e6e9ef"/><text x="120" y="280" font-size="7" fill="#8b95a3">说点什么：跑前端岗位…</text><rect x="228" y="268" width="16" height="18" rx="6" fill="#2f6bf0"/><path d="M233 277h7M237 274l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="264" y="60" width="188" height="232" rx="12" fill="#fff" stroke="#e6e9ef"/><path d="M274 70h9M274 73.5h6M274 77h7.5" fill="none" stroke="#2f6bf0" stroke-width="1.3" stroke-linecap="round"/><text x="288" y="78" font-size="9" font-weight="700" fill="#10131a">过程流</text><rect x="422" y="68" width="20" height="12" rx="5" fill="#f7f8fa"/><text x="432" y="76.5" font-size="6.5" fill="#5a6472" text-anchor="middle">清空</text><line x1="264" y1="88" x2="452" y2="88" stroke="#e6e9ef"/>
+          <rect x="276" y="96" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="96" width="3" height="28" rx="1.5" fill="#2f6bf0"/><text x="288" y="112" font-size="7.5" fill="#16181d">已启动：前端工程师</text><text x="432" y="112" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="121" font-size="6" fill="#2f6bf0">原始输出</text>
+          <rect x="276" y="130" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="130" width="3" height="28" rx="1.5" fill="#c3d4fb"/><text x="288" y="146" font-size="7.5" fill="#16181d">筛选条件已加载</text><text x="432" y="146" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="155" font-size="6" fill="#2f6bf0">原始输出</text>
+          <rect x="276" y="164" width="164" height="62" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="164" width="3" height="62" rx="1.5" fill="#07a35c"/><rect x="286" y="171" width="13" height="13" rx="4" fill="#e8f8ee"/><path d="M289.5 177.5l2 2 4-4.5" fill="none" stroke="#07a35c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="304" y="180" font-size="7.5" fill="#16181d">评估通过 · 82分</text><text x="432" y="180" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="190" font-size="6" fill="#2f6bf0">代码+3行</text><rect x="286" y="194" width="146" height="26" rx="6" fill="#0f1420"/><text x="293" y="203" font-size="5.6" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">const score = evaluate(resume);</text><text x="293" y="211" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">if (score &gt;= 80) greet();</text><text x="293" y="218" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">return { score };</text>
+          <rect x="276" y="232" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="232" width="3" height="28" rx="1.5" fill="#07a35c"/><text x="288" y="248" font-size="7.5" fill="#16181d">招呼已发送</text><text x="432" y="248" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text><text x="288" y="257" font-size="6" fill="#2f6bf0">原始输出</text><rect x="276" y="266" width="164" height="20" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="266" width="3" height="20" rx="1.5" fill="#c3d4fb"/><text x="288" y="279" font-size="7.5" fill="#16181d">本批结束 · 处理248人</text><text x="432" y="279" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text>
+        </svg>
+        <figcaption><b>工作台</b> · 指令、过程与结果集中在同一屏<span class="mock-tag">界面示意</span></figcaption>
       </figure>
       <figure class="shot">
-        <img src="assets/shot-results.jpg" alt="BOSS智能筛选 v1.3.1 实机看结果·数据分析：区间处理总数、已打招呼、回复率、AI 判定分布与处理结果分布" width="1440" height="900" loading="lazy" decoding="async">
-        <figcaption><b>看结果 · 数据分析</b> · 判定分布、处理结果与各岗位对比<span class="mock-tag">v1.3.1 实机截图</span></figcaption>
+        <svg viewBox="0 0 460 300" role="img" aria-label="过程流示意：步骤、耗时与判断依据">
+          <rect width="460" height="300" fill="#fff"/><rect width="460" height="26" fill="#f6f7f9"/><circle cx="16" cy="13" r="4" fill="#f26d6d"/><circle cx="30" cy="13" r="4" fill="#f5c445"/><circle cx="44" cy="13" r="4" fill="#5fc46d"/><rect x="64" y="8" width="108" height="10" rx="5" fill="#e7e9ee"/><rect x="14" y="40" width="432" height="246" rx="14" fill="#fff" stroke="#e6e9ef"/><path d="M30 54h13M30 58.5h9M30 63h11" fill="none" stroke="#2f6bf0" stroke-width="1.5" stroke-linecap="round"/><text x="49" y="62" font-size="11" font-weight="700" fill="#10131a">过程流</text><rect x="352" y="52" width="14" height="14" rx="4" fill="#fff" stroke="#c8ccd3"/><path d="M355.5 56l3 3 4.5-5" fill="none" stroke="#8b95a3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="372" y="62" font-size="8.5" fill="#5a6472">无人值守</text><rect x="412" y="52" width="24" height="14" rx="5" fill="#f7f8fa" stroke="#e6e9ef"/><text x="424" y="61.5" font-size="7.5" fill="#5a6472" text-anchor="middle">清空</text><line x1="14" y1="78" x2="446" y2="78" stroke="#e6e9ef"/>
+          <g font-family="-apple-system,'PingFang SC',sans-serif">
+            <rect x="26" y="90" width="408" height="38" rx="9" fill="#eef3fe"/><rect x="26" y="90" width="3" height="38" rx="1.5" fill="#2f6bf0"/><rect x="40" y="100" width="18" height="18" rx="5" fill="#fff" stroke="#c3d4fb"/><path d="M46 106.5l6 3.5-6 3.5z" fill="#2f6bf0"/><text x="66" y="106" font-size="9.5" font-weight="600" fill="#10131a">已启动：前端工程师</text><text x="66" y="118" font-size="8" fill="#2f6bf0">原始输出</text><text x="420" y="106" font-size="8" fill="#8b95a3" text-anchor="end">09:24:06</text>
+            <rect x="26" y="136" width="408" height="38" rx="9" fill="#fff" stroke="#eef0f2"/><rect x="26" y="136" width="3" height="38" rx="1.5" fill="#c3d4fb"/><rect x="40" y="146" width="18" height="18" rx="5" fill="#eef3fe"/><path d="M45 152h8M45 156h8M45 160h5" fill="none" stroke="#2f6bf0" stroke-width="1.3" stroke-linecap="round"/><text x="66" y="152" font-size="9.5" font-weight="600" fill="#10131a">筛选条件已加载 · 12条</text><text x="66" y="164" font-size="8" fill="#2f6bf0">原始输出</text><text x="420" y="152" font-size="8" fill="#8b95a3" text-anchor="end">09:24:08</text>
+            <rect x="26" y="182" width="408" height="92" rx="9" fill="#fff" stroke="#eef0f2"/><rect x="26" y="182" width="3" height="92" rx="1.5" fill="#07a35c"/><rect x="40" y="192" width="18" height="18" rx="5" fill="#e8f8ee"/><path d="M44.5 201l3 3 6-6.5" fill="none" stroke="#07a35c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="198" font-size="9.5" font-weight="600" fill="#10131a">评估通过 · 82分</text><text x="66" y="210" font-size="8" fill="#2f6bf0">依据已展开</text><text x="420" y="198" font-size="8" fill="#8b95a3" text-anchor="end">09:24:19</text><rect x="40" y="216" width="380" height="48" rx="7" fill="#0f1420"/><text x="50" y="227" font-size="6.5" fill="#6b7890" font-family="ui-monospace,Menlo,monospace" letter-spacing=".5">EVIDENCE</text><rect x="384" y="220" width="28" height="11" rx="4" fill="none" stroke="#2b3546"/><text x="398" y="228" font-size="6" fill="#9aa7bd" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif">复制</text><text x="50" y="240" font-size="7" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">matched: 相关岗位经历 / 48 months</text><text x="50" y="251" font-size="7" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">evidence: 简历原文第12–18行</text><text x="50" y="261" font-size="7" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">decision: pass · score 82</text>
+          </g>
+        </svg>
+        <figcaption><b>过程流</b> · 每一步都有结论、依据和耗时<span class="mock-tag">界面示意</span></figcaption>
       </figure>
     </div>
   </div>
@@ -394,32 +496,22 @@ body.modal-open{overflow:hidden}
 
 <section id="demo">
   <div class="wrap">
-    <div class="sec-head rv"><h2>真实运行，不用想象</h2><p>从工作台开跑，到看结果、读分析、翻批次复盘，程序每一步都留在界面上。</p></div>
+    <div class="sec-head rv"><h2>真实运行，不用想象</h2><p>工作台、结果分析、批次复盘三屏实机原图，点着切、自动放，比录屏更清楚。</p></div>
     <figure class="demo-shot rv">
-      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.3.1 · 界面走查</span><span class="mock-tag">13秒循环</span></div>
-      <video width="1000" height="548" autoplay muted loop playsinline preload="metadata" poster="assets/poster-1000.jpg" aria-label="BOSS智能筛选 v1.3.1 界面走查：依次经过工作台、看结果概览、数据分析与批次复盘">
-        <source src="assets/demo-1000.mp4" type="video/mp4" media="(min-width: 721px)">
-        <source src="assets/demo-640.mp4" type="video/mp4">
-      </video>
-      <figcaption><b>v1.3.1 实机界面</b> · 工作台、结果概览、数据分析与批次复盘，逐屏呈现</figcaption>
+      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.3.1 · 实机界面</span><span class="mock-tag">1440×900 实机原图</span></div>
+      <div class="demo-tabs" role="tablist" aria-label="切换实机界面">
+        <button class="demo-tab on" type="button" role="tab" id="demo-tab-0" aria-selected="true" aria-controls="demoStage" data-title="工作台" data-note="左边下指令选岗位，右边过程流实时回显每一步的结论与依据。"><span class="n">01</span>工作台</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-selected="false" aria-controls="demoStage" data-title="看结果 · 数据分析" data-note="判定分布、处理结果、待人工核实与回复率一屏看全，还能按岗位对比。"><span class="n">02</span>看结果 · 数据分析</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-selected="false" aria-controls="demoStage" data-title="批次复盘" data-note="每批自动留台账：判定、招呼、中断次数都在，可导出CSV，中断了也不丢。"><span class="n">03</span>批次复盘</button>
+      </div>
+      <div class="demo-stage" id="demoStage" role="tabpanel" aria-labelledby="demo-tab-0">
+        <img class="on" src="assets/shot-workbench.jpg" alt="工作台实机界面：左侧命令面板选择岗位，右侧过程流显示筛选过程与依据" width="1440" height="900" decoding="async">
+        <img src="assets/shot-results.jpg" alt="看结果·数据分析实机界面：处理总数、已打招呼、回复率、AI判定分布与处理结果分布" width="1440" height="900" loading="lazy" decoding="async" aria-hidden="true">
+        <img src="assets/shot-batches.jpg" alt="批次复盘实机界面：运行台账、批次列表、判定与招呼统计" width="1440" height="900" loading="lazy" decoding="async" aria-hidden="true">
+      </div>
+      <div class="demo-progress" aria-hidden="true"><i></i></div>
+      <div class="demo-caption"><b id="demoTitle">工作台</b><span id="demoCaption">左边下指令选岗位，右边过程流实时回显每一步的结论与依据。</span><span class="mock-tag">实机原图</span></div>
     </figure>
-  </div>
-</section>
-
-<section id="capabilities">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>把重复劳动交给程序，把判断留给你</h2><p>让每一次筛选更快、更清楚、可复核。</p></div>
-    <div class="stats rv">
-      <div class="stat"><div class="n"><span data-count="2">0</span><span class="u">个</span></div><div class="l">支持平台<br>macOS / Windows</div></div>
-      <div class="stat"><div class="n"><span data-count="4">0</span><span class="u">步</span></div><div class="l">完成一批筛选<br>配置到复盘</div></div>
-      <div class="stat"><div class="n"><span data-count="0">0</span><span class="u">个</span></div><div class="l">硬编码密钥<br>安装包不携带密钥</div></div>
-    </div>
-    <div class="caps rv" style="margin-top:22px">
-      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 9.2h16M4 14.8h16M10.2 3.5 8.4 20.5M16.2 3.5l-1.8 17"/></svg></div><h3>数字自己核对</h3><p>年限、空档、多版简历差异由程序重算；对不上的地方直接标记，不让模型猜。</p><div class="why"><b>适合：</b> 资深岗位、硬性门槛较多的筛选</div></article>
-      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/></svg></div><h3>结论有据可查</h3><p>通过、待人工、否决都能翻回原文依据；程序只标出疑点，不擅自改判。</p><div class="why"><b>适合：</b>需要解释、需要复盘、需要多人协作的招聘</div></article>
-      <article class="cap"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3.5 20 6v5.5c0 4.4-3.2 7.7-8 9-4.8-1.3-8-4.6-8-9V6l8-2.5z"/><path d="m8.7 12 2.2 2.2 4.5-4.7"/></svg></div><h3>本地运行更可控</h3><p>程序、配置和密钥都在本机；简历在本机处理，仅在调用AI判断时发送当次内容。</p><div class="why"><b>适合：</b>重视数据边界、希望自己掌握密钥的团队</div></article>
-    </div>
-    <div class="next-strip rv"><span class="label">接下来</span><div class="items"><span>筛选条件模板库</span><span>CSV / Excel 导出</span><span>多语言简历</span></div></div>
   </div>
 </section>
 
@@ -427,10 +519,10 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head rv"><h2>四步跑完一批筛选</h2><p>你负责定标准，程序负责执行和记录。</p></div>
     <div class="flow rv">
-      <article class="step"><div class="no">01</div><h3>配置岗位</h3><p>选岗位、写条件。没想好怎么写？页面里有能一键采用的示例；岗位画像也可以从「招聘分析与面试工具包」导入，判据照着需求方原话生成。</p></article>
-      <article class="step"><div class="no">02</div><h3>启动筛选</h3><p>程序读取名单、核对数字、调用AI，并记录每一步。</p></article>
-      <article class="step"><div class="no">03</div><h3>人工复核</h3><p>疑点进入待核实清单；达标候选人才会收到招呼。</p></article>
-      <article class="step"><div class="no">04</div><h3>复盘迭代</h3><p>每批自动出报告，面试结果可回填，持续调整标准。</p></article>
+      <article class="step"><div class="no">01</div><h3>配置岗位</h3><p>选岗位、写条件。没想好怎么写？页面里有能一键采用的示例；岗位画像也可以从「招聘分析与面试工具包」导入，判据照着需求方原话生成。</p><div class="step-out"><span>产出</span>岗位画像 + 筛选条件</div></article>
+      <article class="step"><div class="no">02</div><h3>启动筛选</h3><p>程序读取名单、核对数字、调用AI，并记录每一步；试跑和批量跑的是同一份标准。</p><div class="step-out"><span>产出</span>过程流 + 每条判定依据</div></article>
+      <article class="step"><div class="no">03</div><h3>人工复核</h3><p>数字对不上、多版冲突、结论与原文矛盾的进入待核实清单；确认后，达标候选人才会收到招呼。</p><div class="step-out"><span>产出</span>待核实清单 + 达标招呼</div></article>
+      <article class="step"><div class="no">04</div><h3>复盘迭代</h3><p>每批自动出报告，面试结果可回填；看清哪条条件筛掉了人，再回来调整标准。</p><div class="step-out"><span>产出</span>批次报告 + 面试回填</div></article>
     </div>
   </div>
 </section>
@@ -503,7 +595,7 @@ body.modal-open{overflow:hidden}
 
 <section id="support">
   <div class="wrap">
-    <div class="sec-head rv"><h2>常见问题与联系方式</h2><p>关于账号风险、去重、隐私与条件配置。</p></div>
+    <div class="sec-head rv"><h2>常见问题与联系方式</h2><p>关于账号风险、去重、隐私、支持范围与条件配置。</p></div>
     <div class="support-grid">
       <div class="faq rv">
         <div class="qa"><h3><button type="button" id="faq-q0" aria-expanded="false" aria-controls="faq-a0">用这个会不会被限流或封号？</button></h3><div class="ans" id="faq-a0" role="region" aria-labelledby="faq-q0"><p><b>有可能，软件无法消除这个风险。</b>程序能降低被识别的概率，比如随机延迟、去自动化特征、限制每日打招呼、遇到风控立即熔断；但它改变不了"这是自动化工具"这件事。请下载前先看<a href="#notice" style="color:var(--ac);font-weight:600">使用须知</a>，并优先用平台自带功能。</p></div></div>
@@ -511,6 +603,7 @@ body.modal-open{overflow:hidden}
         <div class="qa"><h3><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">简历和密钥会上传到哪里？</button></h3><div class="ans" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>程序跑在你自己的电脑上，<b>密钥只存在本机</b>。简历在本机处理，仅在请求AI判断时携带当次需要判断的内容。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">AI判错了怎么办？</button></h3><div class="ans" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>每条结论都能查看依据。年限不符、多版简历冲突、结论与原文矛盾都会进入“待人工核实”，程序不会静默放行。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">筛选条件可以自己改吗？</button></h3><div class="ans" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>可以。在「岗位与条件」页里逐条增删，保存即生效，试跑和批量跑读同一份标准。没想好怎么写的时候，那里有几条可以一键采用的示例，点「用这条」就进条件列表。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">支持哪些平台和简历？</button></h3><div class="ans" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>目前只支持BOSS直聘在线简历与附件简历；猎聘、智联在逐步适配中，整体框架已经留好，后续会陆续接上。</p></div></div>
       </div>
       <aside class="support-card rv">
         <h3>直接找我</h3><p>安装、配置、定制筛选规则，都可以先聊一句。</p>
@@ -685,6 +778,31 @@ render();window.addEventListener('resize',moveThumb);
 
   const links=[].slice.call(document.querySelectorAll('.nav-r a[href^="#"]')),secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if(hasIO&&secs.length){const navIO=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px',threshold:0});secs.forEach(s=>navIO.observe(s))}
+
+  (function(){
+    const root=document.querySelector('.demo-shot');if(!root)return;
+    const tabs=[].slice.call(root.querySelectorAll('.demo-tab')),imgs=[].slice.call(root.querySelectorAll('.demo-stage img'));
+    const title=root.querySelector('#demoTitle'),cap=root.querySelector('#demoCaption'),bar=root.querySelector('.demo-progress i');
+    const stage=root.querySelector('#demoStage');
+    let idx=0,timer=0;
+    if(!tabs.length||!imgs.length)return;
+    function paint(i){
+      idx=(i+tabs.length)%tabs.length;
+      tabs.forEach((t,j)=>t.setAttribute('aria-selected',j===idx?'true':'false'));
+      tabs.forEach((t,j)=>t.classList.toggle('on',j===idx));
+      imgs.forEach((im,j)=>{im.classList.toggle('on',j===idx);if(j===idx)im.removeAttribute('aria-hidden');else im.setAttribute('aria-hidden','true')});
+      const t=tabs[idx];if(title)title.textContent=t.getAttribute('data-title')||'';if(cap)cap.textContent=t.getAttribute('data-note')||'';if(stage&&t.id)stage.setAttribute('aria-labelledby',t.id);
+    }
+    function stop(){if(timer){clearTimeout(timer);timer=0}if(bar)bar.classList.remove('run')}
+    function start(){stop();if(reduce||document.hidden)return;if(bar){void bar.offsetWidth;bar.classList.add('run')}timer=setTimeout(()=>{paint(idx+1);start()},4500)}
+    function jump(i){paint(i);start()}
+    tabs.forEach((t,j)=>t.addEventListener('click',()=>jump(j)));
+    tabs.forEach((t,j)=>t.addEventListener('keydown',e=>{if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;e.preventDefault();const n=(j+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;tabs[n].focus();jump(n)}));
+    root.addEventListener('mouseenter',stop);root.addEventListener('mouseleave',start);
+    root.addEventListener('focusin',stop);root.addEventListener('focusout',e=>{if(!root.contains(e.relatedTarget))start()});
+    document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
+    paint(0);start();
+  })();
 
   const toast=document.getElementById('toast');let toastTimer;
   function say(msg){if(!toast)return;toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
