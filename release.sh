@@ -109,6 +109,19 @@ src, n4 = re.subn(r'BOSS\.\d+\.\d+\.\d+', f'BOSS.{ver}', src)
 src, n5 = re.subn(r'更新于 [\d -]+', f'更新于 {today}', src)
 open(page, "w", encoding="utf-8").write(src)
 print(f"  badge:{n1} copyright:{n2} REL:{n3} tag:{n3b} assets:{n4} date:{n5}")
+
+# version.json：客户端「检查更新」直接读这一个文件，
+# 不用打 GitHub API（国内经常慢/限流），也不用解析 HTML。
+import json
+vj = os.path.join(os.path.dirname(page), "version.json")
+payload = {
+    "version": ver,
+    "notes": TAG_SUFFIX,
+    "url": "https://qscf6-live.github.io/",
+    "releasedAt": today,
+}
+open(vj, "w", encoding="utf-8").write(json.dumps(payload, ensure_ascii=False, indent=2) + "\n")
+print(f"  version.json → v{ver}")
 try:
     md = open(readme, encoding="utf-8").read()
 except FileNotFoundError:
@@ -132,7 +145,7 @@ PYEOF
 
 # ---------- 5. 提交 + 推送 ----------
 cd "$DIR"
-git add index.html README.md sitemap.xml
+git add index.html README.md sitemap.xml version.json
 git commit -m "v$VER: 版本更新 $( [[ -n "$REL_ID" ]] && echo "+ 资产上线" || echo "(仅版本号)" )" || echo "  (无改动，跳过提交)"
 TOKEN="$TOKEN" git -c credential.helper= \
   -c credential.helper='!f(){ echo username=QSCF6-live; echo password='"$TOKEN"'; };f' \
