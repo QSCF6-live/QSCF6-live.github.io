@@ -489,7 +489,7 @@ body.modal-open{overflow:hidden}
 .frow.in .fr-item:nth-child(2){animation-delay:.18s}
 .frow.four{grid-template-columns:repeat(2,minmax(0,1fr))}
 #controls .fcard{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:center;padding:20px}
-#controls .fdemo{height:238px;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+#controls .fdemo{height:292px;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
 #controls .fcard h3{font-size:20px;line-height:1.45}
 #controls .fcard p{font-size:14px;line-height:1.8}
 .appwin{height:100%;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 38px -20px rgba(16,24,40,.32),0 2px 7px rgba(16,24,40,.06)}
@@ -517,15 +517,11 @@ body.modal-open{overflow:hidden}
 .quota-label b{font-size:12px;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}
 .quota-label b span{font-size:8.5px;font-weight:500;color:var(--tx3)}
 .quota-track{height:4px;margin-top:7px;border-radius:999px;background:var(--segtrack);overflow:hidden}
-.quota-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac-deep));transform-origin:left}
-.frow.in .quota-track i{animation:quotaGrow .9s cubic-bezier(.22,.61,.36,1) both}
-.frow.in .quota-item:nth-child(2) .quota-track i{animation-delay:.12s}
-@keyframes quotaGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.quota-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac-deep));transform-origin:left;transition:transform .7s cubic-bezier(.22,.61,.36,1)}
+.quota-label b i{font-style:normal}
 .quota-note{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font-size:8px;color:var(--tx3)}
 .win-callout{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid var(--okline);border-radius:8px;background:var(--okbg);color:var(--oktx);font-size:9px;font-weight:600}
 .win-callout svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.win-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;font-size:8px;color:var(--tx3)}
-.win-foot .ok{color:var(--oktx)}
 .mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
 .mini-stat{padding:6px 5px;background:var(--panel);border:1px solid var(--line);border-radius:7px;text-align:center}
 .mini-stat b{display:block;font-size:13px;line-height:1.2;color:var(--tx);font-variant-numeric:tabular-nums}
@@ -539,9 +535,6 @@ body.modal-open{overflow:hidden}
 .ledger-row .job{display:flex;align-items:center;gap:4px;min-width:0;color:var(--tx);font-weight:600}
 .ledger-row .job i{width:4px;height:4px;border-radius:50%;background:var(--ac);flex:none}
 .ledger-row.stop .job i{background:var(--warn)}
-.frow.in .ledger-row{animation:rowIn .42s ease both}
-.frow.in .ledger-row:nth-child(3){animation-delay:.08s}
-.frow.in .ledger-row:nth-child(4){animation-delay:.16s}
 .ledger-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
 .spark-bars{height:22px;display:flex;align-items:flex-end;gap:3px}
 .spark-bars i{display:block;width:5px;border-radius:2px 2px 0 0;background:var(--ac-soft);border-top:2px solid var(--ac)}
@@ -553,12 +546,9 @@ body.modal-open{overflow:hidden}
 .signal-name{font-size:9px;font-weight:600;color:var(--tx);line-height:1.3}
 .signal-evidence{margin-top:2px;font-size:7.8px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .signal-pill{font-size:7.5px;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:1px 5px;white-space:nowrap}
-.frow.in .signal-item{animation:rowIn .42s ease both}
-.frow.in .signal-item:nth-child(2){animation-delay:.08s}
-.frow.in .signal-item:nth-child(3){animation-delay:.16s}
 .win-note{display:flex;align-items:center;gap:5px;margin-top:auto;font-size:8px;color:var(--tx3)}
 .win-note svg{width:11px;height:11px;flex:none;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.privacy-stage{position:relative;flex:1;min-height:88px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:radial-gradient(circle at 28% 50%,var(--ac-soft),transparent 46%),var(--tipsbg);overflow:hidden}
+.privacy-stage{position:relative;flex:1;min-height:88px;display:flex;align-items:center;justify-content:flex-start;padding-left:12px;border:1px solid var(--line);border-radius:9px;background:radial-gradient(circle at 28% 50%,var(--ac-soft),transparent 46%),var(--tipsbg);overflow:hidden}
 .privacy-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line2) .6px,transparent .6px);background-size:9px 9px;opacity:.28}
 .device{position:relative;width:82px;height:55px;padding:6px;border:1.5px solid var(--line2);border-radius:6px;background:var(--panel);box-shadow:0 8px 16px -10px rgba(16,24,40,.4);z-index:1}
 .device::after{content:"";position:absolute;left:50%;bottom:-7px;width:34px;height:4px;border:1px solid var(--line2);border-top:0;border-radius:0 0 4px 4px;transform:translateX(-50%);background:var(--panel)}
@@ -567,22 +557,75 @@ body.modal-open{overflow:hidden}
 .screen-line:nth-child(1){width:58%}.screen-line:nth-child(2){width:86%}.screen-line:nth-child(3){width:72%}.screen-line:nth-child(4){width:42%}
 .lock-badge{position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:2px solid var(--panel);z-index:2}
 .lock-badge svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.privacy-route{position:absolute;left:calc(50% + 48px);right:37px;top:50%;border-top:1px dashed var(--ac-line)}
+.privacy-route{position:absolute;left:100px;right:46px;top:50%;border-top:1px dashed var(--ac-line)}
 .privacy-route::after{content:"";position:absolute;right:-1px;top:-3px;border-left:5px solid var(--ac-line);border-top:3px solid transparent;border-bottom:3px solid transparent}
-.route-label{position:absolute;left:calc(50% + 43px);top:calc(50% - 17px);font-size:7px;color:var(--tx3);white-space:nowrap}
-.ai-node{position:absolute;right:9px;top:50%;width:29px;height:29px;transform:translateY(-50%);border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--ac-line);color:var(--ac-deep);font-size:8px;font-weight:700;box-shadow:var(--sh-sm)}
+.route-label{position:absolute;left:100px;right:46px;top:calc(50% - 16px);text-align:center;font-size:7px;color:var(--tx3);white-space:nowrap}
+.ai-node{position:absolute;right:10px;top:50%;width:29px;height:29px;transform:translateY(-50%);border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--ac-line);color:var(--ac-deep);font-size:8px;font-weight:700;box-shadow:var(--sh-sm)}
 .privacy-list{display:flex;flex-direction:column;gap:4px}
 .privacy-row{display:flex;align-items:center;gap:5px;font-size:8.5px;color:var(--tx2)}
 .privacy-row i{width:12px;height:12px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--okbg);color:var(--oktx);font-size:7px;font-style:normal;font-weight:700}
 .privacy-row b{margin-left:auto;font-size:8px;font-weight:500;color:var(--tx3)}
+.win-composer{position:relative;display:flex;align-items:center;gap:6px;margin-top:auto;padding:4px 5px 4px 7px;background:var(--panel);border:1px solid var(--line);border-radius:8px;font-size:8.5px;color:var(--tx3)}
+.comp-ic{flex:none;width:13px;height:13px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:var(--ac-soft);color:var(--ac-deep);font-size:6px;font-weight:700}
+.comp-text{flex:1;min-width:0;display:flex;align-items:center;height:12px;white-space:nowrap;overflow:hidden;color:var(--tx)}
+.comp-caret{flex:none;width:1px;height:9px;margin-left:1px;background:var(--ac-deep);animation:caretBlink 1s steps(1) infinite}
+@keyframes caretBlink{50%{opacity:0}}
+.comp-send{position:relative;flex:none;width:17px;height:17px;border-radius:6px;display:inline-flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;transition:background .16s,transform .14s}
+.comp-send>svg{width:9px;height:9px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.click-ring{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;border:1.5px solid var(--ac);opacity:0;pointer-events:none}
+.appwin.clicking .comp-send{transform:scale(.88);background:var(--ac-deep)}
+.appwin.clicking .click-ring{animation:ringPop .55s ease-out}
+@keyframes ringPop{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(2.6)}}
+.cursor{position:absolute;right:-7px;bottom:-9px;width:12px;height:12px;opacity:0;transform:translate(15px,13px);transition:opacity .3s ease,transform .45s cubic-bezier(.22,.61,.36,1);pointer-events:none;z-index:4;filter:drop-shadow(0 2px 2px rgba(15,18,30,.28))}
+.cursor svg{display:block;width:12px;height:12px}
+.appwin.armed .cursor{opacity:1;transform:translate(0,0)}
+.appwin.clicking .cursor{transform:translate(0,0) scale(.84)}
+.appwin .quota-item,.appwin .win-callout,.appwin .ledger-row,.appwin .signal-item,.appwin .win-note,.appwin .privacy-row,.appwin .mini-stat,.appwin .ledger-bottom,.appwin .signal-pill,.appwin .route-label{transition:opacity .32s ease,transform .36s cubic-bezier(.22,.61,.36,1)}
+.appwin.pre .quota-item,.appwin.pre .win-callout,.appwin.pre .ledger-row,.appwin.pre .signal-item,.appwin.pre .win-note,.appwin.pre .privacy-row,.appwin.pre .mini-stat,.appwin.pre .ledger-bottom,.appwin.pre .route-label{opacity:0;transform:translateY(5px)}
+.appwin.pre .ledger-row,.appwin.pre .signal-item{transform:translateX(5px)}
+.appwin.pre .signal-pill{opacity:0;transform:scale(.7)}
+.appwin.pre .quota-track i{transform:scaleX(0)}
+.appwin.pre .spark-bars i{transform:scaleY(0)}
+.spark-bars i{transform-origin:bottom;transition:transform .45s cubic-bezier(.22,.61,.36,1)}
+.appwin .quota-item:nth-child(2){transition-delay:.14s}
+.appwin .win-callout{transition-delay:.3s}
+.appwin .ledger-row:nth-child(2){transition-delay:.08s}
+.appwin .ledger-row:nth-child(3){transition-delay:.16s}
+.appwin .ledger-row:nth-child(4){transition-delay:.24s}
+.appwin .signal-item:nth-child(2){transition-delay:.1s}
+.appwin .signal-item:nth-child(3){transition-delay:.2s}
+.appwin .signal-item:nth-child(2) .signal-pill{transition-delay:.22s}
+.appwin .signal-item:nth-child(3) .signal-pill{transition-delay:.32s}
+.appwin .win-note{transition-delay:.36s}
+.appwin .mini-stat:nth-child(2){transition-delay:.07s}
+.appwin .mini-stat:nth-child(3){transition-delay:.14s}
+.appwin .ledger-bottom{transition-delay:.3s}
+.appwin .privacy-row:nth-child(2){transition-delay:.1s}
+.appwin .privacy-row:nth-child(3){transition-delay:.2s}
+.appwin .route-label{transition-delay:.25s}
+.pkt{position:absolute;top:-2.5px;left:0;width:5px;height:5px;border-radius:50%;background:var(--ac);opacity:0;box-shadow:0 0 0 2px var(--ac-soft)}
+.appwin.sending .pkt{animation:pktRun 1s ease-in-out both}
+@keyframes pktRun{0%{left:0;opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1)}85%{opacity:1}100%{left:100%;opacity:0;transform:scale(.6)}}
+.appwin.sending .device{animation:devPulse .6s ease}
+@keyframes devPulse{40%{transform:scale(1.06)}}
+.appwin.sending .ai-node{animation:nodePulse .5s ease-out .75s 2}
+@keyframes nodePulse{0%{box-shadow:0 0 0 0 var(--ac-line)}100%{box-shadow:0 0 0 7px transparent}}
+.prompt-send{position:relative;transition:transform .14s,background .14s}
+.prompt-send .cursor{width:18px;height:18px;right:-11px;bottom:-13px}
+.prompt-send .cursor svg{width:18px;height:18px}
+.hero-stage.armed .prompt-send .cursor{opacity:1;transform:translate(0,0)}
+.hero-stage.clicking .prompt-send{transform:scale(.95);background:var(--ac-deep)}
+.click-ring-lg{position:absolute;inset:-2px;border-radius:14px;border:1.5px solid var(--ac);opacity:0;pointer-events:none}
+.hero-stage.clicking .click-ring-lg{animation:ringPopLg .55s ease-out}
+@keyframes ringPopLg{0%{opacity:.85;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
 @media (max-width:1100px){.frow.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:980px){
   #controls .fcard{grid-template-columns:1fr;gap:16px}
-  #controls .fdemo{height:250px}
+  #controls .fdemo{height:300px}
 }
 @media (max-width:760px){
   #controls .fcard{padding:16px}
-  #controls .fdemo{height:228px}
+  #controls .fdemo{height:284px}
   #controls .fcard h3{font-size:18px}
 }
 @media (prefers-color-scheme:dark){.appwin{box-shadow:0 20px 42px -22px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.35)}}
@@ -684,7 +727,7 @@ body.modal-open{overflow:hidden}
             <div class="prompt-demo">
               <span class="prompt-ic" aria-hidden="true">AI</span>
               <div class="prompt-box"><span id="typeText">帮我筛选：本科，3年以上B端销售，能出差</span><span class="caret" aria-hidden="true"></span></div>
-              <span class="prompt-send" aria-hidden="true">开始筛选</span>
+              <span class="prompt-send" aria-hidden="true">开始筛选<span class="click-ring-lg"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
             </div>
             <div class="chips" aria-hidden="true">
               <span class="chip c1"><i>✓</i>本科</span>
@@ -775,8 +818,8 @@ body.modal-open{overflow:hidden}
     <div class="frow four rv">
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>安全运行中</span></div>
+          <div class="appwin" data-type="先筛10份看看" data-busy="筛选中…">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">安全运行中</span></span></div>
             <div class="win-body">
               <div class="win-rail">
                 <span class="rail-logo">B</span>
@@ -789,18 +832,18 @@ body.modal-open{overflow:hidden}
                 <div class="win-heading"><span>今日配额</span><span class="win-chip">自动管控</span></div>
                 <div class="quota-stack">
                   <div class="quota-item">
-                    <div class="quota-label"><span>简历查看</span><b>12<span>/30</span></b></div>
+                    <div class="quota-label"><span>简历查看</span><b><i data-countto="12">12</i><span>/30</span></b></div>
                     <div class="quota-track"><i style="width:40%"></i></div>
                     <div class="quota-note"><span>剩余18次</span><span>不浪费查看</span></div>
                   </div>
                   <div class="quota-item">
-                    <div class="quota-label"><span>今日招呼</span><b>26<span>/60</span></b></div>
+                    <div class="quota-label"><span>今日招呼</span><b><i data-countto="26">26</i><span>/60</span></b></div>
                     <div class="quota-track"><i style="width:43%"></i></div>
                     <div class="quota-note"><span>剩余34次</span><span>到上限即停</span></div>
                   </div>
                 </div>
                 <div class="win-callout"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg><span>配额守住，不硬跑</span></div>
-                <div class="win-foot"><span>上次运行09:42</span><span class="ok">正常结束</span></div>
+                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
@@ -809,8 +852,8 @@ body.modal-open{overflow:hidden}
       </article>
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>台账已更新</span></div>
+          <div class="appwin" data-type="看下本周台账" data-busy="汇总中…">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">台账已更新</span></span></div>
             <div class="win-body">
               <div class="win-rail">
                 <span class="rail-logo">B</span>
@@ -822,9 +865,9 @@ body.modal-open{overflow:hidden}
               <div class="win-main">
                 <div class="win-heading"><span>批次复盘</span><span class="win-chip">本周</span></div>
                 <div class="mini-stats">
-                  <div class="mini-stat"><b>444</b><span>已处理</span></div>
-                  <div class="mini-stat"><b>73</b><span>通过</span></div>
-                  <div class="mini-stat"><b>16.4%</b><span>通过率</span></div>
+                  <div class="mini-stat"><b data-countto="444">444</b><span>已处理</span></div>
+                  <div class="mini-stat"><b data-countto="73">73</b><span>通过</span></div>
+                  <div class="mini-stat"><b data-countto="16.4%">16.4%</b><span>通过率</span></div>
                 </div>
                 <div class="ledger-table">
                   <div class="ledger-head"><span>岗位</span><span>处理</span><span>通过</span></div>
@@ -833,9 +876,10 @@ body.modal-open{overflow:hidden}
                   <div class="ledger-row stop"><span class="job"><i></i>中断</span><span class="muted">查看受限</span><b class="muted">--</b></div>
                 </div>
                 <div class="ledger-bottom">
-                  <div class="spark-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:72%"></i></div>
+                  <div class="spark-bars"><i style="height:38%"></i><i style="height:62%;transition-delay:.04s"></i><i style="height:48%;transition-delay:.08s"></i><i style="height:82%;transition-delay:.12s"></i><i style="height:58%;transition-delay:.16s"></i><i style="height:100%;transition-delay:.2s"></i><i style="height:72%;transition-delay:.24s"></i></div>
                   <div class="ledger-summary"><b>3个批次已归档</b>中断原因也留下</div>
                 </div>
+                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
@@ -844,8 +888,8 @@ body.modal-open{overflow:hidden}
       </article>
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>本机核对中</span></div>
+          <div class="appwin" data-type="核对这3份简历" data-busy="核对中…">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">本机核对中</span></span></div>
             <div class="win-body">
               <div class="win-rail">
                 <span class="rail-logo">B</span>
@@ -862,6 +906,7 @@ body.modal-open{overflow:hidden}
                   <div class="signal-item"><span class="signal-avatar">C</span><div><div class="signal-name">求职意向不符</div><div class="signal-evidence">期望岗位：内容运营</div></div><span class="signal-pill">待核实</span></div>
                 </div>
                 <div class="win-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.1"/></svg><span>只提示，不自动否决</span></div>
+                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
@@ -870,8 +915,8 @@ body.modal-open{overflow:hidden}
       </article>
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>本机模式</span></div>
+          <div class="appwin" data-type="用AI帮我看这份简历" data-busy="发送中…">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">本机模式</span></span></div>
             <div class="win-body">
               <div class="win-rail">
                 <span class="rail-logo">B</span>
@@ -884,13 +929,14 @@ body.modal-open{overflow:hidden}
                 <div class="win-heading"><span>数据与隐私</span><span class="win-chip">最小化发送</span></div>
                 <div class="privacy-stage">
                   <div class="device"><div class="device-screen"><span class="screen-line"></span><span class="screen-line"></span><span class="screen-line"></span><span class="screen-line"></span></div><span class="lock-badge"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
-                  <span class="route-label">按需发送</span><span class="privacy-route"></span><span class="ai-node">AI</span>
+                  <span class="route-label">按需发送</span><span class="privacy-route"><i class="pkt"></i></span><span class="ai-node">AI</span>
                 </div>
                 <div class="privacy-list">
                   <div class="privacy-row"><i>✓</i><span>简历原文件</span><b>不出本机</b></div>
                   <div class="privacy-row"><i>✓</i><span>API密钥</span><b>只存本机</b></div>
                   <div class="privacy-row"><i>✓</i><span>云端账号</span><b>0个</b></div>
                 </div>
+                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
@@ -1243,10 +1289,10 @@ render();window.addEventListener('resize',moveThumb);
     const scenes=[].slice.call(root.querySelectorAll('.scene')),tabs=[].slice.call(root.querySelectorAll('.stage-tab'));
     const typeEl=document.getElementById('typeText'),scanEl=document.getElementById('scanNum');
     const fullText=typeEl?typeEl.textContent.trim():'';
-    let idx=0,timer=0,typer=0,countRaf=0;
+    let idx=0,timer=0,typer=0,countRaf=0,clickTimers=[];
     if(!scenes.length||!tabs.length)return;
-    function clearAnims(){if(typer){clearInterval(typer);typer=0}if(countRaf){cancelAnimationFrame(countRaf);countRaf=0}}
-    function typePrompt(){if(!typeEl)return;if(typer){clearInterval(typer);typer=0}if(reduce){typeEl.textContent=fullText;return}typeEl.textContent='';let i=0;typeEl.textContent=fullText.slice(0,0);typer=setInterval(()=>{i++;typeEl.textContent=fullText.slice(0,i);if(i>=fullText.length){clearInterval(typer);typer=0}},38)}
+    function clearAnims(){if(typer){clearInterval(typer);typer=0}if(countRaf){cancelAnimationFrame(countRaf);countRaf=0}while(clickTimers.length)clearTimeout(clickTimers.pop());root.classList.remove('armed','clicking')}
+    function typePrompt(){if(!typeEl)return;if(typer){clearInterval(typer);typer=0}if(reduce){typeEl.textContent=fullText;return}typeEl.textContent='';let i=0;typeEl.textContent=fullText.slice(0,0);typer=setInterval(()=>{i++;typeEl.textContent=fullText.slice(0,i);if(i>=fullText.length){clearInterval(typer);typer=0;clickTimers.push(setTimeout(()=>root.classList.add('armed'),380));clickTimers.push(setTimeout(()=>root.classList.add('clicking'),900));clickTimers.push(setTimeout(()=>root.classList.remove('clicking'),1180));clickTimers.push(setTimeout(()=>root.classList.remove('armed'),1750))}},38)}
     function countTo(el,to,dur){const t0=performance.now();function step(t){const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
     function animateScan(){if(!scanEl)return;if(reduce){scanEl.textContent='128';return}scanEl.textContent='0';if(countRaf)cancelAnimationFrame(countRaf);const t0=performance.now();function step(t){const k=Math.min(1,(t-t0)/1400),e=1-Math.pow(1-k,3);scanEl.textContent=Math.round(128*e);if(k<1)countRaf=requestAnimationFrame(step)}countRaf=requestAnimationFrame(step)}
     function animateResults(){const nums=[].slice.call(root.querySelectorAll('.res b[data-to]'));nums.forEach(el=>{const to=parseInt(el.getAttribute('data-to'),10)||0;if(reduce){el.textContent=to;return}el.textContent='0';const t0=performance.now();function step(t){const k=Math.min(1,(t-t0)/900),e=1-Math.pow(1-k,3);el.textContent=Math.round(to*e);if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)})}
@@ -1267,6 +1313,76 @@ render();window.addEventListener('resize',moveThumb);
     root.addEventListener('focusout',()=>{if(!root.matches(':hover')&&!root.querySelector(':focus-visible')){root.classList.remove('paused');const b=root.querySelector('.stage-tab.on .bar');if(b){const n=b.cloneNode(true);b.parentNode.replaceChild(n,b)}start()}});
     document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();else start()});
     paint(0);start();
+  })();
+
+  (function(){
+    const root=document.querySelector('#controls .frow.four');if(!root)return;
+    const cards=[].slice.call(root.querySelectorAll('.appwin')).map(function(w){
+      const st=w.querySelector('.st-txt');
+      return {w:w,typed:w.querySelector('.comp-typed'),nums:[].slice.call(w.querySelectorAll('[data-countto]')),st:st,idle:st?st.textContent:'',busy:w.getAttribute('data-busy')||'处理中…',text:w.getAttribute('data-type')||'',gen:0};
+    });
+    if(!cards.length||reduce)return;
+    const CYCLE=7600,STARTS=[0,650,1300,1950],timers=[];
+    function later(fn,ms){timers.push(setTimeout(fn,ms))}
+    function clearTimers(){while(timers.length)clearTimeout(timers.pop())}
+    function zeroFor(to){if(to.indexOf('%')>=0)return to.indexOf('.')>=0?'0.0%':'0%';return to.indexOf('.')>=0?'0.0':'0'}
+    function countTo(el,to,dur,delay,card){
+      const raw=to.replace('%',''),dec=raw.indexOf('.')>=0,suf=to.slice(raw.length),target=parseFloat(raw)||0,g=card.gen;
+      later(function(){
+        if(card.gen!==g)return;
+        let t0=0;
+        function step(t){
+          if(card.gen!==g)return;
+          if(!t0)t0=t;
+          const k=Math.max(0,Math.min(1,(t-t0)/dur)),e=1-Math.pow(1-k,3),v=target*e;
+          el.textContent=(dec?v.toFixed(1):Math.round(v))+suf;
+          if(k<1)requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+      },delay);
+    }
+    function prep(c){
+      c.gen++;
+      c.w.classList.add('pre');c.w.classList.remove('armed','clicking','sending');
+      if(c.typed)c.typed.textContent='';
+      if(c.st)c.st.textContent=c.idle;
+      c.nums.forEach(function(el){el.textContent=zeroFor(el.getAttribute('data-countto'))});
+    }
+    function play(c,offset){
+      prep(c);
+      const text=c.text,T=text.length;
+      const tType=offset+760,tClick=tType+T*72+340;
+      later(function(){c.w.classList.add('armed')},tClick-520);
+      for(let n=1;n<=T;n++)later((function(k){return function(){if(c.typed)c.typed.textContent=text.slice(0,k)}})(n),tType+(n-1)*72);
+      later(function(){c.w.classList.add('clicking')},tClick);
+      later(function(){
+        c.w.classList.remove('clicking');
+        c.w.classList.remove('pre');
+        if(c.st)c.st.textContent=c.busy;
+        c.nums.forEach(function(el,i){countTo(el,el.getAttribute('data-countto'),720,i*90,c)});
+      },tClick+210);
+      later(function(){c.w.classList.remove('armed')},tClick+900);
+      later(function(){if(c.st)c.st.textContent=c.idle},tClick+1500);
+      if(c.w.querySelector('.pkt')){
+        later(function(){c.w.classList.add('sending')},tClick+60);
+        later(function(){c.w.classList.remove('sending')},tClick+1700);
+      }
+    }
+    let running=false;
+    function loop(){
+      clearTimers();
+      cards.forEach(function(c,i){play(c,STARTS[i]||0)});
+      timers.push(setTimeout(function(){if(running)loop()},CYCLE));
+    }
+    if('IntersectionObserver'in window){
+      const io=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(e.isIntersecting){if(!running){running=true;loop()}}
+          else{running=false;clearTimers()}
+        });
+      },{threshold:0.12});
+      io.observe(root);
+    }else{running=true;loop()}
   })();
 
   const toast=document.getElementById('toast');let toastTimer;
