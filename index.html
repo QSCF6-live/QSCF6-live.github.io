@@ -485,6 +485,24 @@ body.modal-open{overflow:hidden}
 .fr-item:first-child b{color:var(--warn)}
 .frow.in .fr-item{animation:rowIn .45s ease both}
 .frow.in .fr-item:nth-child(2){animation-delay:.18s}
+.frow.four{grid-template-columns:repeat(4,1fr)}
+@media (max-width:1100px){.frow.four{grid-template-columns:repeat(2,1fr)}}
+.fd-meter{display:flex;flex-direction:column;gap:11px}
+.fm-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--tx2)}
+.fm-row>span:first-child{width:52px;flex:none}
+.fm-bar{flex:1;height:6px;border-radius:999px;background:var(--segtrack);overflow:hidden}
+.fm-bar i{display:block;height:100%;border-radius:999px;background:var(--ac)}
+.fm-row b{margin-left:auto;flex:none;font-size:11.5px;font-variant-numeric:tabular-nums}
+.fm-tag{align-self:flex-start;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--oktx);background:var(--okbg);border:1px solid var(--okline);border-radius:999px;padding:2px 9px}
+.fd-ledger{display:flex;flex-direction:column;gap:8px}
+.fl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--tx2)}
+.fl-row .fl-job{font-weight:600;color:var(--tx)}
+.fl-row .fl-meta{margin-left:6px;font-size:11.5px;color:var(--tx3)}
+.fl-row b{flex:none;font-size:11.5px;font-weight:600;color:var(--tx3)}
+.fd-local{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px}
+.fl-device{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--tx);font-size:13.5px}
+.fl-tags{display:flex;flex-wrap:wrap;gap:6px}
+.fl-tags span{font-size:11.5px;color:var(--tx2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
 .flow.flow-3{grid-template-columns:repeat(3,1fr)}
 @media (prefers-color-scheme:dark){
   :root{--oktx:#7ad6a5;--okbg:rgba(7,163,92,.16);--okline:rgba(7,163,92,.3)}
@@ -663,6 +681,52 @@ body.modal-open{overflow:hidden}
         </div>
         <h3>拿不准的，留给你</h3>
         <p>信息对不上或证据不够时，它会标出来等你确认，不会自己乱判。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="controls">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>权益不白花、每批有复盘、疑点标给你、数据不出本机。</p></div>
+    <div class="frow four rv">
+      <article class="fcard">
+        <div class="fdemo fd-meter" aria-hidden="true">
+          <div class="fm-row"><span>查看权益</span><div class="fm-bar"><i style="width:40%"></i></div><b>12/30</b></div>
+          <div class="fm-row"><span>今日招呼</span><div class="fm-bar"><i style="width:43%"></i></div><b>26/60</b></div>
+          <span class="fm-tag">到上限自动停</span>
+        </div>
+        <h3>权益不白花</h3>
+        <p>看不出方向的人不点简历、不耗查看次数；招呼到上限自动停，通道失败跳过的人下次可放回。</p>
+      </article>
+      <article class="fcard">
+        <div class="fdemo fd-ledger" aria-hidden="true">
+          <div class="fl-row"><div><span class="fl-job">前端岗</span><span class="fl-meta">248人</span></div><b>通过42</b></div>
+          <div class="fl-row"><div><span class="fl-job">运营岗</span><span class="fl-meta">196人</span></div><b>通过31</b></div>
+          <div class="fl-row"><div><span class="fl-job">中断</span><span class="fl-meta">查看受限</span></div><b>未记名单</b></div>
+        </div>
+        <h3>每批都有账复盘</h3>
+        <p>多岗位、多批次留台账：处理数、判定构成、招呼数和中断原因都记下，日报聚合，下次照着改。</p>
+      </article>
+      <article class="fcard">
+        <div class="fdemo freview" aria-hidden="true">
+          <div class="fr-item"><span class="fr-dot warn"></span>两段工作时间对不上<b>待核实</b></div>
+          <div class="fr-item"><span class="fr-dot warn"></span>经历描述同质化<b>待核实</b></div>
+          <div class="fr-item"><span class="fr-dot warn"></span>求职意向不符<b>待核实</b></div>
+        </div>
+        <h3>疑点先标给你</h3>
+        <p>时间线冲突、经历同质化、技能与经历不符、意向不符、站外引流，标出疑点并附依据；只提示，不改结论。</p>
+      </article>
+      <article class="fcard">
+        <div class="fdemo fd-local" aria-hidden="true">
+          <div class="fl-device">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+            你的电脑
+          </div>
+          <div class="fl-tags"><span>简历不出本机</span><span>密钥只存本机</span><span>0云端账号</span></div>
+        </div>
+        <h3>数据留在本机</h3>
+        <p>程序跑在自己电脑上；调用AI时只发送当次需要的内容，官网不收简历和密钥。</p>
       </article>
     </div>
   </div>
