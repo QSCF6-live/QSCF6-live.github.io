@@ -94,6 +94,8 @@ h1 em{font-style:normal;color:var(--ac);background-image:linear-gradient(var(--a
 .notice-lead svg{flex:none;width:21px;height:21px;margin-top:2px;stroke:var(--warn);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .notice-lead p{margin:0;font-size:15px;line-height:1.85;color:var(--tx2)}
 .notice-lead b{color:var(--warn);font-weight:600}
+.record-note{display:inline-flex;align-items:center;gap:7px;margin-top:8px;padding:4px 10px;border:1px solid var(--okline);border-radius:999px;background:var(--okbg);color:var(--oktx);font-size:12.5px;font-weight:600}
+.record-note i{width:5px;height:5px;border-radius:50%;background:var(--oktx);flex:none}
 .notice-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:left}
 .notice-card{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:17px 18px 15px}
 .notice-card h3{margin:0 0 7px;font-size:14.5px;font-weight:600;color:var(--tx);display:flex;align-items:center;gap:8px}
@@ -485,24 +487,105 @@ body.modal-open{overflow:hidden}
 .fr-item:first-child b{color:var(--warn)}
 .frow.in .fr-item{animation:rowIn .45s ease both}
 .frow.in .fr-item:nth-child(2){animation-delay:.18s}
-.frow.four{grid-template-columns:repeat(4,1fr)}
-@media (max-width:1100px){.frow.four{grid-template-columns:repeat(2,1fr)}}
-.fd-meter{display:flex;flex-direction:column;gap:11px}
-.fm-row{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--tx2)}
-.fm-row>span:first-child{width:52px;flex:none}
-.fm-bar{flex:1;height:6px;border-radius:999px;background:var(--segtrack);overflow:hidden}
-.fm-bar i{display:block;height:100%;border-radius:999px;background:var(--ac)}
-.fm-row b{margin-left:auto;flex:none;font-size:11.5px;font-variant-numeric:tabular-nums}
-.fm-tag{align-self:flex-start;margin-top:2px;font-size:11.5px;font-weight:600;color:var(--oktx);background:var(--okbg);border:1px solid var(--okline);border-radius:999px;padding:2px 9px}
-.fd-ledger{display:flex;flex-direction:column;gap:8px}
-.fl-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:12.5px;color:var(--tx2)}
-.fl-row .fl-job{font-weight:600;color:var(--tx)}
-.fl-row .fl-meta{margin-left:6px;font-size:11.5px;color:var(--tx3)}
-.fl-row b{flex:none;font-size:11.5px;font-weight:600;color:var(--tx3)}
-.fd-local{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:11px}
-.fl-device{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--tx);font-size:13.5px}
-.fl-tags{display:flex;flex-wrap:wrap;gap:6px}
-.fl-tags span{font-size:11.5px;color:var(--tx2);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.frow.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+#controls .fcard{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:center;padding:20px}
+#controls .fdemo{height:238px;margin:0;padding:0;background:transparent;border:0;border-radius:0;box-shadow:none;overflow:visible}
+#controls .fcard h3{font-size:20px;line-height:1.45}
+#controls .fcard p{font-size:14px;line-height:1.8}
+.appwin{height:100%;display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 18px 38px -20px rgba(16,24,40,.32),0 2px 7px rgba(16,24,40,.06)}
+.win-top{height:28px;flex:none;display:flex;align-items:center;gap:7px;padding:0 9px;background:var(--tipsbg);border-bottom:1px solid var(--line);font-size:8.5px;color:var(--tx3)}
+.win-dots{display:flex;gap:4px;flex:none}
+.win-dots i{width:5px;height:5px;border-radius:50%;background:var(--line3)}
+.win-dots i:first-child{background:#ef7a73}.win-dots i:nth-child(2){background:#e9bd55}.win-dots i:nth-child(3){background:#66bf7b}
+.win-title{font-weight:600;color:var(--tx2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.win-state{margin-left:auto;display:inline-flex;align-items:center;gap:4px;flex:none;font-size:8px;color:var(--oktx)}
+.win-state i{width:4px;height:4px;border-radius:50%;background:var(--oktx);animation:winPulse 2s ease-in-out infinite}
+@keyframes winPulse{50%{opacity:.35;transform:scale(.75)}}
+.win-body{display:flex;flex:1;min-height:0}
+.win-rail{width:36px;flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;padding:8px 0;background:var(--tipsbg);border-right:1px solid var(--line)}
+.rail-logo{width:19px;height:19px;border-radius:6px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;font-size:9px;font-weight:700;margin-bottom:3px}
+.rail-item{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--tx3)}
+.rail-item.on{background:var(--ac-soft);color:var(--ac-deep)}
+.rail-item svg{width:11px;height:11px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.rail-avatar{width:18px;height:18px;margin-top:auto;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--line);font-size:8px;font-weight:600;color:var(--tx2)}
+.win-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px;padding:10px;background:linear-gradient(180deg,var(--panel),var(--tipsbg))}
+.win-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:10.5px;font-weight:600;color:var(--tx)}
+.win-chip{flex:none;font-size:7.8px;font-weight:500;color:var(--tx3);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 6px}
+.quota-stack{display:flex;flex-direction:column;gap:7px}
+.quota-item{padding:8px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.quota-label{display:flex;align-items:baseline;justify-content:space-between;gap:6px;font-size:9px;color:var(--tx2)}
+.quota-label b{font-size:12px;line-height:1;color:var(--tx);font-variant-numeric:tabular-nums}
+.quota-label b span{font-size:8.5px;font-weight:500;color:var(--tx3)}
+.quota-track{height:4px;margin-top:7px;border-radius:999px;background:var(--segtrack);overflow:hidden}
+.quota-track i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,var(--ac),var(--ac-deep));transform-origin:left}
+.frow.in .quota-track i{animation:quotaGrow .9s cubic-bezier(.22,.61,.36,1) both}
+.frow.in .quota-item:nth-child(2) .quota-track i{animation-delay:.12s}
+@keyframes quotaGrow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.quota-note{display:flex;justify-content:space-between;gap:6px;margin-top:5px;font-size:8px;color:var(--tx3)}
+.win-callout{display:flex;align-items:center;gap:6px;padding:7px 8px;border:1px solid var(--okline);border-radius:8px;background:var(--okbg);color:var(--oktx);font-size:9px;font-weight:600}
+.win-callout svg{width:12px;height:12px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.win-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;font-size:8px;color:var(--tx3)}
+.win-foot .ok{color:var(--oktx)}
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.mini-stat{padding:6px 5px;background:var(--panel);border:1px solid var(--line);border-radius:7px;text-align:center}
+.mini-stat b{display:block;font-size:13px;line-height:1.2;color:var(--tx);font-variant-numeric:tabular-nums}
+.mini-stat span{display:block;margin-top:2px;font-size:7.5px;color:var(--tx3)}
+.ledger-table{border:1px solid var(--line);border-radius:8px;background:var(--panel);overflow:hidden}
+.ledger-head,.ledger-row{display:grid;grid-template-columns:1.45fr .65fr .7fr;gap:4px;align-items:center;padding:5px 7px}
+.ledger-head{font-size:7.5px;color:var(--tx3);background:var(--tipsbg)}
+.ledger-row{font-size:8.8px;color:var(--tx2);border-top:1px solid var(--line)}
+.ledger-row b{font-size:8.8px;font-weight:600;color:var(--tx);text-align:right;font-variant-numeric:tabular-nums}
+.ledger-row .muted{color:var(--tx3);font-weight:500}
+.ledger-row .job{display:flex;align-items:center;gap:4px;min-width:0;color:var(--tx);font-weight:600}
+.ledger-row .job i{width:4px;height:4px;border-radius:50%;background:var(--ac);flex:none}
+.ledger-row.stop .job i{background:var(--warn)}
+.frow.in .ledger-row{animation:rowIn .42s ease both}
+.frow.in .ledger-row:nth-child(3){animation-delay:.08s}
+.frow.in .ledger-row:nth-child(4){animation-delay:.16s}
+.ledger-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:8px;margin-top:auto}
+.spark-bars{height:22px;display:flex;align-items:flex-end;gap:3px}
+.spark-bars i{display:block;width:5px;border-radius:2px 2px 0 0;background:var(--ac-soft);border-top:2px solid var(--ac)}
+.ledger-summary{text-align:right;font-size:7.8px;line-height:1.55;color:var(--tx3)}
+.ledger-summary b{display:block;font-size:9px;color:var(--tx2);font-weight:600}
+.signal-list{display:flex;flex-direction:column;gap:6px}
+.signal-item{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:6px;align-items:center;padding:7px;background:var(--panel);border:1px solid var(--line);border-radius:8px}
+.signal-avatar{width:22px;height:22px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--ac-soft);color:var(--ac-deep);font-size:8.5px;font-weight:700}
+.signal-name{font-size:9px;font-weight:600;color:var(--tx);line-height:1.3}
+.signal-evidence{margin-top:2px;font-size:7.8px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.signal-pill{font-size:7.5px;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:1px 5px;white-space:nowrap}
+.frow.in .signal-item{animation:rowIn .42s ease both}
+.frow.in .signal-item:nth-child(2){animation-delay:.08s}
+.frow.in .signal-item:nth-child(3){animation-delay:.16s}
+.win-note{display:flex;align-items:center;gap:5px;margin-top:auto;font-size:8px;color:var(--tx3)}
+.win-note svg{width:11px;height:11px;flex:none;fill:none;stroke:var(--ac);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.privacy-stage{position:relative;flex:1;min-height:88px;display:flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:9px;background:radial-gradient(circle at 28% 50%,var(--ac-soft),transparent 46%),var(--tipsbg);overflow:hidden}
+.privacy-stage::before{content:"";position:absolute;inset:0;background-image:radial-gradient(var(--line2) .6px,transparent .6px);background-size:9px 9px;opacity:.28}
+.device{position:relative;width:82px;height:55px;padding:6px;border:1.5px solid var(--line2);border-radius:6px;background:var(--panel);box-shadow:0 8px 16px -10px rgba(16,24,40,.4);z-index:1}
+.device::after{content:"";position:absolute;left:50%;bottom:-7px;width:34px;height:4px;border:1px solid var(--line2);border-top:0;border-radius:0 0 4px 4px;transform:translateX(-50%);background:var(--panel)}
+.device-screen{position:relative;height:100%;padding:5px;border-radius:3px;background:var(--ac-soft);overflow:hidden}
+.screen-line{height:3px;margin-bottom:4px;border-radius:999px;background:var(--ac-line)}
+.screen-line:nth-child(1){width:58%}.screen-line:nth-child(2){width:86%}.screen-line:nth-child(3){width:72%}.screen-line:nth-child(4){width:42%}
+.lock-badge{position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:var(--ac);color:#fff;border:2px solid var(--panel);z-index:2}
+.lock-badge svg{width:10px;height:10px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.privacy-route{position:absolute;left:calc(50% + 48px);right:37px;top:50%;border-top:1px dashed var(--ac-line)}
+.privacy-route::after{content:"";position:absolute;right:-1px;top:-3px;border-left:5px solid var(--ac-line);border-top:3px solid transparent;border-bottom:3px solid transparent}
+.route-label{position:absolute;left:calc(50% + 43px);top:calc(50% - 17px);font-size:7px;color:var(--tx3);white-space:nowrap}
+.ai-node{position:absolute;right:9px;top:50%;width:29px;height:29px;transform:translateY(-50%);border-radius:9px;display:flex;align-items:center;justify-content:center;background:var(--panel);border:1px solid var(--ac-line);color:var(--ac-deep);font-size:8px;font-weight:700;box-shadow:var(--sh-sm)}
+.privacy-list{display:flex;flex-direction:column;gap:4px}
+.privacy-row{display:flex;align-items:center;gap:5px;font-size:8.5px;color:var(--tx2)}
+.privacy-row i{width:12px;height:12px;flex:none;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--okbg);color:var(--oktx);font-size:7px;font-style:normal;font-weight:700}
+.privacy-row b{margin-left:auto;font-size:8px;font-weight:500;color:var(--tx3)}
+@media (max-width:1100px){.frow.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:980px){
+  #controls .fcard{grid-template-columns:1fr;gap:16px}
+  #controls .fdemo{height:250px}
+}
+@media (max-width:760px){
+  #controls .fcard{padding:16px}
+  #controls .fdemo{height:228px}
+  #controls .fcard h3{font-size:18px}
+}
+@media (prefers-color-scheme:dark){.appwin{box-shadow:0 20px 42px -22px rgba(0,0,0,.8),0 2px 8px rgba(0,0,0,.35)}}
 .flow.flow-3{grid-template-columns:repeat(3,1fr)}
 @media (prefers-color-scheme:dark){
   :root{--oktx:#7ad6a5;--okbg:rgba(7,163,92,.16);--okline:rgba(7,163,92,.3)}
@@ -511,7 +594,7 @@ body.modal-open{overflow:hidden}
   .stage-dots i:first-child{background:#8a5555}.stage-dots i:nth-child(2){background:#8a774b}.stage-dots i:nth-child(3){background:#4e8060}
 }
 @media (max-width:900px){
-  .frow,.flow.flow-3{grid-template-columns:1fr}
+  .frow,.frow.four,.flow.flow-3{grid-template-columns:1fr}
   .fdemo{height:auto;min-height:132px}
 }
 @media (max-width:760px){
@@ -691,42 +774,128 @@ body.modal-open{overflow:hidden}
     <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>权益不白花、每批有复盘、疑点标给你、数据不出本机。</p></div>
     <div class="frow four rv">
       <article class="fcard">
-        <div class="fdemo fd-meter" aria-hidden="true">
-          <div class="fm-row"><span>查看权益</span><div class="fm-bar"><i style="width:40%"></i></div><b>12/30</b></div>
-          <div class="fm-row"><span>今日招呼</span><div class="fm-bar"><i style="width:43%"></i></div><b>26/60</b></div>
-          <span class="fm-tag">到上限自动停</span>
-        </div>
-        <h3>权益不白花</h3>
-        <p>看不出方向的人不点简历、不耗查看次数；招呼到上限自动停，通道失败跳过的人下次可放回。</p>
-      </article>
-      <article class="fcard">
-        <div class="fdemo fd-ledger" aria-hidden="true">
-          <div class="fl-row"><div><span class="fl-job">前端岗</span><span class="fl-meta">248人</span></div><b>通过42</b></div>
-          <div class="fl-row"><div><span class="fl-job">运营岗</span><span class="fl-meta">196人</span></div><b>通过31</b></div>
-          <div class="fl-row"><div><span class="fl-job">中断</span><span class="fl-meta">查看受限</span></div><b>未记名单</b></div>
-        </div>
-        <h3>每批都有账复盘</h3>
-        <p>多岗位、多批次留台账：处理数、判定构成、招呼数和中断原因都记下，日报聚合，下次照着改。</p>
-      </article>
-      <article class="fcard">
-        <div class="fdemo freview" aria-hidden="true">
-          <div class="fr-item"><span class="fr-dot warn"></span>两段工作时间对不上<b>待核实</b></div>
-          <div class="fr-item"><span class="fr-dot warn"></span>经历描述同质化<b>待核实</b></div>
-          <div class="fr-item"><span class="fr-dot warn"></span>求职意向不符<b>待核实</b></div>
-        </div>
-        <h3>疑点先标给你</h3>
-        <p>时间线冲突、经历同质化、技能与经历不符、意向不符、站外引流，标出疑点并附依据；只提示，不改结论。</p>
-      </article>
-      <article class="fcard">
-        <div class="fdemo fd-local" aria-hidden="true">
-          <div class="fl-device">
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--ac)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
-            你的电脑
+        <div class="fdemo fwin" aria-hidden="true">
+          <div class="appwin">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>安全运行中</span></div>
+            <div class="win-body">
+              <div class="win-rail">
+                <span class="rail-logo">B</span>
+                <span class="rail-item on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <span class="rail-avatar">L</span>
+              </div>
+              <div class="win-main">
+                <div class="win-heading"><span>今日配额</span><span class="win-chip">自动管控</span></div>
+                <div class="quota-stack">
+                  <div class="quota-item">
+                    <div class="quota-label"><span>简历查看</span><b>12<span>/30</span></b></div>
+                    <div class="quota-track"><i style="width:40%"></i></div>
+                    <div class="quota-note"><span>剩余18次</span><span>不浪费查看</span></div>
+                  </div>
+                  <div class="quota-item">
+                    <div class="quota-label"><span>今日招呼</span><b>26<span>/60</span></b></div>
+                    <div class="quota-track"><i style="width:43%"></i></div>
+                    <div class="quota-note"><span>剩余34次</span><span>到上限即停</span></div>
+                  </div>
+                </div>
+                <div class="win-callout"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg><span>配额守住，不硬跑</span></div>
+                <div class="win-foot"><span>上次运行09:42</span><span class="ok">正常结束</span></div>
+              </div>
+            </div>
           </div>
-          <div class="fl-tags"><span>简历不出本机</span><span>密钥只存本机</span><span>0云端账号</span></div>
         </div>
-        <h3>数据留在本机</h3>
-        <p>程序跑在自己电脑上；调用AI时只发送当次需要的内容，官网不收简历和密钥。</p>
+        <div class="fcopy"><h3>权益不白花</h3><p>看不出方向的人不点简历、不耗查看次数；招呼到上限自动停，失败跳过的人下次可放回。</p></div>
+      </article>
+      <article class="fcard">
+        <div class="fdemo fwin" aria-hidden="true">
+          <div class="appwin">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>台账已更新</span></div>
+            <div class="win-body">
+              <div class="win-rail">
+                <span class="rail-logo">B</span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+                <span class="rail-item on"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <span class="rail-avatar">L</span>
+              </div>
+              <div class="win-main">
+                <div class="win-heading"><span>批次复盘</span><span class="win-chip">本周</span></div>
+                <div class="mini-stats">
+                  <div class="mini-stat"><b>444</b><span>已处理</span></div>
+                  <div class="mini-stat"><b>73</b><span>通过</span></div>
+                  <div class="mini-stat"><b>16.4%</b><span>通过率</span></div>
+                </div>
+                <div class="ledger-table">
+                  <div class="ledger-head"><span>岗位</span><span>处理</span><span>通过</span></div>
+                  <div class="ledger-row"><span class="job"><i></i>前端岗</span><span>248</span><b>42</b></div>
+                  <div class="ledger-row"><span class="job"><i></i>运营岗</span><span>196</span><b>31</b></div>
+                  <div class="ledger-row stop"><span class="job"><i></i>中断</span><span class="muted">查看受限</span><b class="muted">--</b></div>
+                </div>
+                <div class="ledger-bottom">
+                  <div class="spark-bars"><i style="height:38%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:72%"></i></div>
+                  <div class="ledger-summary"><b>3个批次已归档</b>中断原因也留下</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fcopy"><h3>每批都有账复盘</h3><p>多岗位、多批次留台账：处理数、判定构成、招呼数和中断原因都记下，日报聚合，下次照着改。</p></div>
+      </article>
+      <article class="fcard">
+        <div class="fdemo fwin" aria-hidden="true">
+          <div class="appwin">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>本机核对中</span></div>
+            <div class="win-body">
+              <div class="win-rail">
+                <span class="rail-logo">B</span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
+                <span class="rail-item on"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></span>
+                <span class="rail-avatar">L</span>
+              </div>
+              <div class="win-main">
+                <div class="win-heading"><span>候选人核实</span><span class="win-chip">3条待核实</span></div>
+                <div class="signal-list">
+                  <div class="signal-item"><span class="signal-avatar">A</span><div><div class="signal-name">工作时间冲突</div><div class="signal-evidence">两段经历重叠2个月</div></div><span class="signal-pill">待核实</span></div>
+                  <div class="signal-item"><span class="signal-avatar">B</span><div><div class="signal-name">经历描述同质化</div><div class="signal-evidence">3段经历表述高度相似</div></div><span class="signal-pill">待核实</span></div>
+                  <div class="signal-item"><span class="signal-avatar">C</span><div><div class="signal-name">求职意向不符</div><div class="signal-evidence">期望岗位：内容运营</div></div><span class="signal-pill">待核实</span></div>
+                </div>
+                <div class="win-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.1"/></svg><span>只提示，不自动否决</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fcopy"><h3>疑点先标给你</h3><p>时间线冲突、经历同质化、技能与经历不符、意向不符、站外引流，标出疑点并附依据；只提示，不改结论。</p></div>
+      </article>
+      <article class="fcard">
+        <div class="fdemo fwin" aria-hidden="true">
+          <div class="appwin">
+            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i>本机模式</span></div>
+            <div class="win-body">
+              <div class="win-rail">
+                <span class="rail-logo">B</span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
+                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
+                <span class="rail-avatar">L</span>
+              </div>
+              <div class="win-main">
+                <div class="win-heading"><span>数据与隐私</span><span class="win-chip">最小化发送</span></div>
+                <div class="privacy-stage">
+                  <div class="device"><div class="device-screen"><span class="screen-line"></span><span class="screen-line"></span><span class="screen-line"></span><span class="screen-line"></span></div><span class="lock-badge"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
+                  <span class="route-label">按需发送</span><span class="privacy-route"></span><span class="ai-node">AI</span>
+                </div>
+                <div class="privacy-list">
+                  <div class="privacy-row"><i>✓</i><span>简历原文件</span><b>不出本机</b></div>
+                  <div class="privacy-row"><i>✓</i><span>API密钥</span><b>只存本机</b></div>
+                  <div class="privacy-row"><i>✓</i><span>云端账号</span><b>0个</b></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="fcopy"><h3>数据留在本机</h3><p>程序跑在自己电脑上；调用AI时只发送当次需要的内容，官网不收简历和密钥。</p></div>
       </article>
     </div>
   </div>
@@ -808,7 +977,7 @@ body.modal-open{overflow:hidden}
     <div class="notice-wrap rv">
       <div class="notice-lead">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 20h18.8L12 4.2z"/><path d="M12 10v4.3M12 17.5v.1"/></svg>
-        <p><b>先说清楚</b>：BOSS直聘不允许用第三方工具自动操作，账号可能被限流或封号。这个工具只能降低风险，不能保证安全；能不能接受，由你决定。</p>
+        <p><b>先说清楚</b>：BOSS直聘不允许用第三方工具自动操作，账号可能被限流或封号。这个工具只能降低风险，不能保证安全；能不能接受，由你决定。<br><span class="record-note"><i></i>截至目前，尚未收到封禁记录反馈；但不代表没有风险。</span></p>
       </div>
       <div class="notice-grid">
         <article class="notice-card">
@@ -856,7 +1025,7 @@ body.modal-open{overflow:hidden}
     <div class="sec-head rv"><h2>还有问题？</h2></div>
     <div class="support-grid">
       <div class="faq rv">
-        <div class="qa"><h3><button type="button" id="faq-q0" aria-expanded="false" aria-controls="faq-a0">用这个会不会被封号？</button></h3><div class="ans" id="faq-a0" role="region" aria-labelledby="faq-q0"><p>有可能。它能降低被发现的概率，但不能保证账号安全；介意的话，建议别用。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q0" aria-expanded="false" aria-controls="faq-a0">用这个会不会被封号？</button></h3><div class="ans" id="faq-a0" role="region" aria-labelledby="faq-q0"><p>有可能。截至目前，尚未收到封禁记录反馈，但自动操作仍有风险；它能降低被发现的概率，不能保证账号安全，介意的话建议别用。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">会不会给同一个人发两次招呼？</button></h3><div class="ans" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>不会。打过招呼的人会记下来；对方重投简历，只会重新评估，不会再发第二条。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">我的简历和密钥会上传吗？</button></h3><div class="ans" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>程序跑在你自己的电脑上，密钥只存在本机。只有让AI判断时，才会把当次需要看的内容发出去。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">AI看错了怎么办？</button></h3><div class="ans" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>对不上、拿不准的会进入“待人工核实”，等你确认，不会直接放行；每条结论都能点开看原句。</p></div></div>
