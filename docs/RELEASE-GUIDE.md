@@ -1,6 +1,16 @@
 # 下载站发布指南
 
-一句话：**构建 → 校验 → `./release.sh` → 完事**。
+一句话：**写 CHANGELOG → 构建 → 校验 → `release` → 完事**。
+
+## 0. 先写更新说明（必做）
+
+发版前在项目根目录 `CHANGELOG.md` 顶部加一节（最新在上），标题写成 `## vX.Y.Z — YYYY-MM-DD`，下面按「新增 / 修复 / 调整 / 移除」分组写 bullet。脚本要求这一节存在，否则拒绝发版。
+
+这一节会被脚本同时用于三处：
+
+- GitHub Release 正文
+- 官网「更新日志」弹窗对应版本条目
+- README「最近更新」块（`<!-- LATEST_RELEASE:START/END -->` 之间自动重写）
 
 ## 1. 构建新版本安装包
 
@@ -10,15 +20,17 @@
 # macOS（arm64）
 mv .env .env.hidden-build && npx electron-builder --mac && mv .env.hidden-build .env
 
-# Windows x64（需 Rosetta + wine，首次已装好）
-mv .env .env.hidden-build && npx electron-builder --win && mv .env.hidden-build .env
+# Windows x64（在 Windows 上直接打；构建时临时移走 .env）
+mv .env .env.hidden-build && npx electron-builder --win --publish never && mv .env.hidden-build .env
 ```
 
 产物在 `release/` 下，命名形如：
 
-- `BOSS智能筛选-<版本>-arm64.dmg` / `BOSS智能筛选-<版本>-arm64-mac.zip` / `BOSS智能筛选 Setup <版本>.exe`
+- 上传到 GitHub 时统一改名为：`BOSS.<版本>-universal.dmg` / `BOSS.<版本>-universal-mac.zip` / `BOSS.<版本>-win64.exe`（GitHub 会剥离中文资产名）
 
 **安全红线：公开产物不得包含 `.env`**（构建时 mv 走、构建后 mv 回来；zip 可用 `unzip -l | grep .env` 复核，release.sh 也会自动扫描 zip）。
+
+macOS 资产的云端构建/冒烟：`.github/workflows/macos.yml`（workflow_dispatch 或推 `v*` tag 触发），产物在 Actions 的 artifact 里；下载后重命名为 `BOSS.<版本>-universal.dmg` / `-universal-mac.zip` 再发布。
 
 构建 Electron 相关注意：
 
@@ -30,17 +42,21 @@ mv .env .env.hidden-build && npx electron-builder --win && mv .env.hidden-build 
 
 ```bash
 cd download-site/gh-pages
-./release.sh 1.0.1 \
-  --dmg "../../release/BOSS智能筛选-1.0.1-arm64.dmg" \
-  --zip "../../release/BOSS智能筛选-1.0.1-arm64-mac.zip" \
-  --exe "../../release/BOSS智能筛选 Setup 1.0.1.exe"
+# Windows / macOS 都可以（release.sh 只是 release.js 的包装）
+node release.js 1.5.3 \
+  --dmg "../../release/BOSS.1.5.3-universal.dmg" \
+  --zip "../../release/BOSS.1.5.3-universal-mac.zip" \
+  --exe "../../release/BOSS.1.5.3-win64.exe" \
+  --suffix "一句话亮点（显示在徽章与 version.json 的 notes）"
 ```
 
-脚本自动完成：zip 安全校验 → 建/复用 Release → 上传资产（自动改名）→ 可下载性抽验 → 页面 5 处版本号替换 → commit/push → 线上部署验证。
+脚本自动完成：zip 的 .env 安全扫描 → 建/复用 Release（正文=CHANGELOG 该节）→ 上传资产（自动改名，同名旧资产先删）→ Range 抽验 → index.html（徽章 / 下载区版本行 / 链接 / 资产名 / 大小 / 更新日志条目 / 版权年份）→ README（最近更新块 / 链接 / 最新版本行）→ CHANGELOG.md 同步 → version.json / sitemap.xml → commit/push → 45 秒后线上验证。
 
-只改页面版本号不发资产：`./release.sh 1.0.1`。
+只改页面版本号不发资产：`node release.js 1.5.3 --suffix "..."`；不做上传与推送：加 `--site-only --no-push`。
 
-凭据：PAT 存 `~/.dsh/github.json`（chmod 600），脚本自动读取。
+凭据读取顺序：环境变量 `GITHUB_TOKEN` → `~/.dsh/github.json` 的 token → `git credential fill`。
+
+发版不再删除旧 Release——历史版本的更新说明要留在 GitHub 上。
 
 ## 3. GitHub 资产命名规则（坑）
 
