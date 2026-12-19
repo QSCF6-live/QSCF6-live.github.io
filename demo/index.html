@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>简历评分示例 · BOSS智能筛选</title>
+<meta name="description" content="BOSS智能筛选「简历评分工作台」的静态示例：同一套判据、同一套输出——是否通过、岗位匹配分 0–100、分数依据、优点与不足。示例数据为虚构，不调用 AI。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<link rel="canonical" href="https://qscf6-live.github.io/demo/">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<style>
+:root{
+  --bg:#fbfbfc;--panel:#fff;--line:rgba(15,18,30,.09);--line2:rgba(15,18,30,.18);--line3:rgba(15,18,30,.28);
+  --tx:#16181d;--tx2:#565b6b;--tx3:#6b7280;
+  --ac:#2f6bf0;--ac-deep:#1f56d6;--ac-soft:#eef3fe;--ac-line:rgba(47,107,240,.35);
+  --sh-sm:0 1px 2px rgba(16,24,40,.05);--sh-md:0 12px 32px -12px rgba(16,24,40,.14);
+  --navbg:rgba(251,251,252,.82);--dimbg:rgba(15,18,30,.08);
+  --segtrack:#f1f2f5;--tipsbg:#f6f7f9;--r:16px;
+  --warn:#a4530a;--warn-bg:#fff7ea;--warn-line:rgba(164,83,10,.26);--warn-soft:rgba(164,83,10,.07);
+  --ok:#157f3d;--ok-bg:#ecfdf3;--ok-line:rgba(21,127,61,.24);
+  --bad:#b42318;--bad-bg:#fef3f2;--bad-line:rgba(180,35,24,.24);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--tx);-webkit-font-smoothing:antialiased;line-height:1.7}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.skip-link{position:absolute;left:-9999px;top:0;background:var(--tx);color:#fff;padding:8px 14px;border-radius:0 0 8px 0;z-index:100}
+.skip-link:focus{left:0}
+
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:var(--navbg);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:62px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15.5px;white-space:nowrap}
+.brand svg{width:28px;height:28px;border-radius:7px;display:block}
+.nav-r{display:flex;align-items:center;gap:22px;font-size:14.5px;color:var(--tx2)}
+.nav-r a:hover{color:var(--tx)}
+.nav-cta{background:var(--ac);color:#fff !important;padding:8px 16px;border-radius:9px;font-weight:600;box-shadow:0 1px 2px rgba(31,86,214,.22)}
+.nav-cta:hover{background:var(--ac-deep)}
+@media(max-width:720px){.nav-r a:not(.nav-cta){display:none}}
+
+.hero{padding:52px 0 6px}
+.badge{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--tx3)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--ac);display:block;flex:none}
+h1{font-size:clamp(30px,4.6vw,44px);line-height:1.2;margin:14px 0 10px;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--ac)}
+.sub{color:var(--tx2);font-size:16px;margin:0;max-width:62ch}
+
+.demo-body{padding:26px 0 0}
+.case-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 4px}
+.case-tab{border:1px solid var(--line2);background:var(--panel);border-radius:10px;padding:9px 16px;font:inherit;font-size:13.5px;font-weight:600;color:var(--tx2);cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:border-color .16s,background .16s,color .16s}
+.case-tab:hover{border-color:var(--ac-line);color:var(--tx)}
+.case-tab.on{border-color:var(--ac);background:var(--ac-soft);color:var(--ac-deep)}
+.case-tab .n{font-size:11px;font-weight:600;color:var(--tx3);font-variant-numeric:tabular-nums}
+.case-tab.on .n{color:var(--ac-deep)}
+.case-tab:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+
+.score-grid{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);gap:22px;align-items:start;margin-top:16px}
+@media(max-width:860px){.score-grid{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh-md);padding:22px 24px;min-width:0}
+h3{font-size:15px;margin:0 0 10px;font-weight:700}
+h4{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx3);margin:20px 0 9px;font-weight:600}
+.job-title{font-size:18px;font-weight:700;line-height:1.4;margin:0 0 2px}
+.job-meta{color:var(--tx2);font-size:13.5px;margin:0 0 2px}
+.criteria-list{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:13.3px;color:var(--tx2);line-height:1.6}
+.criteria-list li{display:flex;gap:9px;align-items:baseline}
+.tag{flex:none;font-size:11.5px;font-weight:600;line-height:1.5;padding:1px 7px;border-radius:6px;border:1px solid var(--line)}
+.tag-gate{color:var(--ac-deep);background:var(--ac-soft);border-color:var(--ac-line)}
+.tag-plus{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.tag-ref{color:var(--tx2);background:var(--tipsbg)}
+.mock-tag{display:inline-block;font-size:11px;color:var(--tx3);border:1px solid var(--line);border-radius:5px;padding:0 6px;line-height:1.6;font-weight:500;vertical-align:middle;margin-left:6px}
+.resume-text{white-space:pre-wrap;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;font-size:12.6px;line-height:1.8;background:var(--tipsbg);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;color:var(--tx);overflow-x:auto}
+
+.score-head{display:flex;align-items:center;gap:18px;margin-bottom:14px}
+.score-dial{--p:0;--c:var(--ac);width:104px;height:104px;border-radius:50%;flex:none;background:conic-gradient(var(--c) calc(var(--p) * 1%), var(--segtrack) 0);display:grid;place-items:center;position:relative}
+.score-dial::before{content:"";position:absolute;inset:8px;background:var(--panel);border-radius:50%}
+.score-dial-in{position:relative;text-align:center;line-height:1.15}
+.score-dial-in b{display:block;font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.score-dial-in span{font-size:11px;color:var(--tx3)}
+.verdict{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13.5px;padding:3px 12px;border-radius:99px;border:1px solid var(--line2)}
+.verdict.pass{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-line)}
+.verdict.review{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-line)}
+.verdict.fail{color:var(--bad);background:var(--bad-bg);border-color:var(--bad-line)}
+.score-meta{font-size:12.5px;color:var(--tx3);margin-top:5px}
+.basis{font-size:13.2px;color:var(--tx2);margin:0 0 12px}
+.basis b{color:var(--tx);font-weight:600;margin-right:4px}
+.conclusion{font-size:14.5px;margin:0 0 16px;padding:12px 14px;background:var(--ac-soft);border:1px solid var(--ac-line);border-radius:12px;line-height:1.75}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:4px}
+@media(max-width:640px){.cols{grid-template-columns:1fr}}
+.pts-title{font-size:13px;font-weight:700;margin:0 0 6px}
+.pts-title.pro{color:var(--ok)}
+.pts-title.con{color:var(--warn)}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:13px;line-height:1.65;color:var(--tx2)}
+.pts li{padding-left:19px;position:relative}
+.pts.pro li::before{content:"✓";position:absolute;left:0;top:0;color:var(--ok);font-weight:700}
+.pts.con li::before{content:"!";position:absolute;left:1px;top:0;color:var(--warn);font-weight:800}
+.review{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.review li{display:flex;gap:11px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);font-size:13px}
+.review li:last-child{border-bottom:0;padding-bottom:2px}
+.dot{flex:none;width:9px;height:9px;border-radius:50%;margin-top:7px}
+.dot.s-pass{background:var(--ok)}
+.dot.s-warn{background:#d97706}
+.dot.s-fail{background:var(--bad)}
+.rv-main{min-width:0}
+.rv-main b{display:block;font-weight:600;font-size:13px;line-height:1.6}
+.rv-main span{color:var(--tx2);line-height:1.6}
+.rv-state{margin-left:auto;flex:none;font-size:12px;font-weight:600;color:var(--tx3);white-space:nowrap;padding-top:1px}
+.rv-state.pass{color:var(--ok)}
+.rv-state.warn{color:var(--warn)}
+.rv-state.fail{color:var(--bad)}
+.score-foot{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:12px;color:var(--tx3);display:flex;gap:14px;flex-wrap:wrap}
+
+.demo-note{margin:22px 0 0;font-size:12.5px;color:var(--tx3);line-height:1.85}
+.demo-note b{color:var(--tx2);font-weight:600}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;padding:12px 22px;font-size:15px;font-weight:600;transition:transform .16s,box-shadow .16s,border-color .16s,background .16s}
+.btn:hover{transform:translateY(-1px)}
+.btn-p{background:var(--ac);color:#fff;box-shadow:0 1px 2px rgba(31,86,214,.22)}
+.btn-p:hover{background:var(--ac-deep)}
+.btn-s{border:1px solid var(--line2);color:var(--tx);background:var(--panel);box-shadow:var(--sh-sm)}
+
+footer{margin-top:58px;border-top:1px solid var(--line);padding:26px 0 50px;font-size:13px;color:var(--tx3)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--tx2)}
+footer a:hover{color:var(--tx)}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主要内容</a>
+
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="../">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BOSS智能筛选
+    </a>
+    <div class="nav-r">
+      <a href="../">官网首页</a>
+      <a href="../#demo">实机界面</a>
+      <a href="../#download">下载</a>
+      <a class="nav-cta" href="../#download">获取应用</a>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<header class="hero">
+  <div class="wrap">
+    <span class="badge"><i></i>简历评分工作台 · 静态示例（不是实时评分）</span>
+    <h1>简历评分，<em>长这样</em></h1>
+    <p class="sub">选一个岗位，贴一段简历，用这个岗位的筛选判据当场打分：是否通过、岗位匹配分 0–100、分数依据、优点与不足。下面三个例子，点开切换。</p>
+  </div>
+</header>
+
+<section class="demo-body">
+  <div class="wrap">
+    <div class="case-tabs" role="tablist" aria-label="切换示例">
+      <button class="case-tab on" type="button" role="tab" id="tab-0" aria-selected="true" aria-controls="scoreCard" data-case="0"><span class="n">示例 A</span>推荐 · 82 分</button>
+      <button class="case-tab" type="button" role="tab" id="tab-1" aria-selected="false" aria-controls="scoreCard" data-case="1" tabindex="-1"><span class="n">示例 B</span>待定 · 66 分</button>
+      <button class="case-tab" type="button" role="tab" id="tab-2" aria-selected="false" aria-controls="scoreCard" data-case="2" tabindex="-1"><span class="n">示例 C</span>不通过 · 35 分</button>
+    </div>
+
+    <div class="score-grid">
+      <div class="card job-card">
+        <h3>岗位</h3>
+        <div class="job-title">GEO运营（AI搜索优化 · 成都）</div>
+        <p class="job-meta">月薪 18–28K · 成都 · 本科及以上 · 3 年以上相关经验</p>
+
+        <h4>这个岗位最看重（判据节选）</h4>
+        <ul class="criteria-list">
+          <li><span class="tag tag-gate">门槛</span><span>本科及以上学历，3 年以上 SEO / 内容运营相关经验</span></li>
+          <li><span class="tag tag-gate">门槛</span><span>有可核查的站级优化或 GEO（AI 搜索优化）项目经历</span></li>
+          <li><span class="tag tag-plus">加分</span><span>结构化数据、内容矩阵、技术侧 SEO 经验</span></li>
+          <li><span class="tag tag-ref">参考</span><span>期望薪资落在预算内——超出只记不足项，不单独否决</span></li>
+        </ul>
+
+        <h4>简历节选<span class="mock-tag">示例 · 已脱敏</span></h4>
+        <pre class="resume-text" id="resumeText"></pre>
+      </div>
+
+      <div class="card score-card" id="scoreCard" role="tabpanel" aria-labelledby="tab-0"></div>
+    </div>
+
+    <p class="demo-note"><b>说明：</b>这是静态演示页——岗位、判据与简历都是虚构示例，页面不连接后端、不调用 AI、不读取任何真实简历。真实评分请在应用里的「简历评分工作台」用你自己的岗位与简历完成。<br><b>评分口径：</b>岗位匹配分 0–100 仅用于排序与复盘，不改变是否通过的判定；薪资只影响评分与不足项，不作为单独否决或 0 分的依据。</p>
+
+    <div class="cta-row">
+      <a class="btn btn-p" href="../#download">下载 BOSS智能筛选</a>
+      <a class="btn btn-s" href="../#demo">看真实界面</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© BOSS智能筛选 · 静态示例页（不调用 AI）</span>
+    <span><a href="../">返回官网</a> · <a href="../#support">遇到问题</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var JOB = 'GEO运营（AI搜索优化 · 成都）';
+  var CASES = [
+    {
+      decision: 'pass',
+      label: '通过',
+      score: 82,
+      color: '#2f6bf0',
+      resume: '林岸 · 29 岁 · 本科（市场营销）\n2019.07 – 2026.11  某企业服务公司 · SEO 负责人（团队 3 人）\n· 负责官网整站优化与内容矩阵（累计 300+ 篇），核心词首页覆盖率由 12% 提升至 46%；\n· 主导结构化数据改造与 AI 搜索可见度专项（GEO），官网 AI 回答引用量季度环比 +65%；\n· 搭建关键词调研、内容日历与周报复盘流程。\n期望薪资：22–26K · 到岗时间：1 个月内',
+      basis: '经验、项目证据与薪资都在范围内；GEO 项目的深度建议面试确认。',
+      conclusion: '经验与岗位高度匹配：7 年 SEO / 内容运营经验，主导过整站优化与结构化数据改造；GEO 专项有量化结果，可作为加分证据。',
+      pros: [
+        '7 年 SEO / 内容运营经验，超过 3 年门槛，且有 3 人团队管理经验',
+        '主导 GEO / AI 搜索可见度专项，有量化结果（首页覆盖 12% → 46%）',
+        '有整站优化与内容矩阵沉淀（累计 300+ 篇内容）',
+        '期望 22–26K，在岗位预算 18–28K 内'
+      ],
+      cons: [
+        'GEO 经历集中在同一家公司，跨行业经验未体现',
+        '「AI 回答引用量 +65%」的统计口径建议面试核实'
+      ],
+      criteria: [
+        {s:'pass', name:'学历：本科及以上', ev:'本科 · 市场营销'},
+        {s:'pass', name:'经验：3 年以上 SEO / 内容运营', ev:'2019.07–2026.11 · SEO 负责人（约 7 年）'},
+        {s:'pass', name:'有站级优化 / GEO 项目经历', ev:'「主导结构化数据改造与 AI 搜索可见度专项（GEO）」'},
+        {s:'pass', name:'薪资预算内', ev:'期望 22–26K · 岗位 18–28K，匹配'}
+      ]
+    },
+    {
+      decision: 'review',
+      label: '待定 · 建议人工复核',
+      score: 66,
+      color: '#d97706',
+      resume: '周可 · 27 岁 · 本科（新闻学）\n2021.03 – 2026.10  某消费品牌 · 内容运营\n· 负责公众号 / 小红书内容日历与选题，单篇最高阅读 10w+；\n· 参与官网 SEO 改版：关键词调研、TDK 优化与内链调整；\n· 了解 AI 搜索优化，尚无独立负责的 GEO 项目。\n期望薪资：24–28K',
+      basis: '基础条件达标，但 SEO / GEO 深度证据不足，建议人工复核后再决定。',
+      conclusion: '基本条件达标，内容运营经验扎实；但 SEO 相关经验约 1 年，且没有独立负责的 GEO 项目，是否放面试需要人工判断。',
+      pros: [
+        '4 年内容运营经验，本科，内容策划与产出能力匹配',
+        '参与过官网 SEO 改版（关键词调研、TDK、内链）'
+      ],
+      cons: [
+        'SEO 相关经验约 1 年，低于判据里的 3 年要求',
+        '无 GEO / AI 搜索优化项目证据',
+        '期望 24–28K 处于预算上沿（超出预算只记不足项，不单独否决）'
+      ],
+      criteria: [
+        {s:'pass', name:'学历：本科及以上', ev:'本科 · 新闻学'},
+        {s:'warn', name:'经验：3 年以上 SEO / 内容运营', ev:'内容运营 4 年；SEO 直接经验约 1 年'},
+        {s:'warn', name:'有站级优化 / GEO 项目经历', ev:'「参与官网 SEO 改版」；「尚无独立负责的 GEO 项目」'},
+        {s:'warn', name:'薪资预算内', ev:'期望 24–28K，岗位 18–28K，位于上沿'}
+      ]
+    },
+    {
+      decision: 'fail',
+      label: '不通过',
+      score: 35,
+      color: '#b42318',
+      resume: '陈默 · 23 岁 · 大专（电子商务）\n2024.08 – 2025.12  某电商公司 · 运营助理\n· 负责商品上架、活动报名与客服排班；\n· 接触过直通车投放，未涉及 SEO / 内容运营 / GEO。\n期望薪资：8–10K',
+      basis: '学历与经验两项门槛未达，且无相关项目证据。',
+      conclusion: '学历与年限均未达到本岗位门槛，也无 SEO / GEO 相关项目经历；建议不进入本岗位后续流程。',
+      pros: [
+        '有 1 年电商运营助理经验，了解店铺运营基础流程'
+      ],
+      cons: [
+        '大专学历，低于本科门槛',
+        '相关经验约 1 年，低于 3 年门槛',
+        '无 SEO / 内容运营 / GEO 项目证据'
+      ],
+      criteria: [
+        {s:'fail', name:'学历：本科及以上', ev:'大专 · 电子商务'},
+        {s:'fail', name:'经验：3 年以上 SEO / 内容运营', ev:'2024.08–2025.12 · 运营助理（约 1 年）'},
+        {s:'fail', name:'有站级优化 / GEO 项目经历', ev:'「未涉及 SEO / 内容运营 / GEO」'},
+        {s:'pass', name:'薪资预算内', ev:'期望 8–10K，低于岗位 18–28K 区间'}
+      ]
+    }
+  ];
+
+  var STATE = { 'pass':'pass', 'warn':'待定', 'fail':'不通过' };
+
+  function esc(s){
+    return String(s).replace(/[&<>"]/g, function(c){
+      return { '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;' }[c];
+    });
+  }
+
+  function render(i){
+    var c = CASES[i];
+    var card = document.getElementById('scoreCard');
+    if (!card || !c) return;
+
+    var pros = c.pros.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+    var cons = c.cons.map(function(p){ return '<li>' + esc(p) + '</li>'; }).join('');
+    var crit = c.criteria.map(function(it){
+      return '<li><span class="dot s-' + it.s + '" aria-hidden="true"></span>' +
+        '<div class="rv-main"><b>' + esc(it.name) + '</b><span>' + esc(it.ev) + '</span></div>' +
+        '<span class="rv-state ' + it.s + '">' + STATE[it.s] + '</span></li>';
+    }).join('');
+
+    card.innerHTML =
+      '<div class="score-head">' +
+        '<div class="score-dial" style="--p:' + c.score + ';--c:' + c.color + '" role="img" aria-label="岗位匹配分 ' + c.score + ' / 100">' +
+          '<div class="score-dial-in"><b>' + c.score + '</b><span>/ 100</span></div>' +
+        '</div>' +
+        '<div>' +
+          '<span class="verdict ' + c.decision + '">' + esc(c.label) + '</span>' +
+          '<div class="score-meta">岗位匹配分（0–100）· ' + esc(JOB) + '</div>' +
+        '</div>' +
+      '</div>' +
+      '<p class="basis"><b>分数依据</b>' + esc(c.basis) + '</p>' +
+      '<p class="conclusion">' + esc(c.conclusion) + '</p>' +
+      '<div class="cols">' +
+        '<div><p class="pts-title pro">优点</p><ul class="pts pro">' + pros + '</ul></div>' +
+        '<div><p class="pts-title con">不足</p><ul class="pts con">' + cons + '</ul></div>' +
+      '</div>' +
+      '<h4>逐条判据</h4>' +
+      '<ul class="review">' + crit + '</ul>' +
+      '<div class="score-foot"><span>只评估 · 不写台账 · 不发招呼</span><span>示例数据 · 非真实候选人</span></div>';
+
+    var resume = document.getElementById('resumeText');
+    if (resume) resume.textContent = c.resume;
+
+    var tabs = document.querySelectorAll('.case-tab');
+    for (var t = 0; t < tabs.length; t++){
+      var on = (+tabs[t].getAttribute('data-case')) === i;
+      tabs[t].classList.toggle('on', on);
+      tabs[t].setAttribute('aria-selected', on ? 'true' : 'false');
+      tabs[t].tabIndex = on ? 0 : -1;
+    }
+    card.setAttribute('aria-labelledby', 'tab-' + i);
+  }
+
+  var tabs = document.querySelectorAll('.case-tab');
+  for (var k = 0; k < tabs.length; k++){
+    tabs[k].addEventListener('click', function(){
+      render(+this.getAttribute('data-case'));
+    });
+    tabs[k].addEventListener('keydown', function(e){
+      var cur = +this.getAttribute('data-case');
+      var next = null;
+      if (e.key === 'ArrowRight') next = (cur + 1) % CASES.length;
+      else if (e.key === 'ArrowLeft') next = (cur - 1 + CASES.length) % CASES.length;
+      if (next === null) return;
+      e.preventDefault();
+      render(next);
+      tabs[next].focus();
+    });
+  }
+
+  var q = parseInt(new URLSearchParams(location.search).get('case'), 10);
+  render(q >= 0 && q < CASES.length ? q : 0);
+})();
+</script>
+</body>
+</html>
