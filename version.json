@@ -1,6 +1,6 @@
 {
-  "version": "1.5.3",
-  "notes": "本机领取体验码 · WorkBuddy 弹窗修复 · 授权加固",
+  "version": "1.5.4",
+  "notes": "岗位描述自动生成判据 · 判据建议用 WorkBuddy",
   "url": "https://qscf6-live.github.io/",
   "releasedAt": "2026-12-20"
 }

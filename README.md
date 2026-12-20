@@ -65,32 +65,31 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.3/BOSS.1.5.3-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.3/BOSS.1.5.3-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.3/BOSS.1.5.3-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.4/BOSS.1.5.4-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.4/BOSS.1.5.4-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.4/BOSS.1.5.4-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.5.3 本机领取体验码 · WorkBuddy 弹窗修复 · 授权加固**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.5.4 岗位描述自动生成判据 · 判据建议用 WorkBuddy**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 最近更新
 
 <!-- LATEST_RELEASE:START -->
-### v1.5.3 — 2026-12-19
+### v1.5.4 — 2026-12-20
 
 #### 新增
-- 3 天免费体验改为「本机领取」：装好后打开程序「授权」页，点「免费领取 3 天体验」即可。不用注册、不用手机号，也**不用联网**；记录绑定这台电脑，每台电脑只能领一次，3 天内有效，到期后需正式授权码。
-- 每个版本都附更新说明：GitHub Release 页、官网更新日志和本文件同步列出「新增 / 修复 / 调整 / 移除」。
+- 岗位与条件里填「岗位描述」或上传 / 粘贴 BOSS 岗位 JD 后，会自动用 AI 拆成可逐条修改的判断依据（停下输入约 2 秒自动开始，也可以点「让 AI 生成判据」）。
+- 上传 JD 支持 .txt / .md 文件（Word / PDF 复制文字粘贴即可）；新增岗位、编辑岗位共用同一套表单，提示「AI 生成 · 待确认」的条目逐条看过再保存才生效。
 
 #### 修复
-- 修复打开 WorkBuddy 二维码登录弹窗时，样式代码（`height:430px; } }` 一类字符）漏到页面上、并出现一大块空白的问题。
-- 授权加固：安装版不再允许通过环境变量 `BOSS_DEV_TRUST_LOCAL_KEY=1` 替换授权验证公钥，堵住「塞入自签公钥伪造授权码」的路径（该开关只在源码开发模式生效）。
+- 岗位画像里点「生成建议」时，之前写死走免费智谱通道；只连了 WorkBuddy 的电脑会误报「AI 通道暂时不可用」。现在改走你实际配置的 AI 通道（WorkBuddy 优先，失败按你的通道顺序兜底），失败时还会显示具体通道原因。
 
 #### 调整
-- 授权页与新手引导中的体验说明同步为「本机领取、无需联网」。
-- 默认模型链保持「WorkBuddy（测试）→ 智谱免费 glm」；付费通道不自动加入。
+- 判据建议提示文案改为「用你已连上的 AI 通道生成（WorkBuddy 优先）」，不再提免费档。
+- 已经手写过的判据不会被自动生成的结果覆盖；可以手动追加，改过的条目会保留。
 
 #### 移除
-- 移除已停用的在线体验码领取（不再依赖 workers.dev 接口），旧码池体验码一律提示已停用。
+- 移除判据建议对免费智谱通道的写死依赖（不再需要额外准备免费 Key）。
 
 ---
 <!-- LATEST_RELEASE:END -->
