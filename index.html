@@ -672,6 +672,168 @@ body.modal-open{overflow:hidden}
 .demo-more{display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 0;font-size:14px;color:var(--tx2)}
 .demo-more a{display:inline-flex;align-items:center;gap:5px;color:var(--ac-deep);font-weight:600;border-bottom:1px solid var(--ac-line);padding-bottom:1px}
 .demo-more a:hover{color:var(--ac);border-color:var(--ac)}
+/* ===== 仿真实工作台首屏 ===== */
+.hero-copy .sub strong{color:var(--tx);font-weight:600}
+.hero-demo-wrap{max-width:1160px;margin:34px auto 0;padding:0 24px}
+.hero-demo{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 26px 70px -42px rgba(21,44,94,.30),0 2px 6px rgba(16,24,40,.04);overflow:hidden;text-align:left}
+.hd-top{display:flex;align-items:center;gap:10px;min-height:40px;padding:8px 15px;border-bottom:1px solid var(--line);background:var(--panel)}
+.hd-dots{display:inline-flex;gap:5px;flex:none}
+.hd-dots i{width:8px;height:8px;border-radius:50%;background:var(--line2)}
+.hd-dots i:first-child{background:#f3a8a8}.hd-dots i:nth-child(2){background:#f2cf86}.hd-dots i:nth-child(3){background:#9ed6ae}
+.hd-title{font-size:12.5px;font-weight:600;color:var(--tx2);white-space:nowrap}
+.hd-sub{font-size:11.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-tag{margin-left:auto;flex:none;font-size:10.5px;line-height:1.5;color:var(--tx3);border:1px solid var(--line);background:var(--tipsbg);padding:2px 7px;border-radius:999px;white-space:nowrap}
+.hd-app{display:grid;grid-template-columns:172px minmax(0,1fr) 250px;min-height:500px;background:var(--panel)}
+.hd-side{background:var(--tipsbg);border-right:1px solid var(--line);padding:14px 11px 12px;display:flex;flex-direction:column;gap:11px;min-width:0;font-size:11.5px}
+.hd-brand{display:flex;align-items:center;gap:8px;min-width:0}
+.hd-brand svg{width:28px;height:28px;flex:none;display:block}
+.hd-brand b{display:block;font-size:13px;font-weight:600;line-height:1.35}
+.hd-brand small{display:block;font-size:10px;color:var(--tx3);line-height:1.4}
+.hd-today{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 9px}
+.hd-today-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--tx3);line-height:1.4}
+.hd-today-top i{font-style:normal;color:var(--oktx);display:inline-flex;align-items:center;gap:3px}
+.hd-today-top i::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--oktx)}
+.hd-today-nums{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
+.hd-today-nums b{display:block;font-size:16px;font-weight:700;line-height:1.15;color:var(--tx);font-variant-numeric:tabular-nums}
+.hd-today-nums span{display:block;font-size:9.5px;color:var(--tx3);line-height:1.4}
+.hd-nav{display:grid;gap:1px}
+.hd-nav span{display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:8px;color:var(--tx2);line-height:1.4;font-weight:500}
+.hd-nav span i{font-style:normal;font-size:8px;width:8px;text-align:center;color:var(--tx3)}
+.hd-nav span.on{background:var(--ac-soft);color:var(--ac-deep);font-weight:600}
+.hd-nav span.on i{color:var(--ac-deep)}
+.hd-check{margin-top:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 9px;display:grid;gap:5px;font-size:10.3px;line-height:1.35;color:var(--tx2)}
+.hd-check b{font-size:10px;font-weight:600;color:var(--tx3)}
+.hd-check span{display:flex;align-items:center;gap:5px;min-width:0}
+.hd-check i{width:5px;height:5px;border-radius:50%;background:var(--oktx);flex:none}
+.hd-check em{margin-left:auto;font-style:normal;color:var(--tx3);white-space:nowrap;font-size:9.5px}
+.hd-main{display:flex;flex-direction:column;min-width:0;padding:14px 17px 13px;background:var(--panel)}
+.hd-main-head{display:flex;align-items:flex-start;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hd-main-head b{display:block;font-size:12.5px;line-height:1.4}
+.hd-main-head div>span{display:block;font-size:10.8px;color:var(--tx3);line-height:1.5;margin-top:1px}
+.hd-live{margin-left:auto;flex:none;display:inline-flex;align-items:center;gap:4px;font-size:10.3px;color:var(--tx3);white-space:nowrap;padding-top:1px}
+.hd-live i{width:5px;height:5px;border-radius:50%;background:var(--oktx);box-shadow:0 0 0 2px var(--okbg)}
+.hd-chat{flex:1;padding:13px 0 2px;display:flex;flex-direction:column;gap:11px}
+.hd-msg.user{display:flex;justify-content:flex-end}
+.hd-msg.user span{background:var(--ac);color:#fff;font-size:12.5px;font-weight:500;line-height:1.55;padding:8px 13px;border-radius:14px 14px 4px 14px;box-shadow:0 6px 16px -10px rgba(31,86,214,.45)}
+.hd-msg.ai{display:flex;align-items:flex-start;gap:9px}
+.hd-avatar{flex:none;width:27px;height:27px;border-radius:9px;background:var(--ac);color:#fff;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;margin-top:1px}
+.hd-bubble{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:11px 13px 12px;box-shadow:var(--sh-sm)}
+.hd-bubble p{font-size:12.6px;line-height:1.72;color:var(--tx2)}
+.hd-bubble p.hd-intro{color:var(--tx)}
+.hd-bubble p.hd-intro b{font-weight:600}
+.hd-bubble p.hd-ask{margin-top:9px;font-weight:600;color:var(--tx);font-size:12.2px}
+.hd-can{list-style:none;display:grid;gap:6px;margin-top:7px}
+.hd-can li{position:relative;padding-left:14px;font-size:12.2px;line-height:1.6;color:var(--tx2)}
+.hd-can li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--ac)}
+.hd-can b{color:var(--tx);font-weight:600}
+.hd-can span{display:block;font-size:11.5px;line-height:1.58;color:var(--tx3)}
+.hd-mini-result{margin-top:11px;background:var(--tipsbg);border:1px solid var(--line);border-radius:11px;padding:9px 11px 10px}
+.hd-mini-head{display:flex;align-items:baseline;justify-content:space-between;gap:8px}
+.hd-mini-head b{font-size:11.5px;font-weight:600;color:var(--tx)}
+.hd-mini-head span{font-size:10.5px;color:var(--tx3);white-space:nowrap}
+.hd-mini-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-top:7px}
+.hd-mini-nums div{display:flex;align-items:baseline;gap:4px;min-width:0}
+.hd-mini-nums b{font-size:17px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.hd-mini-nums span{font-size:10.5px;color:var(--tx3);white-space:nowrap}
+.hd-mini-nums .ok b{color:var(--oktx)}.hd-mini-nums .warn b{color:var(--warn)}.hd-mini-nums .no b{color:var(--tx2)}
+.hd-evidence{display:flex;align-items:center;gap:7px;margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:11px;min-width:0}
+.hd-ev-tag{flex:none;font-size:10px;font-weight:600;color:var(--oktx);background:var(--okbg);border:1px solid var(--okline);border-radius:5px;padding:0 5px;line-height:1.6}
+.hd-evidence p{flex:1;min-width:0;font-size:11.5px;color:var(--tx2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-evidence em{flex:none;font-style:normal;font-size:10px;color:var(--tx3)}
+.hd-input{display:flex;align-items:center;gap:8px;margin-top:10px;padding:8px 9px 8px 11px;background:var(--panel);border:1px solid var(--ac-line);border-radius:12px;box-shadow:0 8px 22px -18px rgba(31,86,214,.42)}
+.hd-plus{flex:none;color:var(--tx3);font-size:15px;line-height:1}
+.hd-ph{flex:1;min-width:0;font-size:11.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hd-send{flex:none;background:var(--ac);color:#fff;font-size:11px;font-weight:600;line-height:1.4;padding:5px 10px;border-radius:8px;white-space:nowrap}
+.hd-quick{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.hd-quick button{font:inherit;font-size:10.8px;line-height:1.45;color:var(--tx2);background:var(--tipsbg);border:1px solid var(--line);border-radius:999px;padding:3px 9px;cursor:pointer;transition:border-color .16s,color .16s}
+.hd-quick button:hover{border-color:var(--ac-line);color:var(--ac-deep)}
+.hd-flow{background:var(--tipsbg);border-left:1px solid var(--line);padding:14px 13px 12px;display:flex;flex-direction:column;min-width:0;font-size:11.5px}
+.hd-flow-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.hd-flow-head b{font-size:12.5px;font-weight:600}
+.hd-flow-head span{display:inline-flex;align-items:center;gap:4px;font-size:10.3px;color:var(--tx3)}
+.hd-flow-head span i{width:5px;height:5px;border-radius:50%;background:var(--oktx);box-shadow:0 0 0 2px var(--okbg)}
+.hd-steps{display:grid;gap:9px;margin-top:11px}
+.hd-step{display:flex;align-items:flex-start;gap:7px}
+.hd-step .dot{width:7px;height:7px;border-radius:50%;flex:none;margin-top:4px;background:var(--line2)}
+.hd-step .dot.ok{background:var(--oktx)}.hd-step .dot.ac{background:var(--ac)}
+.hd-step div{flex:1;min-width:0}
+.hd-step b{display:block;font-size:11.4px;font-weight:600;line-height:1.45;color:var(--tx)}
+.hd-step span{display:block;font-size:10.4px;line-height:1.5;color:var(--tx3)}
+.hd-step em{flex:none;font-style:normal;font-size:9.8px;color:var(--tx3);padding-top:1px;font-variant-numeric:tabular-nums}
+.hd-flow-card{margin-top:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 10px 10px}
+.hd-flow-card-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:10.8px;color:var(--tx3)}
+.hd-flow-card-top b{font-size:15px;color:var(--tx);font-variant-numeric:tabular-nums}
+.hd-bar{display:flex;gap:2px;height:6px;margin:7px 0;border-radius:3px;overflow:hidden;background:var(--line)}
+.hd-bar i{display:block;height:100%}
+.hd-bar i:nth-child(1){background:var(--oktx)}.hd-bar i:nth-child(2){background:var(--warn)}.hd-bar i:nth-child(3){background:var(--line2)}
+.hd-legend{display:grid;gap:3px;font-size:10px;color:var(--tx2);line-height:1.45}
+.hd-legend span{display:flex;align-items:center;gap:5px}
+.hd-legend i{width:5px;height:5px;border-radius:50%;flex:none}
+.hd-legend i.ok{background:var(--oktx)}.hd-legend i.warn{background:var(--warn)}.hd-legend i.no{background:var(--line3)}
+.hd-flow-foot{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line)}
+.hd-flow-foot b{display:block;font-size:10.8px;font-weight:600;color:var(--tx2)}
+.hd-flow-foot span{display:block;font-size:10.2px;color:var(--tx3);line-height:1.5;margin-top:1px}
+.hd-caption{text-align:center;font-size:12.5px;line-height:1.7;color:var(--tx3);margin:13px auto 0;max-width:860px;text-wrap:balance}
+.hero-demo.in .hd-msg.user{animation:hdIn .42s cubic-bezier(.22,.61,.36,1) .06s both}
+.hero-demo.in .hd-msg.ai{animation:hdIn .48s cubic-bezier(.22,.61,.36,1) .18s both}
+.hero-demo.in .hd-flow{animation:hdIn .48s cubic-bezier(.22,.61,.36,1) .28s both}
+@keyframes hdIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media (max-width:1040px){
+  .hd-app{grid-template-columns:160px minmax(0,1fr)}
+  .hd-flow{display:none}
+}
+@media (max-width:760px){
+  .hero-demo-wrap{padding:0 14px;margin-top:26px}
+  .hero-demo{border-radius:16px}
+  .hd-top{padding:8px 12px}
+  .hd-sub{display:none}
+  .hd-app{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hd-side{display:none}
+  .hd-main{padding:12px 12px 11px}
+  .hd-bubble{padding:10px 11px 11px}
+  .hd-bubble p{font-size:12.3px}
+  .hd-can li{font-size:11.8px}
+  .hd-can span{font-size:11.2px}
+  .hd-mini-head span{white-space:normal;text-align:right}
+  .hd-mini-nums div{display:block}
+  .hd-mini-nums span{display:block;font-size:10px}
+  .hd-evidence p{white-space:normal;font-size:11px;line-height:1.45}
+  .hd-evidence em{display:none}
+  .hd-caption{padding:0 6px;font-size:12px;margin-top:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-demo.in .hd-msg.user,.hero-demo.in .hd-msg.ai,.hero-demo.in .hd-flow{animation:none}
+}
+@media (prefers-color-scheme:dark){
+  .hero-demo{box-shadow:0 26px 70px -42px rgba(0,0,0,.75),0 2px 6px rgba(0,0,0,.35)}
+  .hd-msg.user span{box-shadow:0 6px 16px -10px rgba(0,0,0,.5)}
+  .hd-dots i:first-child{background:#8a5555}.hd-dots i:nth-child(2){background:#8a774b}.hd-dots i:nth-child(3){background:#4e8060}
+}
+
+
+/* 首屏收紧：让模拟工作台更快进入第一屏 */
+@media (min-width:761px){
+  .hero{padding:50px 0 34px}
+  .hero h1{font-size:clamp(36px,5.4vw,54px);margin-top:15px}
+  .hero-copy .sub{margin-top:13px;max-width:710px}
+  .hero .cta-row{margin-top:22px}
+  .hero .meta{margin-top:15px}
+  .hero .risk-mini{margin-top:11px}
+  .hero-demo-wrap{margin-top:24px}
+}
+/* ===== 补齐的新能力 ===== */
+.moregrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.morecard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 19px 17px;box-shadow:var(--sh-sm);transition:border-color .2s,box-shadow .2s}
+.morecard:hover{border-color:var(--ac-line);box-shadow:var(--sh-sm)}
+.morecard .mi{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:8px;background:var(--ac-soft);border:1px solid var(--ac-line);color:var(--ac-deep);font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
+.morecard h3{margin:11px 0 6px;font-size:15.5px;font-weight:600;letter-spacing:-.01em}
+.morecard p{font-size:13.2px;line-height:1.78;color:var(--tx2)}
+.morecard p b{color:var(--tx);font-weight:600}
+.flow-guide{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin-top:20px;font-size:13.5px;color:var(--tx3)}
+.flow-guide a{color:var(--ac-deep);font-weight:600;border-bottom:1px solid var(--ac-line);padding-bottom:1px}
+.flow-guide a:hover{color:var(--ac);border-color:var(--ac)}
+@media (max-width:900px){.moregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:620px){.moregrid{grid-template-columns:1fr}}
 </style>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -702,83 +864,132 @@ body.modal-open{overflow:hidden}
 <main id="main">
 <header class="hero">
   <div class="wrap hero-copy">
-    <span class="badge"><i></i>v1.5.4 · 岗位描述自动生成判据 · 判据建议用 WorkBuddy</span>
+    <span class="badge"><i></i>v1.5.4 · 岗位描述自动生成判据 · 判据建议用WorkBuddy</span>
     <h1>它先看一遍简历<br>你只看<em>值得看的</em></h1>
-    <p class="sub">说清你要什么样的人，它帮你读完简历、核对条件、写好招呼。<br>为什么通过，点开就能看到原话。</p>
+    <p class="sub"><strong>装在你自己电脑上的招聘初筛助手。</strong>说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。</p>
     <div class="cta-row">
       <a class="btn btn-p" id="btn-primary" href="#download">下载macOS版</a>
       <a class="btn btn-s" href="#demo">看真实界面</a>
     </div>
-    <div class="meta"><span>免费使用</span><span>macOS / Windows</span><span>密钥只存本机</span></div>
+    <div class="meta"><span>本机领取3天体验</span><span>macOS / Windows</span><span>数据与密钥只存本机</span></div>
     <p class="risk-mini">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 20h18.8L12 4.2z"/><path d="M12 10v4.3M12 17.5v.1"/></svg>
       <span><b>使用前请留意</b>：自动操作可能被平台限流或封号，本工具不能保证账号安全。<a href="#notice">先看使用须知</a></span>
     </p>
   </div>
 
-  <div class="wrap">
-    <div class="hero-stage rv" id="story" role="group" aria-label="产品演示动画">
-      <div class="stage-top">
-        <span class="stage-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="stage-name">BOSS智能筛选</span>
-        <span class="mock-tag">动效示意</span>
+  <div class="hero-demo-wrap">
+    <div class="hero-demo rv" id="heroDemo" role="group" aria-label="BOSS智能筛选工作台模拟界面">
+      <div class="hd-top">
+        <span class="hd-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="hd-title">BOSS智能筛选</span>
+        <span class="hd-sub">工作台 · 下指令、看过程、查依据</span>
+        <span class="hd-tag">模拟界面</span>
       </div>
-      <div class="stage-body">
-        <div class="scene s0 on" id="scene-0" data-scene="0" role="tabpanel" aria-labelledby="stage-tab-0">
-          <div class="scene-inner">
-            <div class="scene-kicker">第1步 · 说清要求</div>
-            <div class="prompt-demo">
-              <span class="prompt-ic" aria-hidden="true">AI</span>
-              <div class="prompt-box"><span id="typeText">帮我筛选：本科，3年以上B端销售，能出差</span><span class="caret" aria-hidden="true"></span></div>
-              <span class="prompt-send" aria-hidden="true">开始筛选<span class="click-ring-lg"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span>
-            </div>
-            <div class="chips" aria-hidden="true">
-              <span class="chip c1"><i>✓</i>本科</span>
-              <span class="chip c2"><i>✓</i>3年以上</span>
-              <span class="chip c3"><i>✓</i>能出差</span>
-            </div>
-            <p class="scene-note">像跟同事交代工作一样，把条件讲清楚就行。</p>
+      <div class="hd-app">
+        <aside class="hd-side" aria-hidden="true">
+          <div class="hd-brand">
+            <svg viewBox="0 0 64 64"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#hdg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div><b>智能筛选</b><small>v1.5.4 · 本机运行</small></div>
           </div>
-        </div>
+          <div class="hd-today">
+            <div class="hd-today-top"><span>今天</span><i>实时</i></div>
+            <div class="hd-today-nums">
+              <div><b>128</b><span>已看</span></div>
+              <div><b>42</b><span>建议聊</span></div>
+            </div>
+          </div>
+          <div class="hd-nav">
+            <span class="on"><i>▸</i>工作台</span>
+            <span>看结果</span>
+            <span>简历评分</span>
+            <span>招聘核对</span>
+            <span>岗位与条件</span>
+            <span>设置</span>
+            <span>授权</span>
+          </div>
+          <div class="hd-check">
+            <b>开工检查</b>
+            <span><i></i>读简历<em>OCR就绪</em></span>
+            <span><i></i>做判断<em>WorkBuddy</em></span>
+            <span><i></i>授权<em>体验剩3天</em></span>
+          </div>
+        </aside>
 
-        <div class="scene s1" id="scene-1" data-scene="1" role="tabpanel" aria-labelledby="stage-tab-1" aria-hidden="true">
-          <div class="scene-inner">
-            <div class="scene-kicker">第2步 · 它逐份看</div>
-            <div class="scan-wrap" aria-hidden="true">
-              <div class="scan-count"><b id="scanNum">128</b><span>份已看</span></div>
-              <div class="scan-list">
-                <div class="scan-row"><span class="r-dot"></span><span class="r-line w1"></span><span class="r-status ok">通过</span></div>
-                <div class="scan-row"><span class="r-dot"></span><span class="r-line w2"></span><span class="r-status ok">通过</span></div>
-                <div class="scan-row"><span class="r-dot"></span><span class="r-line w3"></span><span class="r-status warn">再看一眼</span></div>
-                <div class="scan-row"><span class="r-dot"></span><span class="r-line w4"></span><span class="r-status no">不合适</span></div>
+        <div class="hd-main">
+          <div class="hd-main-head">
+            <div>
+              <b>新会话</b>
+              <span>直接说你要招什么人，或把岗位JD贴过来</span>
+            </div>
+            <span class="hd-live"><i></i>本机运行中</span>
+          </div>
+
+          <div class="hd-chat">
+            <div class="hd-msg user"><span>可以介绍一下自己吗？</span></div>
+            <div class="hd-msg ai">
+              <span class="hd-avatar" aria-hidden="true">B</span>
+              <div class="hd-bubble">
+                <p class="hd-intro"><b>我是BOSS智能筛选</b>，一个装在你电脑上的招聘初筛助手。你把要招的人说清楚，我会先看完简历、核对条件，再把值得聊的人留给你。</p>
+                <p class="hd-ask">我可以帮你：</p>
+                <ol class="hd-can">
+                  <li><b>说清岗位，就拆成判据</b><span>填岗位描述或上传JD，自动拆成可逐条修改的判断依据，保存前先由你确认。</span></li>
+                  <li><b>先核对，再让AI判断</b><span>工作年限、空档、学历由程序先算；BOSS在线简历和附件简历都能读。</span></li>
+                  <li><b>每条结论都有原话</b><span>为什么通过、为什么没通过，点开就是简历原句；拿不准的标成「待人工核实」。</span></li>
+                  <li><b>不白花招呼，不重复打扰</b><span>每日上限自动停，打过招呼的人不会发第二次；每批留下台账和复盘。</span></li>
+                  <li><b>AI通道你来定</b><span>WorkBuddy微信扫码登录（不用装客户端，登录态随时可删），失败自动回落智谱免费glm；付费通道不会默认加入。</span></li>
+                </ol>
+                <div class="hd-mini-result">
+                  <div class="hd-mini-head"><b>顺手跑了一小批</b><span>128份简历已看完</span></div>
+                  <div class="hd-mini-nums">
+                    <div class="ok"><b>42</b><span>建议打招呼</span></div>
+                    <div class="warn"><b>11</b><span>待人工核实</span></div>
+                    <div class="no"><b>75</b><span>不合适</span></div>
+                  </div>
+                  <div class="hd-evidence">
+                    <span class="hd-ev-tag">通过</span>
+                    <p>“2021.03–2024.08 · 大客户销售”</p>
+                    <em>简历原话</em>
+                  </div>
+                </div>
               </div>
             </div>
-            <p class="scene-note">读经历、算年限、对条件，一份都不跳。</p>
+          </div>
+
+          <div class="hd-input" aria-hidden="true">
+            <span class="hd-plus">＋</span>
+            <span class="hd-ph">说说你要招什么人，比如「本科，3年以上B端销售，能出差」</span>
+            <span class="hd-send">发送</span>
+          </div>
+          <div class="hd-quick" aria-label="快捷指令示意">
+            <button type="button" data-toast="下载后打开「工作台」，直接说：把这份JD拆成判据">帮我拆一份JD</button>
+            <button type="button" data-toast="下载后打开「工作台」，直接说：先跑10份试试">先跑10份试试</button>
+            <button type="button" data-toast="下载后打开「工作台」，直接说：看看上一批复盘">看看上一批复盘</button>
           </div>
         </div>
 
-        <div class="scene s2" id="scene-2" data-scene="2" role="tabpanel" aria-labelledby="stage-tab-2" aria-hidden="true">
-          <div class="scene-inner">
-            <div class="scene-kicker">第3步 · 只看值得看的</div>
-            <div class="result-row" aria-hidden="true">
-              <div class="res big"><b data-to="42">42</b><span>值得聊</span></div>
-              <div class="res"><b data-to="11">11</b><span>等你确认</span></div>
-              <div class="res"><b data-to="75">75</b><span>不合适</span></div>
-            </div>
-            <div class="quote-demo" aria-hidden="true">
-              <span class="q-ok">通过</span>
-              <div><b>为什么通过</b><p>“2021.03–2024.08 · 大客户销售”</p></div>
-            </div>
-            <p class="scene-note">谁值得聊、谁要再看看，一眼分清。</p>
+        <aside class="hd-flow" aria-hidden="true">
+          <div class="hd-flow-head"><b>过程流</b><span><i></i>实时</span></div>
+          <div class="hd-steps">
+            <div class="hd-step"><span class="dot ok"></span><div><b>岗位口径已确认</b><span>成都 · 大客户销售</span></div><em>09:24</em></div>
+            <div class="hd-step"><span class="dot"></span><div><b>读完128份简历</b><span>在线96 · 附件32</span></div><em>09:25</em></div>
+            <div class="hd-step"><span class="dot ok"></span><div><b>硬条件核对完成</b><span>学历 / 年限 / 空档都对过</span></div><em>09:25</em></div>
+            <div class="hd-step"><span class="dot ac"></span><div><b>AI逐份判断</b><span>每条结论都能点开看原话</span></div><em>09:26</em></div>
           </div>
-        </div>
-      </div>
-      <div class="stage-tabs" role="tablist" aria-label="演示步骤">
-        <button class="stage-tab on" type="button" role="tab" id="stage-tab-0" aria-selected="true" aria-controls="scene-0" data-go="0"><i>01</i>说清要求<span class="bar" aria-hidden="true"></span></button>
-        <button class="stage-tab" type="button" role="tab" id="stage-tab-1" aria-selected="false" aria-controls="scene-1" data-go="1"><i>02</i>它逐份看<span class="bar" aria-hidden="true"></span></button>
-        <button class="stage-tab" type="button" role="tab" id="stage-tab-2" aria-selected="false" aria-controls="scene-2" data-go="2"><i>03</i>只看值得看的<span class="bar" aria-hidden="true"></span></button>
+          <div class="hd-flow-card">
+            <div class="hd-flow-card-top"><span>本批结果</span><b>128</b></div>
+            <div class="hd-bar"><i style="width:33%"></i><i style="width:9%"></i><i style="width:58%"></i></div>
+            <div class="hd-legend">
+              <span><i class="ok"></i>建议打招呼 42</span>
+              <span><i class="warn"></i>待人工核实 11</span>
+              <span><i class="no"></i>不合适 75</span>
+            </div>
+          </div>
+          <div class="hd-flow-foot"><b>台账已记下</b><span>批次复盘 · 下一步怎么改条件</span></div>
+        </aside>
       </div>
     </div>
+    <p class="hd-caption">按真实工作台仿制的界面示意：左边下指令，右边看它把依据一条条摆出来。真实界面继续往下看。</p>
   </div>
 </header>
 
@@ -950,6 +1161,44 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>还有这些，用过就知道</h2><p>新版本里补上的能力，不用翻更新日志也能一眼看到。</p></div>
+    <div class="moregrid rv">
+      <article class="morecard">
+        <span class="mi">01</span>
+        <h3>岗位描述直接拆成判据</h3>
+        <p>贴一段岗位描述或上传JD（.txt / .md），停一下就会自动拆成可逐条修改的判断依据；生成结果先标「AI生成 · 待确认」，不会覆盖你手写的内容。</p>
+      </article>
+      <article class="morecard">
+        <span class="mi">02</span>
+        <h3>WorkBuddy微信扫码就能用</h3>
+        <p>不用先装WorkBuddy客户端：在程序里打开WorkBuddy页，用微信扫码登录即可。登录态只存在本机BOSS数据目录，随时可以点「删除本机保存的扫码登录」清掉。</p>
+      </article>
+      <article class="morecard">
+        <span class="mi">03</span>
+        <h3>3天体验，本机直接领</h3>
+        <p>打开「授权」页点「免费领取3天体验」，不用注册、不绑手机号、不用联网；每台电脑限领一次，到期后再用正式授权码继续。</p>
+      </article>
+      <article class="morecard">
+        <span class="mi">04</span>
+        <h3>招聘核对：筛前对口径，筛后给清单</h3>
+        <p>筛前用岗位口径确认卡把关键标准定下来，确认的条目进入AI判定；筛后再给面试核实清单，面试结果可以回填，下一批判断更有依据。</p>
+      </article>
+      <article class="morecard">
+        <span class="mi">05</span>
+        <h3>到点自动跑，错过会补跑</h3>
+        <p>可以设最多4个时间点、星期几、跑哪些岗位，以及错过多久内补跑。自动模式按当前页面的筛选条件和职位直接开始，不会弹VIP确认，也不会改你的设置。</p>
+      </article>
+      <article class="morecard">
+        <span class="mi">06</span>
+        <h3>判据带版本，批次能复盘</h3>
+        <p>筛选条件一改就自动升版本，回看旧批次时能看到当时按哪一版判的；不认同的判定可以记进反例库，数据看板把处理量、招呼数和判定构成画成离线图表。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="showcase">
   <div class="wrap">
     <div class="sec-head rv"><h2>一个工作台，看清整批筛选</h2><p>左边说要求，右边看它一步步做完。</p></div>
@@ -992,7 +1241,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head rv"><h2>真实界面，点开看</h2><p>不是效果图，是现在正在用的样子。</p></div>
     <figure class="demo-shot rv">
-      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.5.2 · 实机界面</span><span class="mock-tag">1440×900 实机原图</span></div>
+      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.5.4 · 实机界面</span><span class="mock-tag">1440×900 实机原图</span></div>
       <div class="demo-tabs" role="tablist" aria-label="切换实机界面">
         <button class="demo-tab on" type="button" role="tab" id="demo-tab-0" aria-selected="true" aria-controls="demoStage" data-title="工作台" data-note="左边说要求，右边看它一步步在做。"><span class="n">01</span>工作台</button>
         <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-selected="false" aria-controls="demoStage" data-title="看结果" data-note="谁通过、谁要再看一眼，一眼分清。"><span class="n">02</span>看结果</button>
@@ -1018,6 +1267,7 @@ body.modal-open{overflow:hidden}
       <article class="step"><div class="no">02</div><h3>先跑几份看看</h3><p>满意了再跑整批，前后是同一套标准。</p></article>
       <article class="step"><div class="no">03</div><h3>只看拿不准的</h3><p>确认后它发招呼，每批留小结。</p></article>
     </div>
+    <p class="flow-guide rv">第一次用？看 <a href="docs/newbie-guide.md">新手3分钟入门 →</a></p>
   </div>
 </section>
 
@@ -1050,14 +1300,14 @@ body.modal-open{overflow:hidden}
 
 <section id="download">
   <div class="wrap">
-    <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>免费使用 · macOS / Windows · 装好跟着引导走就行</p></div>
+    <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>本机领取3天体验 · macOS / Windows · 装好跟着引导走就行</p></div>
     <div class="dl">
       <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.5.4 · 岗位描述自动生成判据 · 判据建议用 WorkBuddy</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
       <div class="tips">
         <div><b>账号风险</b>：平台不允许第三方工具自动操作，账号可能被限流或封禁，本工具不能保证安全。使用前请看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div>
         <div><b>首次打开</b>：macOS若提示「无法打开 / 已损坏」，请右键→打开，或到「系统设置→隐私与安全性」点「仍要打开」；Windows遇到提示点「更多信息→仍要运行」。</div>
-        <div><b>免费体验</b>：应用免费，装好后进「授权」页可领3天体验，免注册、免手机号；AI服务用自己的密钥，可能产生第三方费用。</div>
+        <div><b>免费体验</b>：装好后进「授权」页点「免费领取3天体验」，免注册、免手机号、不用联网；每台电脑限领一次，3天内有效。默认AI通道为WorkBuddy（测试）→智谱免费glm，付费通道不会默认加入，需要时由你自己填写并启用。</div>
       </div>
     </div>
     <div class="pair rv">
@@ -1080,7 +1330,9 @@ body.modal-open{overflow:hidden}
         <div class="qa"><h3><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">我的简历和密钥会上传吗？</button></h3><div class="ans" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>程序跑在你自己的电脑上，密钥只存在本机。只有让AI判断时，才会把当次需要看的内容发出去。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">AI看错了怎么办？</button></h3><div class="ans" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>对不上、拿不准的会进入“待人工核实”，等你确认，不会直接放行；每条结论都能点开看原句。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">筛选条件能自己改吗？</button></h3><div class="ans" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>可以，随时改、马上生效；先跑几份试试，再跑整批，用的都是同一套标准。</p></div></div>
-        <div class="qa"><h3><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">支持哪些平台和简历？</button></h3><div class="ans" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>目前只支持BOSS直聘在线简历与附件简历；猎聘、智联在逐步适配中。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">支持哪些平台和简历？</button></h3><div class="ans" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>目前只支持BOSS直聘在线简历与附件简历，其他招聘平台还没有接入。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">AI通道要花钱吗？</button></h3><div class="ans" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>默认优先用WorkBuddy（测试），在程序里用微信扫码登录就能用，不用先装WorkBuddy客户端；登录态只保存在本机，随时可以删除。失败会自动回落智谱免费glm。付费通道不会默认加入，需要你自己填写Key并主动启用。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">3天体验怎么领？</button></h3><div class="ans" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>装好后打开程序，到左侧「授权」页点「免费领取3天体验」即可。不用注册、不用手机号，也不用联网；记录绑定这台电脑，每台电脑只能领一次，3天内有效。</p></div></div>
       </div>
       <aside class="support-card rv">
         <h3>直接找我</h3><p>安装、配置、改条件，都可以直接找我。</p>
@@ -1100,7 +1352,7 @@ body.modal-open{overflow:hidden}
 <footer>
   <div class="wrap foot-in">
     <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
-    <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="#notice">使用须知</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="demo/">简历评分示例</a></div>
+    <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="#notice">使用须知</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/newbie-guide.md">新手入门</a><a href="demo/">简历评分示例</a></div>
     <span>© 2026 BOSS智能筛选 · v1.5.4</span>
   </div>
   <div class="foot-disclaimer">本工具为独立产品，与 BOSS直聘官方无关联。AI/OCR服务由用户自备密钥，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="#notice" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
@@ -1399,6 +1651,7 @@ render();window.addEventListener('resize',moveThumb);
   function say(msg){if(!toast)return;toast.textContent=msg;toast.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toast.classList.remove('show'),1900)}
   function copyText(txt){if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(txt).then(()=>say('已复制：'+txt),()=>say('复制没成功，请手动选中复制'));return}const ta=document.createElement('textarea');ta.value=txt;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;top:-1000px;left:0;opacity:0';document.body.appendChild(ta);ta.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}document.body.removeChild(ta);say(ok?'已复制：'+txt:'复制没成功，请手动选中复制')}
   [].slice.call(document.querySelectorAll('[data-copy]')).forEach(btn=>btn.addEventListener('click',()=>copyText(btn.getAttribute('data-copy'))));
+  [].slice.call(document.querySelectorAll('[data-toast]')).forEach(btn=>btn.addEventListener('click',()=>say(btn.getAttribute('data-toast'))));
 })();
 </script>
 </body>
