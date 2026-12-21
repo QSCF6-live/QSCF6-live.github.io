@@ -693,7 +693,7 @@ body.modal-open{overflow:hidden}
 .hd-today-top{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:var(--tx3);line-height:1.4}
 .hd-today-top i{font-style:normal;color:var(--oktx);display:inline-flex;align-items:center;gap:3px}
 .hd-today-top i::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--oktx)}
-.hd-today-nums{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:5px}
+.hd-today-nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:5px}
 .hd-today-nums b{display:block;font-size:16px;font-weight:700;line-height:1.15;color:var(--tx);font-variant-numeric:tabular-nums}
 .hd-today-nums span{display:block;font-size:9.5px;color:var(--tx3);line-height:1.4}
 .hd-nav{display:grid;gap:1px}
@@ -773,6 +773,31 @@ body.modal-open{overflow:hidden}
 .hd-flow-foot{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line)}
 .hd-flow-foot b{display:block;font-size:10.8px;font-weight:600;color:var(--tx2)}
 .hd-flow-foot span{display:block;font-size:10.2px;color:var(--tx3);line-height:1.5;margin-top:1px}
+/* 首屏示意对齐 v1.5.4 真实过程流（简洁模式） */
+.hd-flow-head .hd-flow-tools{display:inline-flex;align-items:center;gap:5px;color:var(--tx3)}
+.hd-flow-head .hd-mode{display:inline-flex;padding:1px;border-radius:6px;background:var(--tipsbg);border:1px solid var(--line)}
+.hd-flow-head .hd-mode i{font-style:normal;width:auto;height:auto;border-radius:4px;box-shadow:none;background:transparent;font-size:9px;line-height:1.4;padding:1px 5px;color:var(--tx3)}
+.hd-flow-head .hd-mode i.on{background:var(--panel);color:var(--tx);font-weight:600}
+.hd-flow-head .hd-clear{font-size:9px;line-height:1.4;padding:2px 6px;border:1px solid var(--line);border-radius:5px;background:var(--tipsbg);color:var(--tx2)}
+.hd-pflow{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.hd-psys{display:flex;gap:5px;align-items:baseline;font-size:9.6px;line-height:1.55;color:var(--tx3)}
+.hd-psys span{flex:none;font-family:ui-monospace,Menlo,monospace;font-size:9px}
+.hd-psys b{font-weight:500}
+.hd-psys.start b{color:var(--ac-deep);font-weight:600}
+.hd-pcand{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 7px}
+.hd-pcand-top{display:flex;align-items:center;gap:5px}
+.hd-pcand-top b{font-size:10.4px;font-weight:600;color:var(--tx);white-space:nowrap}
+.hd-pcand-top b i{font-style:normal;font-family:ui-monospace,Menlo,monospace;font-size:9px;font-weight:400;color:var(--tx3);margin-right:2px}
+.hd-pcand-top .hd-score{margin-left:auto;font-family:ui-monospace,Menlo,monospace;font-size:9px;color:var(--tx2);white-space:nowrap}
+.hd-pcand-top .hd-pill{font-size:9px;font-weight:600;padding:1px 5px;border-radius:999px;white-space:nowrap;line-height:1.4}
+.hd-pill.pass{color:#067647;border:1px solid rgba(7,163,92,.3);background:rgba(7,163,92,.08)}
+.hd-pill.fail{color:#b42318;border:1px solid rgba(224,72,60,.3);background:rgba(224,72,60,.07)}
+.hd-psteps{display:flex;align-items:center;flex-wrap:wrap;gap:3px;margin-top:4px;font-size:9px;line-height:1.4;color:var(--tx2)}
+.hd-psteps em{font-style:normal;color:var(--tx3);font-size:8.5px}
+.hd-psteps span{border:1px solid rgba(7,163,92,.28);background:rgba(7,163,92,.07);color:#067647;border-radius:4px;padding:0 4px;white-space:nowrap}
+.hd-psteps span.fail{border-color:rgba(224,72,60,.28);background:rgba(224,72,60,.07);color:#b42318}
+.hd-flow .hd-flow-card{margin-top:9px}
+.hd-input .hd-model{flex:none;font-size:10px;color:var(--tx3);white-space:nowrap}
 .hd-caption{text-align:center;font-size:12.5px;line-height:1.7;color:var(--tx3);margin:13px auto 0;max-width:860px;text-wrap:balance}
 .hero-demo.in .hd-msg.user{animation:hdIn .42s cubic-bezier(.22,.61,.36,1) .06s both}
 .hero-demo.in .hd-msg.ai{animation:hdIn .48s cubic-bezier(.22,.61,.36,1) .18s both}
@@ -835,7 +860,7 @@ body.modal-open{overflow:hidden}
 @media (max-width:900px){.moregrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:620px){.moregrid{grid-template-columns:1fr}}
 
-/* ===== 真实界面区：代码复刻矢量界面 ===== */
+/* ===== 真实界面区：代码复刻矢量界面（对齐 v1.5.4 真实界面） ===== */
 #demo .wrap{max-width:1200px}
 .demo-stage{position:relative;aspect-ratio:1440/900;background:#eef2f8;overflow:hidden}
 .demo-pane{position:absolute;top:0;left:0;width:1440px;height:900px;opacity:0;transform-origin:top left;transform:scale(.8);transition:opacity .38s ease;pointer-events:none;will-change:opacity}
@@ -845,216 +870,222 @@ body.modal-open{overflow:hidden}
   --u-ink:#14161c;--u-ink2:#4c505b;--u-ink3:#878c97;
   --u-blue:#0a84ff;--u-blue2:#0a6fd8;--u-green:#16a34a;--u-orange:#f08c00;--u-purple:#8b5cf6;--u-red:#e5484d;
   position:absolute;inset:0;width:1440px;height:900px;overflow:hidden;color:var(--u-ink);
-  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;
   font-size:13px;line-height:1.45;text-align:left;letter-spacing:0;
   background:
-    radial-gradient(900px 560px at 8% -6%,rgba(10,132,255,.15),transparent 62%),
-    radial-gradient(800px 520px at 92% -4%,rgba(191,90,242,.12),transparent 60%),
-    radial-gradient(760px 520px at 100% 104%,rgba(10,175,95,.12),transparent 58%),
-    radial-gradient(700px 500px at -4% 98%,rgba(255,159,10,.10),transparent 58%),
-    linear-gradient(160deg,#eef2f8 0%,#e9edf3 42%,#eef1f6 100%);
+    radial-gradient(840px 588px at 12% -8%,rgba(10,132,255,.16),rgba(0,0,0,0) 62%),
+    radial-gradient(728px 560px at 92% -4%,rgba(191,90,242,.14),rgba(0,0,0,0) 60%),
+    radial-gradient(784px 616px at 100% 108%,rgba(10,175,95,.15),rgba(0,0,0,0) 58%),
+    radial-gradient(672px 560px at -6% 96%,rgba(255,159,10,.12),rgba(0,0,0,0) 58%),
+    linear-gradient(160deg,#eef2f8 0%,#e9edf3 40%,#eef1f6 100%);
 }
 .ui-canvas *,.ui-canvas *::before,.ui-canvas *::after{box-sizing:border-box}
-.ui-canvas .ui-ic{width:17px;height:17px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ui-canvas .ui-ic{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
 .ui-canvas .ui-num{font-variant-numeric:tabular-nums}
 
 /* 顶部栏 */
-.ui-canvas .u-top{height:60px;padding:0 20px;display:flex;align-items:center;gap:16px;background:rgba(248,250,252,.78);border-bottom:1px solid rgba(20,28,45,.08);box-shadow:0 1px 0 rgba(255,255,255,.65) inset,0 1px 8px rgba(20,28,40,.04);position:relative;z-index:3}
+.ui-canvas .u-top{height:60px;padding:0 20px;display:flex;align-items:center;gap:16px;background:rgba(248,250,252,.72);border-bottom:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 8px rgba(20,28,40,.04);position:relative;z-index:3}
 .ui-canvas .u-top-title{display:flex;flex-direction:column;gap:1px;min-width:0}
-.ui-canvas .u-top-title b{font-size:15px;font-weight:650;letter-spacing:-.01em;line-height:1.2}
-.ui-canvas .u-top-title span{font-size:11.5px;color:var(--u-ink3);line-height:1.3;white-space:nowrap}
+.ui-canvas .u-top-title b{font-size:15px;font-weight:650;letter-spacing:-.01em;line-height:1.25;color:#14161c}
+.ui-canvas .u-top-title span{font-size:11.5px;color:var(--u-ink3);line-height:1.35;white-space:nowrap}
 .ui-canvas .u-top-r{margin-left:auto;display:flex;align-items:center;gap:10px;flex:none}
-.ui-canvas .u-conn{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--u-ink2);margin-right:2px;white-space:nowrap}
+.ui-canvas .u-conn{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--u-ink2);margin-right:2px;white-space:nowrap}
 .ui-canvas .u-conn i{width:6px;height:6px;border-radius:50%;background:var(--u-green);box-shadow:0 0 6px rgba(22,163,74,.55);flex:none}
-.ui-canvas .u-topbtn{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;line-height:1;color:var(--u-ink2);padding:7px 10px;border-radius:8px;border:1px solid rgba(20,28,45,.10);background:rgba(255,255,255,.55);white-space:nowrap}
+.ui-canvas .u-topbtn{display:inline-flex;align-items:center;gap:4px;font-size:12px;line-height:1;color:var(--u-ink2);padding:8px 11px;border-radius:9px;border:1px solid rgba(22,28,45,.09);background:rgba(255,255,255,.55);white-space:nowrap}
 .ui-canvas .u-topbtn.warn{color:#b7791f;background:rgba(255,247,230,.8);border-color:rgba(240,140,0,.28)}
 .ui-canvas .u-clock{font-size:12px;color:var(--u-ink3);font-variant-numeric:tabular-nums;margin-left:2px;white-space:nowrap}
 
 /* 侧栏 */
 .ui-canvas .u-body{display:flex;height:840px}
-.ui-canvas .u-side{width:224px;flex:none;display:flex;flex-direction:column;background:rgba(248,250,252,.66);border-right:1px solid rgba(20,28,45,.07);position:relative;min-height:0}
-.ui-canvas .u-brand{display:flex;align-items:center;gap:10px;padding:14px 16px 12px;border-bottom:1px solid rgba(20,28,45,.07);flex:none}
+.ui-canvas .u-side{width:224px;flex:none;display:flex;flex-direction:column;background:rgba(248,250,252,.62);border-right:1px solid rgba(255,255,255,.7);min-height:0}
+.ui-canvas .u-brand{display:flex;align-items:center;gap:10px;padding:15px 16px 13px;height:61px;border-bottom:1px solid rgba(22,28,45,.09);flex:none}
 .ui-canvas .u-logo{width:30px;height:30px;border-radius:9px;background:linear-gradient(145deg,#3a9bff,#0a6fe0);display:flex;align-items:center;justify-content:center;box-shadow:0 2px 6px -2px rgba(20,30,50,.28);flex:none;color:#fff}
 .ui-canvas .u-logo .ui-ic{width:16px;height:16px;fill:#fff;stroke:none}
 .ui-canvas .u-brand-name{font-size:13.5px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
 .ui-canvas .u-brand-ver{font-size:10.5px;color:var(--u-ink3);line-height:1.3;margin-top:1px}
-.ui-canvas .u-today{margin:8px 10px;padding:9px 11px 10px;border-radius:10px;background:rgba(255,255,255,.68);border:1px solid #e6eef8;flex:none}
-.ui-canvas .u-today-h{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--u-ink3);margin-bottom:6px}
+.ui-canvas .u-today{margin:8px 10px 10px;padding:10px 11px;height:80px;border-radius:10px;background:#f8fafd;border:1px solid #e8eef6;flex:none}
+.ui-canvas .u-today-h{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;font-weight:600;color:var(--u-ink3);margin-bottom:6px;line-height:1.3}
 .ui-canvas .u-today-h i{font-style:normal;font-size:10px;color:var(--u-green);font-weight:600;display:inline-flex;align-items:center;gap:3px}
 .ui-canvas .u-today-h i::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--u-green)}
 .ui-canvas .u-today-r{display:flex;gap:6px}
 .ui-canvas .u-cell{flex:1;min-width:0}
-.ui-canvas .u-num{font-size:17px;font-weight:700;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.ui-canvas .u-lab{font-size:10px;color:var(--u-ink3);margin-top:2px;white-space:nowrap}
-.ui-canvas .u-next{margin:0 10px 9px;padding:9px 11px 10px;border-radius:10px;background:#eef4fe;border:1px solid #cfe1fb;flex:none}
-.ui-canvas .u-next-k{font-size:10px;font-weight:700;color:#2b6cb8;margin-bottom:4px;letter-spacing:.03em}
-.ui-canvas .u-next-t{font-size:12px;font-weight:600;color:#14355c;line-height:1.4}
-.ui-canvas .u-next-btn{display:inline-flex;align-items:center;gap:3px;margin-top:7px;background:var(--u-blue);color:#fff;font-size:11px;font-weight:600;line-height:1;padding:5px 10px;border-radius:6px}
+.ui-canvas .u-num{font-size:17px;font-weight:700;line-height:1.12;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#14161c}
+.ui-canvas .u-lab{font-size:10px;color:var(--u-ink3);margin-top:2px;white-space:nowrap;line-height:1.3}
+.ui-canvas .u-next{margin:0 10px 10px;padding:10px 11px 11px;min-height:113px;border-radius:10px;background:#eef4fe;border:1px solid #cfe1fb;flex:none}
+.ui-canvas .u-next-k{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;color:#2b6cb8;margin-bottom:5px;letter-spacing:.02em;line-height:1.3}
+.ui-canvas .u-next-k::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--u-green);flex:none}
+.ui-canvas .u-next-t{font-size:12.5px;font-weight:650;color:#14355c;line-height:1.45}
+.ui-canvas .u-next-btn{display:inline-flex;align-items:center;gap:3px;margin-top:7px;background:var(--u-blue);color:#fff;font-size:11px;font-weight:600;line-height:1.1;padding:5px 10px;border-radius:6px}
 .ui-canvas .u-next-s{font-size:10.5px;color:#5b7fa6;margin-top:6px;line-height:1.45}
-.ui-canvas .u-nav{padding:0 10px;display:flex;flex-direction:column;gap:1px;flex:none}
-.ui-canvas .u-nav-i{position:relative;display:flex;align-items:center;gap:9px;padding:6px 10px;border-radius:9px;color:#4a4e59;font-size:12.3px;font-weight:500;line-height:1.35;white-space:nowrap}
-.ui-canvas .u-nav-i .ui-ic{width:16px;height:16px;opacity:.62}
-.ui-canvas .u-nav-i.on{background:rgba(10,132,255,.11);color:var(--u-blue2);font-weight:600}
+.ui-canvas .u-nav{padding:4px 10px 0;display:flex;flex-direction:column;gap:2px;flex:none}
+.ui-canvas .u-nav-i{position:relative;display:flex;align-items:center;gap:10px;height:34px;padding:8px 10px;border-radius:9px;color:#4a4e59;font-size:13px;font-weight:500;line-height:1.35;white-space:nowrap}
+.ui-canvas .u-nav-i .ui-ic{width:16px;height:16px;opacity:.66}
+.ui-canvas .u-nav-i.on{background:rgba(10,132,255,.11);color:#0a6fd8;font-weight:600}
 .ui-canvas .u-nav-i.on .ui-ic{opacity:1}
-.ui-canvas .u-nav-i.on::before{content:"";position:absolute;left:-10px;top:50%;width:3px;height:17px;border-radius:0 3px 3px 0;background:var(--u-blue);transform:translateY(-50%)}
-.ui-canvas .u-health{margin:8px 10px 0;padding:8px 10px 9px;border-radius:9px;background:rgba(251,252,254,.72);border:1px solid #e9eef5;flex:none}
-.ui-canvas .u-health-t{font-size:10px;font-weight:600;color:var(--u-ink3);letter-spacing:.04em;margin-bottom:4px}
-.ui-canvas .u-hrow{display:flex;align-items:center;gap:7px;font-size:10.8px;color:var(--u-ink2);padding:2.5px 0;line-height:1.4}
+.ui-canvas .u-nav-i.on::before{content:"";position:absolute;left:-10px;top:50%;width:3px;height:18px;border-radius:0 3px 3px 0;background:var(--u-blue);transform:translateY(-50%)}
+.ui-canvas .u-health{margin:10px 10px 0;padding:9px 10px;height:106px;border-radius:9px;background:#fbfcfe;border:1px solid #eef1f6;flex:none}
+.ui-canvas .u-health-t{font-size:10px;font-weight:600;color:var(--u-ink3);letter-spacing:.04em;margin-bottom:5px;line-height:1.3}
+.ui-canvas .u-hrow{display:flex;align-items:center;gap:7px;font-size:11px;color:var(--u-ink2);padding:2.5px 0;line-height:1.45}
 .ui-canvas .u-hrow i{width:6px;height:6px;border-radius:50%;background:var(--u-green);flex:none}
-.ui-canvas .u-hrow em{margin-left:auto;font-style:normal;font-size:10.3px;color:var(--u-green);white-space:nowrap}
-.ui-canvas .u-side-foot{margin-top:auto;padding:9px 18px 13px;border-top:1px solid rgba(20,28,45,.07);font-size:10.6px;color:var(--u-ink3);line-height:1.5;flex:none}
+.ui-canvas .u-hrow em{margin-left:auto;font-style:normal;font-size:10.5px;color:var(--u-green);font-weight:600;white-space:nowrap}
+.ui-canvas .u-side-foot{margin-top:auto;padding:10px 18px 14px;height:60px;border-top:1px solid rgba(22,28,45,.09);font-size:11px;color:var(--u-ink3);line-height:1.5;flex:none}
 .ui-canvas .u-sf-top{display:flex;align-items:center;gap:6px}
 .ui-canvas .u-sf-top i{width:6px;height:6px;border-radius:50%;background:var(--u-green);box-shadow:0 0 5px rgba(22,163,74,.5);flex:none}
-.ui-canvas .u-sf-links{display:flex;gap:13px;margin-top:3px}
+.ui-canvas .u-sf-links{display:flex;gap:14px;margin-top:3px}
 
-/* 主区与通用卡片 */
-.ui-canvas .u-main{flex:1;min-width:0;padding:24px 28px;position:relative;overflow:hidden}
-.ui-canvas .u-card{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.72);border-radius:14px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 10px 26px -16px rgba(20,28,45,.22);overflow:hidden;display:flex;flex-direction:column;min-height:0}
-.ui-canvas .u-card-h{display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid rgba(20,28,45,.08);flex:none;min-height:49px}
-.ui-canvas .u-card-h b{font-size:14px;font-weight:700;white-space:nowrap}
-.ui-canvas .u-card-h .u-right{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:11.4px;color:var(--u-ink3);font-weight:400;white-space:nowrap}
-.ui-canvas .u-ic-blue{color:var(--u-blue)}
-.ui-canvas .u-term{font-size:11px;font-family:ui-monospace,Menlo,monospace;color:var(--u-blue);font-weight:700;letter-spacing:-.02em;line-height:1}
+/* 主区域（真实 main 背景） */
+.ui-canvas .u-main{flex:1;min-width:0;height:840px;padding:26px 30px;position:relative;overflow:hidden;
+  background:
+    radial-gradient(1100px 620px at 12% -8%,rgba(10,132,255,.1),rgba(0,0,0,0) 62%),
+    radial-gradient(900px 560px at 96% 4%,rgba(191,90,242,.075),rgba(0,0,0,0) 60%),
+    radial-gradient(760px 520px at 62% 104%,rgba(13,148,136,.07),rgba(0,0,0,0) 62%),
+    #edf0f6;
+}
 
-/* 工作台 */
-.ui-canvas .u-wb{display:grid;grid-template-columns:426px minmax(0,1fr);gap:14px;height:100%}
-.ui-canvas .u-cmd-top{padding:11px 16px 13px;border-bottom:1px solid rgba(20,28,45,.08);flex:none}
-.ui-canvas .u-task{display:flex;align-items:center;justify-content:space-between;font-size:11.4px;color:var(--u-ink3);margin-bottom:7px}
-.ui-canvas .u-minibtn{display:inline-flex;align-items:center;justify-content:center;font-size:11.4px;color:var(--u-ink2);background:rgba(255,255,255,.7);border:1px solid rgba(20,28,45,.11);border-radius:8px;padding:4px 11px;line-height:1.45;white-space:nowrap}
-.ui-canvas .u-jobrow{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.74);border:1px solid #e6eaf1;border-radius:10px;padding:8px 9px 8px 12px}
-.ui-canvas .u-jobrow b{flex:1;min-width:0;font-size:13px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-canvas .u-runb{flex:none;font-size:11.4px;font-weight:600;color:var(--u-blue);background:rgba(10,132,255,.10);border:1px solid rgba(10,132,255,.28);border-radius:7px;padding:3px 10px;line-height:1.5}
-.ui-canvas .u-msgs{flex:1;padding:16px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+/* ============ 工作台 ============ */
+.ui-canvas .u-wb{display:grid;grid-template-columns:420px 718px;gap:18px;height:808px}
+.ui-canvas .u-panel{background:rgba(255,255,255,.74);border:1px solid rgba(22,28,45,.09);border-radius:14px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 4px 14px -6px rgba(20,28,45,.11);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.ui-canvas .u-phead{flex:none;display:flex;align-items:center;gap:8px;padding:13px 16px;border-bottom:1px solid rgba(22,28,45,.1);background:linear-gradient(180deg,#fcfcfd,#f7f8fa)}
+.ui-canvas .u-phead .t{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:650;color:#14161c;line-height:1.35}
+.ui-canvas .u-phead .t .ui-ic{width:16px;height:16px;color:var(--u-blue);stroke-width:1.9;opacity:.95}
+.ui-canvas .u-phead .u-sub{margin-left:auto;font-size:11.5px;color:var(--u-ink3);white-space:nowrap}
+.ui-canvas .u-launch{padding:12px 14px 10px;border-bottom:1px solid rgba(22,28,45,.1);flex:none}
+.ui-canvas .u-task{display:flex;align-items:center;justify-content:space-between;font-size:11.5px;color:var(--u-ink3);margin-bottom:7px;line-height:1.4}
+.ui-canvas .u-minibtn{display:inline-flex;align-items:center;justify-content:center;font-size:11.5px;color:var(--u-ink2);background:rgba(255,255,255,.7);border:1px solid rgba(22,28,45,.11);border-radius:8px;padding:4px 11px;line-height:1.4;white-space:nowrap}
+.ui-canvas .u-jobrow{display:flex;align-items:center;gap:10px;height:44px;padding:8px 10px;background:rgba(255,255,255,.5);border:1px solid rgba(22,28,45,.1);border-radius:9px}
+.ui-canvas .u-jobrow b{flex:1;min-width:0;font-size:12.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#14161c}
+.ui-canvas .u-runb{flex:none;font-size:11.5px;font-weight:600;color:var(--u-blue);background:rgba(10,132,255,.10);border:1px solid rgba(10,132,255,.28);border-radius:7px;padding:3px 10px;line-height:1.4}
+.ui-canvas .u-thread{flex:1;min-height:0;padding:14px;display:flex;flex-direction:column;gap:10px;overflow:hidden;background:linear-gradient(180deg,#fbfcfd,#f7f8fa)}
 .ui-canvas .u-msg{display:flex;align-items:flex-start;gap:10px}
-.ui-canvas .u-orb{width:30px;height:30px;border-radius:50%;flex:none;position:relative;background:radial-gradient(circle at 35% 28%,#65738a 0%,#1c2432 42%,#0b0f18 76%);box-shadow:0 3px 8px -2px rgba(15,20,35,.45),inset 0 1px 1px rgba(255,255,255,.25)}
-.ui-canvas .u-orb::after{content:"";position:absolute;left:6px;top:5px;width:8px;height:5px;border-radius:50%;background:rgba(255,255,255,.22);transform:rotate(-20deg)}
-.ui-canvas .u-bubble{max-width:84%;background:rgba(255,255,255,.86);border:1px solid #e4e8ef;border-radius:12px 12px 12px 4px;padding:9px 13px 10px;font-size:12.5px;line-height:1.68;color:var(--u-ink);box-shadow:0 4px 12px -9px rgba(20,28,45,.18)}
-.ui-canvas .u-bubble small{display:block;margin-top:5px;font-size:11px;color:var(--u-ink3);line-height:1.55}
-.ui-canvas .u-chips{padding:0 16px 10px;display:flex;flex-wrap:wrap;gap:6px;flex:none}
-.ui-canvas .u-chip{font-size:11.4px;color:var(--u-ink2);background:rgba(255,255,255,.76);border:1px solid #e1e6ee;border-radius:999px;padding:4px 11px;line-height:1.4;white-space:nowrap}
-.ui-canvas .u-compose{margin:0 16px 16px;border:1px solid #dce4ef;border-radius:12px;background:rgba(255,255,255,.86);padding:10px 11px 9px;flex:none;box-shadow:0 4px 14px -12px rgba(20,28,45,.2)}
-.ui-canvas .u-compose .u-ph{font-size:12.2px;color:var(--u-ink3);line-height:1.5;margin-bottom:12px}
-.ui-canvas .u-comp-row{display:flex;align-items:center;gap:9px;font-size:11.2px;color:var(--u-ink2);white-space:nowrap}
-.ui-canvas .u-plus{font-size:16px;line-height:1;color:var(--u-ink3)}
-.ui-canvas .u-model{display:inline-flex;align-items:center;gap:4px;min-width:0;overflow:hidden;text-overflow:ellipsis}
-.ui-canvas .u-model em{font-style:normal;color:var(--u-ink3);font-size:9px}
-.ui-canvas .u-pill-cn{display:inline-flex;align-items:center;gap:4px;border:1px solid #e1e6ee;background:rgba(255,255,255,.7);border-radius:6px;padding:2px 7px;font-size:10.5px;color:var(--u-ink2)}
-.ui-canvas .u-send{margin-left:auto;width:28px;height:28px;border-radius:8px;background:rgba(120,128,140,.16);display:flex;align-items:center;justify-content:center;flex:none}
-.ui-canvas .u-send .ui-ic{width:14px;height:14px;color:#9aa1ac;stroke-width:2;transform:rotate(90deg)}
-.ui-canvas .u-flow-body{flex:1;padding:12px 14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden;min-height:0}
-.ui-canvas .u-log{position:relative;display:flex;align-items:flex-start;gap:9px;padding:9px 11px 9px 13px;background:rgba(255,255,255,.76);border:1px solid #e8ecf2;border-radius:10px;flex:none}
-.ui-canvas .u-log::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;border-radius:3px 0 0 3px;background:#c3d7fb}
-.ui-canvas .u-log.blue::before{background:var(--u-blue)}
-.ui-canvas .u-log.green::before{background:var(--u-green)}
-.ui-canvas .u-log-ic{width:20px;height:20px;border-radius:6px;background:rgba(10,132,255,.09);display:flex;align-items:center;justify-content:center;color:var(--u-blue);flex:none;margin-top:1px}
-.ui-canvas .u-log.green .u-log-ic{background:rgba(22,163,74,.10);color:var(--u-green)}
-.ui-canvas .u-log-ic .ui-ic{width:12px;height:12px;stroke-width:2.1}
-.ui-canvas .u-log-main{flex:1;min-width:0}
-.ui-canvas .u-log-t{display:flex;align-items:baseline;gap:8px}
-.ui-canvas .u-log-t b{font-size:12.4px;font-weight:650;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-canvas .u-log-t em{font-style:normal;font-size:10.3px;color:var(--u-ink3);flex:none;font-variant-numeric:tabular-nums}
-.ui-canvas .u-log-s{font-size:11px;color:var(--u-blue);margin-top:1px;line-height:1.45}
-.ui-canvas .u-log.green .u-log-s{color:var(--u-green)}
-.ui-canvas .u-ev{margin-top:7px;padding:7px 9px 8px;border-radius:8px;background:#f4f7fb;border:1px solid #e9eef5;font-family:ui-monospace,Menlo,monospace;font-size:10.2px;line-height:1.65;color:#5b687c;white-space:nowrap;overflow:hidden}
-.ui-canvas .u-ev b{color:#2a5ca8;font-weight:500}
-.ui-canvas .u-flow-sum{margin-top:auto;display:flex;align-items:center;gap:6px;font-size:11px;color:var(--u-green);padding:3px 2px 0;flex:none}
-.ui-canvas .u-flow-sum i{width:6px;height:6px;border-radius:50%;background:var(--u-green);flex:none}
+.ui-canvas .u-orb{width:28px;height:28px;border-radius:50%;flex:none;background:radial-gradient(70% 60% at 32% 28%,#ffe0b3 0%,rgba(255,162,76,.55) 34%,rgba(53,105,250,.45) 62%,#193d9b 100%);box-shadow:0 2px 6px -2px rgba(20,30,50,.3)}
+.ui-canvas .u-bubble{width:328px;max-width:328px;background:rgba(255,255,255,.78);border:1px solid rgba(22,28,45,.1);border-radius:11px;padding:8px 11px;font-size:13px;line-height:1.65;color:#14161c}
+.ui-canvas .u-composer{flex:none;padding:10px 12px 12px;border-top:1px solid rgba(22,28,45,.1)}
+.ui-canvas .u-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px;width:394px}
+.ui-canvas .u-chip{display:inline-flex;align-items:center;height:26px;font-size:11.5px;line-height:1.45;color:var(--u-ink2);background:rgba(255,255,255,.5);border:1px solid rgba(22,28,45,.1);border-radius:999px;padding:0 10px;white-space:nowrap}
+.ui-canvas .u-pb{width:394px}
+.ui-canvas .u-pbfield{border:1px solid rgba(22,28,45,.1);border-radius:12px;background:rgba(255,255,255,.78);padding:9px 10px 8px}
+.ui-canvas .u-pbinput{font-size:13.5px;line-height:22px;height:22px;color:var(--u-ink3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-canvas .u-pbbar{height:28px;display:flex;align-items:center;gap:6px;margin-top:8px}
+.ui-canvas .u-pbplus{width:26px;height:26px;display:flex;align-items:center;justify-content:center;color:rgba(16,19,26,.45);font-size:20px;line-height:1;font-weight:300;flex:none}
+.ui-canvas .u-pbpick{display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px;font-size:12px;line-height:1;color:rgba(16,19,26,.62);white-space:nowrap;flex:none}
+.ui-canvas .u-pbpick.effort{color:rgba(16,19,26,.5);padding:0 8px}
+.ui-canvas .u-pbpick .u-caret{width:6px;height:6px;border-right:1.5px solid rgba(16,19,26,.46);border-bottom:1.5px solid rgba(16,19,26,.46);transform:rotate(45deg);margin-top:-3px;flex:none;border-radius:1px}
+.ui-canvas .u-pbpick svg.star{width:13px;height:13px;fill:currentColor;color:rgba(16,19,26,.5)}
+.ui-canvas .u-pbspacer{flex:1}
+.ui-canvas .u-pbsend{width:28px;height:28px;border-radius:8px;background:rgba(16,19,26,.07);color:rgba(16,19,26,.38);display:flex;align-items:center;justify-content:center;flex:none}
+.ui-canvas .u-pbsend svg{width:14px;height:14px;fill:currentColor}
 
-/* 结果页标签与工具栏 */
-.ui-canvas .u-rtabs{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:11px;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);box-shadow:0 1px 2px rgba(20,28,45,.04)}
-.ui-canvas .u-rtab{font-size:12.3px;color:var(--u-ink2);padding:6px 14px;border-radius:8px;line-height:1.3;white-space:nowrap}
-.ui-canvas .u-rtab.on{background:#fff;color:var(--u-ink);font-weight:650;box-shadow:0 1px 4px rgba(20,28,45,.12)}
-.ui-canvas .u-toolbar{display:flex;align-items:center;gap:10px;margin-top:15px}
-.ui-canvas .u-seg{display:inline-flex;align-items:center;background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.75);border-radius:9px;padding:3px}
-.ui-canvas .u-seg span{font-size:11.6px;color:var(--u-ink2);padding:4px 13px;line-height:1.4;border-radius:6px;white-space:nowrap}
-.ui-canvas .u-seg span.on{background:#fff;color:var(--u-blue2);font-weight:600;box-shadow:0 1px 4px rgba(20,28,45,.12)}
-.ui-canvas .u-select{display:inline-flex;align-items:center;justify-content:space-between;gap:36px;font-size:11.6px;color:var(--u-ink);background:rgba(255,255,255,.76);border:1px solid rgba(20,28,45,.10);border-radius:9px;padding:7px 11px;line-height:1.35;white-space:nowrap}
-.ui-canvas .u-select em{font-style:normal;color:var(--u-ink3);font-size:9px}
-.ui-canvas .u-check{display:inline-flex;align-items:center;gap:6px;font-size:11.6px;color:var(--u-ink2);white-space:nowrap}
-.ui-canvas .u-check i{width:13px;height:13px;border-radius:4px;border:1.5px solid #aab3c0;background:rgba(255,255,255,.6);display:block;flex:none}
-.ui-canvas .u-tool-r{margin-left:auto;display:flex;gap:8px}
-.ui-canvas .u-btn{font-size:11.6px;color:var(--u-ink);background:rgba(255,255,255,.76);border:1px solid rgba(20,28,45,.10);border-radius:8px;padding:6px 13px;line-height:1.4;white-space:nowrap}
-.ui-canvas .u-btn.blue{color:#fff;background:var(--u-blue);border-color:transparent;font-weight:600}
+/* 过程流（真实简洁模式） */
+.ui-canvas .u-flowtools{display:flex;align-items:center;gap:10px;margin-left:auto}
+.ui-canvas .u-viewmode{display:inline-flex;padding:2px;border-radius:8px;background:rgba(255,255,255,.5);border:1px solid rgba(22,28,45,.1)}
+.ui-canvas .u-viewmode span{display:inline-flex;align-items:center;font-size:11.5px;color:var(--u-ink2);padding:4px 10px;border-radius:6px;line-height:1.4;white-space:nowrap}
+.ui-canvas .u-viewmode span.on{background:rgba(255,255,255,.92);color:#14161c;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.08)}
+.ui-canvas .u-clearbtn{display:inline-flex;align-items:center;padding:5px 11px;border-radius:7px;font-size:12px;line-height:1.35;color:var(--u-ink2);background:rgba(255,255,255,.5);border:1px solid rgba(22,28,45,.1);white-space:nowrap}
+.ui-canvas .u-flowbody{flex:1;min-height:0;overflow:hidden;padding:14px 16px 20px;display:flex;flex-direction:column;gap:9px;background:linear-gradient(180deg,#fbfcfd,#f4f6f9)}
+.ui-canvas .u-flow-sys{display:flex;flex-direction:column;gap:4px;margin-bottom:8px;flex:none}
+.ui-canvas .u-flow-sysrow{display:flex;gap:8px;align-items:baseline;font-size:11.5px;color:var(--u-ink3);line-height:1.6;padding:2px 2px}
+.ui-canvas .u-flow-sysrow .tm{font-family:ui-monospace,Menlo,monospace;flex:none;font-variant-numeric:tabular-nums}
+.ui-canvas .u-flow-sysrow.start .tx{color:var(--u-blue);font-weight:600}
+.ui-canvas .u-flow-sysrow.end .tx{color:var(--u-ink2)}
+.ui-canvas .u-cflow{display:flex;flex-direction:column;gap:8px;min-height:0}
+.ui-canvas .u-cand{display:grid;grid-template-columns:1fr auto;align-items:center;gap:10px;padding:9px 12px;border:1px solid rgba(22,28,45,.1);border-radius:12px;background:rgba(255,255,255,.78);flex:none}
+.ui-canvas .u-cname{font-size:13px;font-weight:650;line-height:1.45;color:#14161c;white-space:nowrap}
+.ui-canvas .u-cname .idx{color:var(--u-ink3);font-family:ui-monospace,Menlo,monospace;font-size:11.5px;font-weight:400;margin-right:3px}
+.ui-canvas .u-csteps{margin-top:4px;display:flex;align-items:center;flex-wrap:wrap;gap:4px 5px;font-size:12px;line-height:1.4;color:var(--u-ink2);white-space:nowrap}
+.ui-canvas .u-csteps .arr{color:var(--u-ink3);font-size:11px}
+.ui-canvas .u-csteps .stage{padding:1px 6px;border-radius:5px;background:rgba(255,255,255,.5);border:1px solid rgba(22,28,45,.1);line-height:1.4}
+.ui-canvas .u-csteps .stage.done{color:#067647;border-color:rgba(7,163,92,.28);background:rgba(7,163,92,.07)}
+.ui-canvas .u-csteps .stage.fail{color:#b42318;border-color:rgba(224,72,60,.28);background:rgba(224,72,60,.07)}
+.ui-canvas .u-cverdict{display:flex;align-items:center;gap:8px;flex:none}
+.ui-canvas .u-cverdict .score{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--u-ink2);white-space:nowrap}
+.ui-canvas .u-cverdict .pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid rgba(22,28,45,.1);white-space:nowrap;line-height:1.35}
+.ui-canvas .u-cverdict .pill.pass{color:#067647;border-color:rgba(7,163,92,.3);background:rgba(7,163,92,.08)}
+.ui-canvas .u-cverdict .pill.fail{color:#b42318;border-color:rgba(224,72,60,.3);background:rgba(224,72,60,.07)}
 
-/* 结果页 KPI */
-.ui-canvas .u-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:15px}
-.ui-canvas .u-kpi{position:relative;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.76);border-radius:14px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 8px 22px -14px rgba(20,28,45,.22);padding:18px 14px 13px;text-align:center}
-.ui-canvas .u-kpi::before{content:"";position:absolute;top:11px;left:50%;transform:translateX(-50%);width:34px;height:4px;border-radius:99px;background:var(--k,var(--u-blue));opacity:.85}
-.ui-canvas .u-kpi.green{--k:var(--u-green)}.ui-canvas .u-kpi.orange{--k:var(--u-orange)}.ui-canvas .u-kpi.purple{--k:var(--u-purple)}
-.ui-canvas .u-kpi-top{display:flex;align-items:center;justify-content:center;gap:6px;font-size:11.8px;color:var(--u-ink2);margin-top:2px}
-.ui-canvas .u-kpi-ico{width:22px;height:22px;border-radius:6px;background:rgba(10,132,255,.08);display:inline-flex;align-items:center;justify-content:center;color:var(--u-blue);flex:none}
-.ui-canvas .u-kpi.green .u-kpi-ico{background:rgba(22,163,74,.09);color:var(--u-green)}
-.ui-canvas .u-kpi.orange .u-kpi-ico{background:rgba(240,140,0,.10);color:var(--u-orange)}
-.ui-canvas .u-kpi.purple .u-kpi-ico{background:rgba(139,92,246,.10);color:var(--u-purple)}
-.ui-canvas .u-kpi-ico .ui-ic{width:13px;height:13px;stroke-width:1.9}
-.ui-canvas .u-kpi-val{font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-.025em;margin-top:5px;font-variant-numeric:tabular-nums}
-.ui-canvas .u-kpi.green .u-kpi-val{color:var(--u-green)}.ui-canvas .u-kpi.orange .u-kpi-val{color:var(--u-orange)}.ui-canvas .u-kpi.purple .u-kpi-val{color:var(--u-purple)}
-.ui-canvas .u-kpi-sub{font-size:10.8px;color:var(--u-ink3);margin-top:1px;white-space:nowrap}
-
-/* 图表 */
-.ui-canvas .u-cgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.ui-canvas .u-ccard{background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.76);border-radius:14px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 8px 22px -14px rgba(20,28,45,.22);padding:14px 16px 11px;min-width:0}
-.ui-canvas .u-ccard.wide{grid-column:1/-1}
-.ui-canvas .u-ccard-h{display:flex;align-items:center;gap:10px;font-size:13.5px;font-weight:650;line-height:1.3;margin-bottom:6px}
-.ui-canvas .u-ccard-h .u-legend{margin-left:auto}
-.ui-canvas .u-chartbox{position:relative;height:298px;display:flex;align-items:center;justify-content:center}
-.ui-canvas .u-donut{position:relative;width:200px;height:200px;border-radius:50%;flex:none;background:var(--dg)}
-.ui-canvas .u-donut::after{content:"";position:absolute;inset:31px;border-radius:50%;background:#f9fbfe;box-shadow:inset 0 0 0 1px rgba(20,28,45,.03)}
-.ui-canvas .u-call{position:absolute;font-size:11px;color:var(--u-ink2);line-height:1.3;white-space:nowrap}
-.ui-canvas .u-call::after{content:"";position:absolute;top:50%;width:26px;height:1px;background:#c3ccd8}
-.ui-canvas .u-call.tr{top:46px;left:calc(50% + 92px)}
-.ui-canvas .u-call.tr::after{right:100%;margin-right:5px}
-.ui-canvas .u-call.tl{top:46px;right:calc(50% + 92px);text-align:right}
-.ui-canvas .u-call.tl::after{left:100%;margin-left:5px}
-.ui-canvas .u-call.bl{bottom:40px;right:calc(50% + 72px);text-align:right}
-.ui-canvas .u-call.bl::after{left:100%;margin-left:5px}
-.ui-canvas .u-call.br{bottom:22px;left:calc(50% + 68px)}
-.ui-canvas .u-call.br::after{right:100%;margin-right:5px}
-.ui-canvas .u-call.bc{bottom:4px;left:50%;transform:translateX(-50%)}
-.ui-canvas .u-call.bc::after{display:none}
-.ui-canvas .u-legend{display:flex;align-items:center;justify-content:center;gap:18px;font-size:11px;color:var(--u-ink2);line-height:1.4;padding-bottom:2px}
+/* ============ 看结果 ============ */
+.ui-canvas .u-rtabs{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:rgba(0,0,0,.045);margin-bottom:18px}
+.ui-canvas .u-rtab{font-size:12.5px;font-weight:500;color:var(--u-ink2);padding:6px 14px;border-radius:8px;line-height:1.4;white-space:nowrap}
+.ui-canvas .u-rtab.on{background:#fff;color:#14161c;font-weight:600;box-shadow:0 1px 2px rgba(16,24,40,.1)}
+.ui-canvas .u-toolbar{display:flex;align-items:center;gap:12px;height:37px;margin-bottom:18px}
+.ui-canvas .u-seg{display:inline-flex;align-items:center;gap:2px;padding:3px;border:1px solid rgba(22,28,45,.09);border-radius:11px;background:rgba(255,255,255,.58);box-shadow:inset 0 1px 2px rgba(20,28,45,.04);height:37px}
+.ui-canvas .u-seg span{display:inline-flex;align-items:center;font-size:12.5px;font-weight:500;color:var(--u-ink2);padding:6px 14px;border-radius:8px;line-height:1.4;white-space:nowrap}
+.ui-canvas .u-seg span.on{background:rgba(255,255,255,.92);color:var(--u-blue);font-weight:600;box-shadow:0 1px 2px rgba(20,28,45,.10),0 0 0 .5px rgba(10,132,255,.18)}
+.ui-canvas .u-select{display:inline-flex;align-items:center;justify-content:space-between;width:194px;height:31px;padding:0 10px 0 12px;font-size:12.5px;color:#14161c;background:rgba(255,255,255,.92);border:1px solid rgba(22,28,45,.17);border-radius:8px;white-space:nowrap}
+.ui-canvas .u-select em{font-style:normal;color:var(--u-ink3);font-size:10px}
+.ui-canvas .u-cmp{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;color:var(--u-ink2);white-space:nowrap;line-height:1.4}
+.ui-canvas .u-cmp i{width:13px;height:13px;border-radius:3px;border:1.5px solid #aab3c0;background:rgba(255,255,255,.8);flex:none}
+.ui-canvas .u-refresh{display:inline-flex;align-items:center;height:31px;padding:0 14px;border:1px solid rgba(22,28,45,.09);border-radius:9px;background:rgba(255,255,255,.92);font-size:12.5px;font-weight:600;color:var(--u-ink2);white-space:nowrap}
+.ui-canvas .u-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-bottom:22px}
+.ui-canvas .u-kpi{position:relative;height:119px;padding:15px 17px 14px;overflow:hidden;background:rgba(255,255,255,.74);border:1px solid rgba(22,28,45,.09);border-radius:14px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 4px 14px -6px rgba(20,28,45,.11);text-align:center}
+.ui-canvas .u-kpi::before{content:"";position:absolute;top:0;left:0;width:100%;height:3px;background:var(--k,var(--u-blue));opacity:.92}
+.ui-canvas .u-kpi.green{--k:var(--u-green)}
+.ui-canvas .u-kpi.orange{--k:var(--u-orange)}
+.ui-canvas .u-kpi.purple{--k:var(--u-purple)}
+.ui-canvas .u-kpi-top{display:flex;align-items:center;gap:8px;text-align:left}
+.ui-canvas .u-kpi-ico{width:26px;height:26px;border-radius:8px;background:rgba(10,132,255,.11);color:var(--u-blue);display:inline-flex;align-items:center;justify-content:center;flex:none}
+.ui-canvas .u-kpi.green .u-kpi-ico{background:rgba(22,163,74,.12);color:var(--u-green)}
+.ui-canvas .u-kpi.orange .u-kpi-ico{background:rgba(240,140,0,.13);color:var(--u-orange)}
+.ui-canvas .u-kpi.purple .u-kpi-ico{background:rgba(139,92,246,.12);color:var(--u-purple)}
+.ui-canvas .u-kpi-ico .ui-ic{width:15px;height:15px;stroke-width:1.9}
+.ui-canvas .u-kpi-lab{font-size:12px;font-weight:600;color:var(--u-ink2);line-height:1.4}
+.ui-canvas .u-kpi-val{font-size:30px;font-weight:700;line-height:1.12;letter-spacing:-.025em;margin:9px 0 0;font-variant-numeric:tabular-nums;color:#14161c}
+.ui-canvas .u-kpi.green .u-kpi-val{color:var(--u-green)}
+.ui-canvas .u-kpi.orange .u-kpi-val{color:var(--u-orange)}
+.ui-canvas .u-kpi.purple .u-kpi-val{color:var(--u-purple)}
+.ui-canvas .u-kpi-sub{font-size:11.5px;color:var(--u-ink3);margin-top:3px;line-height:1.4;white-space:nowrap}
+.ui-canvas .u-ccard{display:flex;flex-direction:column;height:262px;margin-bottom:16px;padding:11px 16px 10px;background:rgba(255,255,255,.74);border:1px solid rgba(22,28,45,.09);border-radius:14px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 4px 14px -6px rgba(20,28,45,.11)}
+.ui-canvas .u-ccard:last-child{margin-bottom:0}
+.ui-canvas .u-ccard-h{flex:none;font-size:14px;font-weight:650;line-height:1.35;color:#14161c;margin:0}
+.ui-canvas .u-chartbox{position:relative;flex:1;min-height:0;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.ui-canvas .u-donut{position:relative;width:166px;height:166px;border-radius:50%;flex:none;background:var(--dg)}
+.ui-canvas .u-donut::after{content:"";position:absolute;inset:29px;border-radius:50%;background:#f4f7fb;box-shadow:inset 0 0 0 1px rgba(20,28,45,.02)}
+.ui-canvas .u-call{position:absolute;font-size:11.5px;color:var(--u-ink2);line-height:1.3;white-space:nowrap}
+.ui-canvas .u-call::after{content:"";position:absolute;top:50%;width:22px;height:1px;background:#c3ccd8}
+.ui-canvas .u-call.tr{top:6px;left:calc(50% + 88px)}
+.ui-canvas .u-call.tr::after{right:100%;margin-right:4px;background:#2fa568}
+.ui-canvas .u-call.tl{top:6px;right:calc(50% + 92px);text-align:right}
+.ui-canvas .u-call.tl::after{left:100%;margin-left:4px;background:#a9b1be}
+.ui-canvas .u-call.ml{top:84px;right:calc(50% + 94px);text-align:right}
+.ui-canvas .u-call.ml::after{left:100%;margin-left:4px;background:#e8a33a}
+.ui-canvas .u-call.br{bottom:2px;left:calc(50% + 80px)}
+.ui-canvas .u-call.br::after{right:100%;margin-right:4px;background:#e46c6c}
+.ui-canvas .u-call.br.blue::after{background:#3b82ed}
+.ui-canvas .u-call.br.gray::after{background:#a9b1be}
+.ui-canvas .u-legend{flex:none;display:flex;align-items:center;justify-content:center;gap:22px;font-size:11.5px;color:var(--u-ink2);line-height:1.3;padding-bottom:1px}
 .ui-canvas .u-legend span{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
-.ui-canvas .u-legend i{width:9px;height:9px;border-radius:2px;flex:none}
-.ui-canvas .u-swatch-blue{background:#2f95ff}.ui-canvas .u-swatch-green{background:var(--u-green)}.ui-canvas .u-swatch-red{background:#e86464}.ui-canvas .u-swatch-gray{background:#b8c0cc}.ui-canvas .u-swatch-orange{background:#f08c00}
-.ui-canvas .u-jrows{padding-top:3px}
-.ui-canvas .u-jrow{display:flex;align-items:center;gap:12px;margin-top:9px;font-size:11.5px;color:var(--u-ink2)}
-.ui-canvas .u-jlabel{width:178px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-canvas .u-jtrack{flex:1;height:15px;border-radius:4px;background:rgba(20,28,45,.045);position:relative;overflow:hidden}
-.ui-canvas .u-jbar{position:absolute;left:0;top:0;height:100%;border-radius:4px;background:linear-gradient(90deg,#56a9ff,#0a84ff)}
-.ui-canvas .u-jgreen{position:absolute;left:0;top:0;height:100%;border-radius:4px 0 0 4px;background:rgba(22,163,74,.88)}
-.ui-canvas .u-jnum{width:86px;flex:none;text-align:right;font-size:10.8px;color:var(--u-ink3);font-variant-numeric:tabular-nums;white-space:nowrap}
+.ui-canvas .u-legend i{width:18px;height:11px;border-radius:3px;flex:none}
+.ui-canvas .u-sw-green{background:#2fa568}.ui-canvas .u-sw-red{background:#e46c6c}.ui-canvas .u-sw-amber{background:#e8a33a}.ui-canvas .u-sw-gray{background:#a9b1be}.ui-canvas .u-sw-blue{background:#3b82ed}
 
-/* 批次复盘 */
-.ui-canvas .u-batches-head{display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px}
-.ui-canvas .u-batches-head b{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3}
-.ui-canvas .u-auto{display:inline-flex;align-items:center;gap:5px;font-size:11px;color:var(--u-green);white-space:nowrap}
+/* ============ 批次复盘 ============ */
+.ui-canvas .u-batches-head{display:flex;align-items:flex-end;justify-content:space-between;height:24px;margin-bottom:14px}
+.ui-canvas .u-batches-head b{font-size:18px;font-weight:700;letter-spacing:-.01em;line-height:1.3;color:#14161c}
+.ui-canvas .u-auto{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;color:var(--u-green);white-space:nowrap}
 .ui-canvas .u-auto i{width:6px;height:6px;border-radius:50%;background:var(--u-green);flex:none}
-.ui-canvas .u-sec-row{display:flex;align-items:center;justify-content:space-between;margin-top:13px}
-.ui-canvas .u-sec-row b{font-size:14.5px;font-weight:700}
-.ui-canvas .u-ledger-note{font-size:11px;color:var(--u-green)}
-.ui-canvas .u-lead{margin-top:9px;border-radius:11px;background:rgba(232,241,255,.8);border:1px solid rgba(10,132,255,.18);padding:10px 14px;font-size:11.4px;line-height:1.72;color:#365b88}
+.ui-canvas .u-sec-row{display:flex;align-items:center;justify-content:space-between;height:20px;margin-bottom:10px}
+.ui-canvas .u-sec-row b{font-size:15px;font-weight:700;color:#14161c;line-height:1.3}
+.ui-canvas .u-ledger-note{font-size:11.5px;color:var(--u-green);white-space:nowrap}
+.ui-canvas .u-lead{border-radius:11px;background:rgba(232,241,255,.82);border:1px solid rgba(10,132,255,.18);padding:9px 14px;font-size:11.5px;line-height:1.72;color:#365b88;margin-bottom:12px}
 .ui-canvas .u-lead b{font-weight:650;color:#1e4c82}
 .ui-canvas .u-lead span{display:block}
-.ui-canvas .u-bstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-top:12px}
-.ui-canvas .u-bstat{background:rgba(255,255,255,.80);border:1px solid rgba(255,255,255,.78);border-radius:12px;padding:10px 13px 11px;box-shadow:0 1px 2px rgba(20,28,45,.03),0 6px 16px -12px rgba(20,28,45,.16)}
-.ui-canvas .u-bstat b{display:block;font-size:19px;font-weight:700;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ui-canvas .u-bstats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:11px;margin-bottom:11px}
+.ui-canvas .u-bstat{height:57px;background:rgba(255,255,255,.80);border:1px solid rgba(255,255,255,.78);border-radius:12px;padding:8px 13px 9px;box-shadow:0 1px 2px rgba(20,28,45,.03),0 6px 16px -12px rgba(20,28,45,.16)}
+.ui-canvas .u-bstat b{display:block;font-size:19px;font-weight:700;line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:#14161c}
 .ui-canvas .u-bstat.orange b{color:var(--u-orange)}
-.ui-canvas .u-bstat span{display:block;font-size:10.3px;color:var(--u-ink3);margin-top:2px;white-space:nowrap}
-.ui-canvas .u-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
-.ui-canvas .u-bl{display:flex;flex-direction:column;gap:8px;margin-top:11px}
-.ui-canvas .u-bitem{position:relative;display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.82);border:1px solid rgba(255,255,255,.78);border-radius:12px;padding:9px 14px 9px 17px;box-shadow:0 1px 2px rgba(20,28,45,.03),0 6px 16px -12px rgba(20,28,45,.16);flex:none}
-.ui-canvas .u-bitem::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--u-green)}
-.ui-canvas .u-bitem.stop::before{background:var(--u-orange)}
+.ui-canvas .u-bstat span{display:block;font-size:10.8px;color:var(--u-ink3);margin-top:2px;white-space:nowrap;line-height:1.3}
+.ui-canvas .u-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:11px}
+.ui-canvas .u-btn{display:inline-flex;align-items:center;height:31px;padding:0 13px;font-size:12px;font-weight:600;color:var(--u-ink2);background:rgba(255,255,255,.92);border:1px solid rgba(22,28,45,.09);border-radius:8px;line-height:1.4;white-space:nowrap}
+.ui-canvas .u-bl{display:flex;flex-direction:column;gap:8px}
+.ui-canvas .u-bitem{display:flex;align-items:center;gap:14px;height:74px;background:rgba(255,255,255,.74);border:1px solid rgba(22,28,45,.09);border-radius:14px;padding:8px 14px 8px 17px;box-shadow:0 1px 2px rgba(20,28,45,.04),0 4px 14px -6px rgba(20,28,45,.11);flex:none}
 .ui-canvas .u-binfo{flex:1;min-width:0}
-.ui-canvas .u-btitle{font-size:13px;font-weight:650;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ui-canvas .u-bmeta{font-size:10.8px;color:var(--u-ink3);margin-top:1px}
-.ui-canvas .u-bpill{display:inline-flex;align-items:center;font-size:10.2px;font-weight:600;line-height:1;border-radius:999px;padding:3px 8px;margin-top:5px;background:rgba(22,163,74,.09);color:#15803d;border:1px solid rgba(22,163,74,.25);width:max-content}
-.ui-canvas .u-bitem.stop .u-bpill{background:rgba(240,140,0,.10);color:#b7791f;border-color:rgba(240,140,0,.28)}
-.ui-canvas .u-bcounts{display:flex;align-items:center;gap:14px;font-size:11.3px;color:var(--u-ink2);flex:none;white-space:nowrap}
-.ui-canvas .u-bcounts b{font-weight:650;color:var(--u-ink);margin-left:2px}
+.ui-canvas .u-btitle{font-size:13.5px;font-weight:650;line-height:1.35;color:#14161c;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ui-canvas .u-bmeta{font-size:11px;color:var(--u-ink3);margin-top:1px;line-height:1.4}
+.ui-canvas .u-bpill{display:inline-flex;align-items:center;font-size:10px;font-weight:600;line-height:1;border-radius:999px;padding:3px 8px;margin-top:3px;background:#f0fdf4;color:#15803d;border:1px solid #bbf7d0;width:max-content}
+.ui-canvas .u-bitem.stop .u-bpill{background:#fffbeb;color:#b45309;border-color:#fde68a}
+.ui-canvas .u-bcounts{display:flex;align-items:center;gap:14px;font-size:12px;color:var(--u-ink2);flex:none;white-space:nowrap}
+.ui-canvas .u-bcounts b{font-weight:650;color:#14161c;margin-left:2px}
 .ui-canvas .u-bactions{display:flex;align-items:center;gap:7px;flex:none}
-.ui-canvas .u-del{font-size:11.3px;color:var(--u-red);background:rgba(255,255,255,.7);border:1px solid rgba(229,72,77,.28);border-radius:8px;padding:5px 12px;line-height:1.35;white-space:nowrap}
-.ui-canvas .u-detail{font-size:11.3px;color:var(--u-ink);background:rgba(255,255,255,.78);border:1px solid rgba(20,28,45,.11);border-radius:8px;padding:5px 12px;line-height:1.35;white-space:nowrap}
+.ui-canvas .u-detail{display:inline-flex;align-items:center;height:29px;padding:0 13px;font-size:12px;color:#14161c;background:rgba(255,255,255,.82);border:1px solid rgba(20,28,45,.11);border-radius:8px;line-height:1.35;white-space:nowrap}
+.ui-canvas .u-del{display:inline-flex;align-items:center;height:29px;padding:0 13px;font-size:12px;color:var(--u-red);background:rgba(255,255,255,.82);border:1px solid rgba(229,72,77,.28);border-radius:8px;line-height:1.35;white-space:nowrap}
 @media (max-width:760px){
   #demo .wrap{max-width:100%}
   .demo-caption{flex-wrap:wrap}
@@ -1062,6 +1093,7 @@ body.modal-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){
   .demo-pane{transition:none}
 }
+
 </style>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 </head>
@@ -1123,34 +1155,37 @@ body.modal-open{overflow:hidden}
           <div class="hd-today">
             <div class="hd-today-top"><span>今天</span><i>实时</i></div>
             <div class="hd-today-nums">
-              <div><b>128</b><span>已看</span></div>
-              <div><b>42</b><span>建议聊</span></div>
+              <div><b>128</b><span>处理</span></div>
+              <div><b>42</b><span>打招呼</span></div>
+              <div><b>33%</b><span>通过率</span></div>
             </div>
           </div>
           <div class="hd-nav">
+            <span>新手速通</span>
             <span class="on"><i>▸</i>工作台</span>
             <span>看结果</span>
             <span>简历评分</span>
             <span>招聘核对</span>
+            <span>WorkBuddy（测试）</span>
             <span>岗位与条件</span>
             <span>设置</span>
             <span>授权</span>
           </div>
           <div class="hd-check">
             <b>开工检查</b>
-            <span><i></i>读简历<em>OCR就绪</em></span>
+            <span><i></i>读简历<em>腾讯云</em></span>
             <span><i></i>做判断<em>WorkBuddy</em></span>
-            <span><i></i>授权<em>体验剩3天</em></span>
+            <span><i></i>授权<em>剩 11 天</em></span>
           </div>
         </aside>
 
         <div class="hd-main">
           <div class="hd-main-head">
             <div>
-              <b>新会话</b>
-              <span>直接说你要招什么人，或把岗位JD贴过来</span>
+              <b>工作台 · 对话演示</b>
+              <span>直接说你要招什么人，或把岗位描述贴过来</span>
             </div>
-            <span class="hd-live"><i></i>本机运行中</span>
+            <span class="hd-live"><i></i>实时连接</span>
           </div>
 
           <div class="hd-chat">
@@ -1170,9 +1205,9 @@ body.modal-open{overflow:hidden}
                 <div class="hd-mini-result">
                   <div class="hd-mini-head"><b>顺手跑了一小批</b><span>128份简历已看完</span></div>
                   <div class="hd-mini-nums">
-                    <div class="ok"><b>42</b><span>建议打招呼</span></div>
+                    <div class="ok"><b>42</b><span>通过</span></div>
                     <div class="warn"><b>11</b><span>待人工核实</span></div>
-                    <div class="no"><b>75</b><span>不合适</span></div>
+                    <div class="no"><b>75</b><span>淘汰</span></div>
                   </div>
                   <div class="hd-evidence">
                     <span class="hd-ev-tag">通过</span>
@@ -1186,38 +1221,49 @@ body.modal-open{overflow:hidden}
 
           <div class="hd-input" aria-hidden="true">
             <span class="hd-plus">＋</span>
-            <span class="hd-ph">说说你要招什么人，比如「本科，3年以上B端销售，能出差」</span>
+            <span class="hd-ph">直接问：这批为什么只有 3 人通过？ / 跳过的人卡在哪？</span>
+            <span class="hd-model">WorkBuddy（测试）</span>
             <span class="hd-send">发送</span>
           </div>
           <div class="hd-quick" aria-label="快捷指令示意">
-            <button type="button" data-toast="下载后打开「工作台」，直接说：把这份JD拆成判据">帮我拆一份JD</button>
-            <button type="button" data-toast="下载后打开「工作台」，直接说：先跑10份试试">先跑10份试试</button>
-            <button type="button" data-toast="下载后打开「工作台」，直接说：看看上一批复盘">看看上一批复盘</button>
+            <button type="button" data-toast="下载后打开「工作台」，直接问：这批通过率多少">这批通过率多少</button>
+            <button type="button" data-toast="下载后打开「工作台」，直接问：待重试的有几个">待重试的有几个</button>
+            <button type="button" data-toast="下载后打开「工作台」，直接说：看复盘">看复盘</button>
           </div>
         </div>
 
         <aside class="hd-flow" aria-hidden="true">
-          <div class="hd-flow-head"><b>过程流</b><span><i></i>实时</span></div>
-          <div class="hd-steps">
-            <div class="hd-step"><span class="dot ok"></span><div><b>岗位口径已确认</b><span>成都 · 大客户销售</span></div><em>09:24</em></div>
-            <div class="hd-step"><span class="dot"></span><div><b>读完128份简历</b><span>在线96 · 附件32</span></div><em>09:25</em></div>
-            <div class="hd-step"><span class="dot ok"></span><div><b>硬条件核对完成</b><span>学历 / 年限 / 空档都对过</span></div><em>09:25</em></div>
-            <div class="hd-step"><span class="dot ac"></span><div><b>AI逐份判断</b><span>每条结论都能点开看原话</span></div><em>09:26</em></div>
+          <div class="hd-flow-head"><b>过程流</b><span class="hd-flow-tools"><span class="hd-mode"><i class="on">简洁</i><i>详细</i></span><span class="hd-clear">清空</span></span></div>
+          <div class="hd-pflow">
+            <div class="hd-psys start"><span>09:24:06</span><b>开始筛选：大客户销售（成都）</b></div>
+            <div class="hd-pcand">
+              <div class="hd-pcand-top"><b><i>01</i>张敏</b><span class="hd-score">匹配度 86 分</span><span class="hd-pill pass">通过</span></div>
+              <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span>通过</span></div>
+            </div>
+            <div class="hd-pcand">
+              <div class="hd-pcand-top"><b><i>02</i>李强</b><span class="hd-score">匹配度 74 分</span><span class="hd-pill pass">通过</span></div>
+              <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span>通过</span></div>
+            </div>
+            <div class="hd-pcand">
+              <div class="hd-pcand-top"><b><i>03</i>王磊</b><span class="hd-score">匹配度 58 分</span><span class="hd-pill fail">淘汰</span></div>
+              <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span class="fail">淘汰</span></div>
+            </div>
+            <div class="hd-psys end"><span>09:26:20</span><b>本轮完成：已处理 128 人 · 打招呼 42 · 淘汰 75 · 耗时 2分14秒</b></div>
           </div>
           <div class="hd-flow-card">
             <div class="hd-flow-card-top"><span>本批结果</span><b>128</b></div>
             <div class="hd-bar"><i style="width:33%"></i><i style="width:9%"></i><i style="width:58%"></i></div>
             <div class="hd-legend">
-              <span><i class="ok"></i>建议打招呼 42</span>
+              <span><i class="ok"></i>通过 42</span>
               <span><i class="warn"></i>待人工核实 11</span>
-              <span><i class="no"></i>不合适 75</span>
+              <span><i class="no"></i>淘汰 75</span>
             </div>
           </div>
           <div class="hd-flow-foot"><b>台账已记下</b><span>批次复盘 · 下一步怎么改条件</span></div>
         </aside>
       </div>
     </div>
-    <p class="hd-caption">按真实工作台仿制的界面示意：左边下指令，右边看它把依据一条条摆出来。真实界面继续往下看。</p>
+    <p class="hd-caption">按真实工作台仿制的对话示意：左边下指令，右边是按「候选人 → 候选人解析 → 通过 / 淘汰」显示的过程流。完整界面继续往下看。</p>
   </div>
 </header>
 
@@ -1260,7 +1306,7 @@ body.modal-open{overflow:hidden}
     <div class="frow four rv">
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="先筛10份看看" data-busy="筛选中…">
+          <div class="appwin" data-type="看下今日用量" data-busy="读取中…">
             <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">安全运行中</span></span></div>
             <div class="win-body">
               <div class="win-rail">
@@ -1271,30 +1317,30 @@ body.modal-open{overflow:hidden}
                 <span class="rail-avatar">L</span>
               </div>
               <div class="win-main">
-                <div class="win-heading"><span>今日配额</span><span class="win-chip">自动管控</span></div>
+                <div class="win-heading"><span>今日用量</span><span class="win-chip">本机统计</span></div>
                 <div class="quota-stack">
                   <div class="quota-item">
-                    <div class="quota-label"><span>简历查看</span><b><i data-countto="12">12</i><span>/30</span></b></div>
+                    <div class="quota-label"><span>今日查看简历</span><b><i data-countto="12">12</i><span> 人</span></b></div>
                     <div class="quota-track"><i style="width:40%"></i></div>
-                    <div class="quota-note"><span>剩余18次</span><span>不浪费查看</span></div>
+                    <div class="quota-note"><span>今日实际处理</span><span>用完即停</span></div>
                   </div>
                   <div class="quota-item">
-                    <div class="quota-label"><span>今日招呼</span><b><i data-countto="26">26</i><span>/60</span></b></div>
+                    <div class="quota-label"><span>今日打招呼</span><b><i data-countto="26">26</i><span>/60</span></b></div>
                     <div class="quota-track"><i style="width:43%"></i></div>
-                    <div class="quota-note"><span>剩余34次</span><span>到上限即停</span></div>
+                    <div class="quota-note"><span>每日上限60 · 剩余34次</span><span>到上限即停</span></div>
                   </div>
                 </div>
-                <div class="win-callout"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg><span>配额守住，不硬跑</span></div>
+                <div class="win-callout"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg><span>上限守住，不硬跑</span></div>
                 <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="fcopy"><h3>权益不白花</h3><p>看不出方向的人不点简历、不耗查看次数；招呼到上限自动停，失败跳过的人下次可放回。</p></div>
+        <div class="fcopy"><h3>权益不白花</h3><p>今日查看简历、今日打招呼和AI调用都记在本机用量里；招呼到上限自动停，查看权益用完会收尾，已判定的结果照常保留。</p></div>
       </article>
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="看下本周台账" data-busy="汇总中…">
+          <div class="appwin" data-type="看看运行台账" data-busy="汇总中…">
             <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">台账已更新</span></span></div>
             <div class="win-body">
               <div class="win-rail">
@@ -1305,32 +1351,32 @@ body.modal-open{overflow:hidden}
                 <span class="rail-avatar">L</span>
               </div>
               <div class="win-main">
-                <div class="win-heading"><span>批次复盘</span><span class="win-chip">本周</span></div>
+                <div class="win-heading"><span>运行台账</span><span class="win-chip">近7天</span></div>
                 <div class="mini-stats">
-                  <div class="mini-stat"><b data-countto="444">444</b><span>已处理</span></div>
-                  <div class="mini-stat"><b data-countto="73">73</b><span>通过</span></div>
-                  <div class="mini-stat"><b data-countto="16.4%">16.4%</b><span>通过率</span></div>
+                  <div class="mini-stat"><b data-countto="8">8</b><span>次运行</span></div>
+                  <div class="mini-stat"><b data-countto="1323">1323</b><span>累计判定</span></div>
+                  <div class="mini-stat"><b data-countto="99">99</b><span>累计招呼</span></div>
                 </div>
                 <div class="ledger-table">
-                  <div class="ledger-head"><span>岗位</span><span>处理</span><span>通过</span></div>
-                  <div class="ledger-row"><span class="job"><i></i>前端岗</span><span>248</span><b>42</b></div>
-                  <div class="ledger-row"><span class="job"><i></i>运营岗</span><span>196</span><b>31</b></div>
-                  <div class="ledger-row stop"><span class="job"><i></i>中断</span><span class="muted">查看受限</span><b class="muted">--</b></div>
+                  <div class="ledger-head"><span>岗位</span><span>判定</span><span>招呼</span></div>
+                  <div class="ledger-row"><span class="job"><i></i>GEO运营</span><span>412</span><b>56</b></div>
+                  <div class="ledger-row"><span class="job"><i></i>前端工程师</span><span>286</span><b>4</b></div>
+                  <div class="ledger-row stop"><span class="job"><i></i>中断</span><span class="muted">手动停止</span><b class="muted">45</b></div>
                 </div>
                 <div class="ledger-bottom">
                   <div class="spark-bars"><i style="height:38%"></i><i style="height:62%;transition-delay:.04s"></i><i style="height:48%;transition-delay:.08s"></i><i style="height:82%;transition-delay:.12s"></i><i style="height:58%;transition-delay:.16s"></i><i style="height:100%;transition-delay:.2s"></i><i style="height:72%;transition-delay:.24s"></i></div>
-                  <div class="ledger-summary"><b>3个批次已归档</b>中断原因也留下</div>
+                  <div class="ledger-summary"><b>8个批次已保存</b>中断也保留已判部分</div>
                 </div>
                 <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="fcopy"><h3>每批都有账复盘</h3><p>多岗位、多批次留台账：处理数、判定构成、招呼数和中断原因都记下，日报聚合，下次照着改。</p></div>
+        <div class="fcopy"><h3>每批都有账复盘</h3><p>每一次运行都留台账：岗位、判定数、招呼数、耗时与中断原因都记下；明细能回看逐人结论与依据，还能导出CSV。</p></div>
       </article>
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="核对这3份简历" data-busy="核对中…">
+          <div class="appwin" data-type="看看这3个人的信号" data-busy="核对中…">
             <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">本机核对中</span></span></div>
             <div class="win-body">
               <div class="win-rail">
@@ -1341,19 +1387,19 @@ body.modal-open{overflow:hidden}
                 <span class="rail-avatar">L</span>
               </div>
               <div class="win-main">
-                <div class="win-heading"><span>候选人核实</span><span class="win-chip">3条待核实</span></div>
+                <div class="win-heading"><span>信号质量</span><span class="win-chip">3条待核实</span></div>
                 <div class="signal-list">
-                  <div class="signal-item"><span class="signal-avatar">A</span><div><div class="signal-name">工作时间冲突</div><div class="signal-evidence">两段经历重叠2个月</div></div><span class="signal-pill">待核实</span></div>
-                  <div class="signal-item"><span class="signal-avatar">B</span><div><div class="signal-name">经历描述同质化</div><div class="signal-evidence">3段经历表述高度相似</div></div><span class="signal-pill">待核实</span></div>
-                  <div class="signal-item"><span class="signal-avatar">C</span><div><div class="signal-name">求职意向不符</div><div class="signal-evidence">期望岗位：内容运营</div></div><span class="signal-pill">待核实</span></div>
+                  <div class="signal-item"><span class="signal-avatar">A</span><div><div class="signal-name">在职时间重叠</div><div class="signal-evidence">两段经历重叠2个月</div></div><span class="signal-pill">待核实</span></div>
+                  <div class="signal-item"><span class="signal-avatar">B</span><div><div class="signal-name">同质化（疑似模板）</div><div class="signal-evidence">自我评价与同批高度相似</div></div><span class="signal-pill">待核实</span></div>
+                  <div class="signal-item"><span class="signal-avatar">C</span><div><div class="signal-name">投递意图不符</div><div class="signal-evidence">期望岗位：内容运营</div></div><span class="signal-pill">待核实</span></div>
                 </div>
-                <div class="win-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.1"/></svg><span>只提示，不自动否决</span></div>
+                <div class="win-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.1"/></svg><span>只提示，不自动淘汰</span></div>
                 <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
               </div>
             </div>
           </div>
         </div>
-        <div class="fcopy"><h3>疑点先标给你</h3><p>时间线冲突、经历同质化、技能与经历不符、意向不符、站外引流，标出疑点并附依据；只提示，不改结论。</p></div>
+        <div class="fcopy"><h3>疑点先标给你</h3><p>信号质量页标出时间线冲突、同质化、技能与经历不对应、投递意图不符和站外引流，并附原文依据；只提示，不自动淘汰。</p></div>
       </article>
       <article class="fcard">
         <div class="fdemo fwin" aria-hidden="true">
@@ -1383,7 +1429,7 @@ body.modal-open{overflow:hidden}
             </div>
           </div>
         </div>
-        <div class="fcopy"><h3>数据留在本机</h3><p>程序跑在自己电脑上；调用AI时只发送当次需要的内容，官网不收简历和密钥。</p></div>
+        <div class="fcopy"><h3>数据留在本机</h3><p>程序跑在自己电脑上；WorkBuddy扫码登录态和API密钥只存本机、随时可删；调用AI时只发送当次需要的内容，官网不收简历和密钥。</p></div>
       </article>
     </div>
   </div>
@@ -1429,37 +1475,195 @@ body.modal-open{overflow:hidden}
 
 <section id="showcase">
   <div class="wrap">
-    <div class="sec-head rv"><h2>一个工作台，看清整批筛选</h2><p>左边说要求，右边看它一步步做完。</p></div>
+    <div class="sec-head rv"><h2>一个工作台，看清整批筛选</h2><p>左边在命令面板下指令，右边在过程流里看它把每一个候选人怎么判完。</p></div>
     <div class="shots">
       <figure class="shot">
-        <svg viewBox="0 0 460 300" role="img" aria-label="工作台示意：左侧下指令，右侧看执行过程">
-          <rect width="460" height="300" fill="#fff"/><rect width="460" height="26" fill="#f6f7f9"/>
-          <circle cx="16" cy="13" r="4" fill="#f26d6d"/><circle cx="30" cy="13" r="4" fill="#f5c445"/><circle cx="44" cy="13" r="4" fill="#5fc46d"/><rect x="64" y="8" width="108" height="10" rx="5" fill="#e7e9ee"/>
-          <rect y="26" width="460" height="26" fill="#fbfcfd"/><line x1="0" y1="51.5" x2="460" y2="51.5" stroke="#e6e9ef"/><rect x="12" y="33" width="12" height="12" rx="3.5" fill="#2f6bf0"/><path d="M14.4 35.4h7.2l-2.7 3.1v2.4l-1.8 1.1v-3.5z" fill="#fff"/><text x="30" y="42.5" font-size="9" font-weight="600" fill="#16181d">智能筛选</text><circle cx="76" cy="39" r="3" fill="#07a35c"/><text x="83" y="42" font-size="8" fill="#8a8f9e">实时连接</text><rect x="402" y="35" width="46" height="8" rx="4" fill="#eef0f4"/>
-          <rect y="52" width="92" height="248" fill="#f6f7f9"/><line x1="92" y1="52" x2="92" y2="300" stroke="#e6e9ef"/><rect x="8" y="62" width="76" height="16" rx="7" fill="#e8f0fe"/><path d="M14 68h9l-3.3 3.7v2.6l-2.2 1.3v-3.9z" fill="#2f6bf0"/><text x="29" y="73.5" font-size="8" font-weight="600" fill="#2f6bf0">工作台</text>
-          <g fill="#d9dce3"><rect x="14" y="90" width="9" height="9" rx="2"/><rect x="29" y="92" width="24" height="5" rx="2.5"/><rect x="14" y="110" width="9" height="9" rx="2"/><rect x="29" y="112" width="32" height="5" rx="2.5"/><rect x="14" y="130" width="9" height="9" rx="2"/><rect x="29" y="132" width="28" height="5" rx="2.5"/><rect x="14" y="150" width="9" height="9" rx="2"/><rect x="29" y="152" width="36" height="5" rx="2.5"/><rect x="14" y="170" width="9" height="9" rx="2"/><rect x="29" y="172" width="20" height="5" rx="2.5"/></g>
-          <rect x="100" y="60" width="156" height="232" rx="12" fill="#fff" stroke="#e6e9ef"/><path d="M106 71h9l-3.3 3.7v2.6l-2.2 1.3v-3.9z" fill="none" stroke="#2f6bf0" stroke-width="1.3" stroke-linejoin="round"/><text x="119" y="78" font-size="9" font-weight="700" fill="#10131a">命令面板</text><line x1="100" y1="88" x2="256" y2="88" stroke="#e6e9ef"/><text x="112" y="102" font-size="7" fill="#8b95a3">任务起点</text><rect x="204" y="93" width="40" height="12" rx="6" fill="#fff" stroke="#e6e9ef"/><text x="224" y="101.5" font-size="6.5" fill="#5a6472" text-anchor="middle">全部启动</text><rect x="112" y="108" width="132" height="20" rx="7" fill="#f7f8fa" stroke="#e6e9ef"/><text x="120" y="121" font-size="7.5" fill="#10131a">前端工程师</text><rect x="226" y="112" width="14" height="12" rx="5" fill="#eef3fe" stroke="#c3d4fb"/><text x="233" y="120.5" font-size="6.5" fill="#2f6bf0" text-anchor="middle">跑</text>
-          <circle cx="118" cy="150" r="8" fill="#2f6bf0"/><text x="118" y="152.5" font-size="7" font-weight="700" fill="#fff" text-anchor="middle">AI</text><rect x="132" y="136" width="112" height="30" rx="9" fill="#fff" stroke="#e6e9ef"/><text x="140" y="148" font-size="7" fill="#5a6472">要跑哪个岗位，直接说：</text><text x="140" y="159" font-size="7" fill="#5a6472">也可以点下面的快捷按钮。</text>
-          <g fill="#f7f8fa" stroke="#e6e9ef"><rect x="112" y="174" width="30" height="12" rx="6"/><rect x="146" y="174" width="24" height="12" rx="6"/><rect x="174" y="174" width="32" height="12" rx="6"/><rect x="210" y="174" width="26" height="12" rx="6"/></g><g font-size="6.5" fill="#5a6472" text-anchor="middle"><text x="127" y="182">全部启动</text><text x="158" y="182">停止</text><text x="190" y="182">快速筛选</text><text x="223" y="182">看复盘</text></g>
-          <rect x="112" y="268" width="112" height="18" rx="8" fill="#f7f8fa" stroke="#e6e9ef"/><text x="120" y="280" font-size="7" fill="#8b95a3">说点什么：跑前端岗位…</text><rect x="228" y="268" width="16" height="18" rx="6" fill="#2f6bf0"/><path d="M233 277h7M237 274l3 3-3 3" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>
-          <rect x="264" y="60" width="188" height="232" rx="12" fill="#fff" stroke="#e6e9ef"/><path d="M274 70h9M274 73.5h6M274 77h7.5" fill="none" stroke="#2f6bf0" stroke-width="1.3" stroke-linecap="round"/><text x="288" y="78" font-size="9" font-weight="700" fill="#10131a">过程流</text><rect x="422" y="68" width="20" height="12" rx="5" fill="#f7f8fa"/><text x="432" y="76.5" font-size="6.5" fill="#5a6472" text-anchor="middle">清空</text><line x1="264" y1="88" x2="452" y2="88" stroke="#e6e9ef"/>
-          <rect x="276" y="96" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="96" width="3" height="28" rx="1.5" fill="#2f6bf0"/><text x="288" y="112" font-size="7.5" fill="#16181d">已启动：前端工程师</text><text x="432" y="112" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="121" font-size="6" fill="#2f6bf0">原始输出</text>
-          <rect x="276" y="130" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="130" width="3" height="28" rx="1.5" fill="#c3d4fb"/><text x="288" y="146" font-size="7.5" fill="#16181d">筛选条件已加载</text><text x="432" y="146" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="155" font-size="6" fill="#2f6bf0">原始输出</text>
-          <rect x="276" y="164" width="164" height="62" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="164" width="3" height="62" rx="1.5" fill="#07a35c"/><rect x="286" y="171" width="13" height="13" rx="4" fill="#e8f8ee"/><path d="M289.5 177.5l2 2 4-4.5" fill="none" stroke="#07a35c" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><text x="304" y="180" font-size="7.5" fill="#16181d">评估通过 · 82分</text><text x="432" y="180" font-size="6.5" fill="#8b95a3" text-anchor="end">09:24</text><text x="288" y="190" font-size="6" fill="#2f6bf0">代码+3行</text><rect x="286" y="194" width="146" height="26" rx="6" fill="#0f1420"/><text x="293" y="203" font-size="5.6" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">const score = evaluate(resume);</text><text x="293" y="211" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">if (score &gt;= 80) greet();</text><text x="293" y="218" font-size="5.6" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">return { score };</text>
-          <rect x="276" y="232" width="164" height="28" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="232" width="3" height="28" rx="1.5" fill="#07a35c"/><text x="288" y="248" font-size="7.5" fill="#16181d">招呼已发送</text><text x="432" y="248" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text><text x="288" y="257" font-size="6" fill="#2f6bf0">原始输出</text><rect x="276" y="266" width="164" height="20" rx="8" fill="#fff" stroke="#eef0f2"/><rect x="276" y="266" width="3" height="20" rx="1.5" fill="#c3d4fb"/><text x="288" y="279" font-size="7.5" fill="#16181d">本批结束 · 处理248人</text><text x="432" y="279" font-size="6.5" fill="#8b95a3" text-anchor="end">09:25</text>
-        </svg>
-        <figcaption><b>工作台</b> · 左边提要求，右边看进度<span class="mock-tag">界面示意</span></figcaption>
-      </figure>
-      <figure class="shot">
-        <svg viewBox="0 0 460 300" role="img" aria-label="过程流示意：步骤、耗时与判断依据">
-          <rect width="460" height="300" fill="#fff"/><rect width="460" height="26" fill="#f6f7f9"/><circle cx="16" cy="13" r="4" fill="#f26d6d"/><circle cx="30" cy="13" r="4" fill="#f5c445"/><circle cx="44" cy="13" r="4" fill="#5fc46d"/><rect x="64" y="8" width="108" height="10" rx="5" fill="#e7e9ee"/><rect x="14" y="40" width="432" height="246" rx="14" fill="#fff" stroke="#e6e9ef"/><path d="M30 54h13M30 58.5h9M30 63h11" fill="none" stroke="#2f6bf0" stroke-width="1.5" stroke-linecap="round"/><text x="49" y="62" font-size="11" font-weight="700" fill="#10131a">过程流</text><rect x="352" y="52" width="14" height="14" rx="4" fill="#fff" stroke="#c8ccd3"/><path d="M355.5 56l3 3 4.5-5" fill="none" stroke="#8b95a3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/><text x="372" y="62" font-size="8.5" fill="#5a6472">无人值守</text><rect x="412" y="52" width="24" height="14" rx="5" fill="#f7f8fa" stroke="#e6e9ef"/><text x="424" y="61.5" font-size="7.5" fill="#5a6472" text-anchor="middle">清空</text><line x1="14" y1="78" x2="446" y2="78" stroke="#e6e9ef"/>
-          <g font-family="-apple-system,'PingFang SC',sans-serif">
-            <rect x="26" y="90" width="408" height="38" rx="9" fill="#eef3fe"/><rect x="26" y="90" width="3" height="38" rx="1.5" fill="#2f6bf0"/><rect x="40" y="100" width="18" height="18" rx="5" fill="#fff" stroke="#c3d4fb"/><path d="M46 106.5l6 3.5-6 3.5z" fill="#2f6bf0"/><text x="66" y="106" font-size="9.5" font-weight="600" fill="#10131a">已启动：前端工程师</text><text x="66" y="118" font-size="8" fill="#2f6bf0">原始输出</text><text x="420" y="106" font-size="8" fill="#8b95a3" text-anchor="end">09:24:06</text>
-            <rect x="26" y="136" width="408" height="38" rx="9" fill="#fff" stroke="#eef0f2"/><rect x="26" y="136" width="3" height="38" rx="1.5" fill="#c3d4fb"/><rect x="40" y="146" width="18" height="18" rx="5" fill="#eef3fe"/><path d="M45 152h8M45 156h8M45 160h5" fill="none" stroke="#2f6bf0" stroke-width="1.3" stroke-linecap="round"/><text x="66" y="152" font-size="9.5" font-weight="600" fill="#10131a">筛选条件已加载 · 12条</text><text x="66" y="164" font-size="8" fill="#2f6bf0">原始输出</text><text x="420" y="152" font-size="8" fill="#8b95a3" text-anchor="end">09:24:08</text>
-            <rect x="26" y="182" width="408" height="92" rx="9" fill="#fff" stroke="#eef0f2"/><rect x="26" y="182" width="3" height="92" rx="1.5" fill="#07a35c"/><rect x="40" y="192" width="18" height="18" rx="5" fill="#e8f8ee"/><path d="M44.5 201l3 3 6-6.5" fill="none" stroke="#07a35c" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><text x="66" y="198" font-size="9.5" font-weight="600" fill="#10131a">评估通过 · 82分</text><text x="66" y="210" font-size="8" fill="#2f6bf0">依据已展开</text><text x="420" y="198" font-size="8" fill="#8b95a3" text-anchor="end">09:24:19</text><rect x="40" y="216" width="380" height="48" rx="7" fill="#0f1420"/><text x="50" y="227" font-size="6.5" fill="#6b7890" font-family="ui-monospace,Menlo,monospace" letter-spacing=".5">EVIDENCE</text><rect x="384" y="220" width="28" height="11" rx="4" fill="none" stroke="#2b3546"/><text x="398" y="228" font-size="6" fill="#9aa7bd" text-anchor="middle" font-family="-apple-system,'PingFang SC',sans-serif">复制</text><text x="50" y="240" font-size="7" fill="#7fb4ff" font-family="ui-monospace,Menlo,monospace">matched: 相关岗位经历 / 48 months</text><text x="50" y="251" font-size="7" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">evidence: 简历原文第12–18行</text><text x="50" y="261" font-size="7" fill="#d7dde8" font-family="ui-monospace,Menlo,monospace">decision: pass · score 82</text>
+        <svg viewBox="0 0 460 300" role="img" aria-label="工作台示意：左侧命令面板下指令，右侧过程流显示候选人的筛选步骤、匹配度和通过或淘汰">
+          <defs>
+            <linearGradient id="sc1-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset="1" stop-color="#e9edf5"/></linearGradient>
+            <radialGradient id="sc1-orb" cx="35%" cy="30%" r="75%"><stop offset="0" stop-color="#ffe0b3"/><stop offset=".38" stop-color="#ffa24c"/><stop offset=".66" stop-color="#3569fa"/><stop offset="1" stop-color="#193d9b"/></radialGradient>
+          </defs>
+          <g font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+            <rect width="460" height="300" fill="url(#sc1-bg)"/>
+            <!-- 顶栏 -->
+            <rect width="460" height="24" fill="#f8fafc"/><line x1="0" y1="24" x2="460" y2="24" stroke="#e8edf4"/>
+            <text x="10" y="16" font-size="8.2" font-weight="700" fill="#14161c">工作台</text>
+            <text x="44" y="16" font-size="5.6" fill="#878c97">下指令、看过程、查依据</text>
+            <circle cx="366" cy="12.5" r="1.8" fill="#16a34a"/><text x="370" y="15" font-size="5.6" fill="#4c505b">实时连接</text>
+            <rect x="400" y="7" width="22" height="10" rx="3.5" fill="#fff" stroke="#dde3ec"/><text x="411" y="14.2" font-size="5.2" fill="#4c505b" text-anchor="middle">用量</text>
+            <rect x="426" y="7" width="28" height="10" rx="3.5" fill="#fff7e6" stroke="#f3d9a4"/><text x="440" y="14.2" font-size="5.2" fill="#b7791f" text-anchor="middle">使用须知</text>
+            <!-- 侧栏 -->
+            <rect x="0" y="25" width="80" height="275" fill="#f4f7fb"/><line x1="80" y1="25" x2="80" y2="300" stroke="#e3e9f1"/>
+            <rect x="8" y="32" width="10" height="10" rx="3" fill="#1c84ff"/><path d="M10.2 34.4h5.6l-2.2 2.6v2l-1.4.9v-2.9z" fill="#fff"/>
+            <text x="22" y="38.4" font-size="6.8" font-weight="700" fill="#14161c">智能筛选</text>
+            <text x="22" y="45" font-size="5.2" fill="#878c97">v1.5.4 · 本机运行</text>
+            <!-- 今天 -->
+            <rect x="6" y="51" width="68" height="27" rx="4" fill="#fff" stroke="#e6ecf4"/>
+            <text x="10" y="59.2" font-size="5.2" fill="#878c97">今天</text>
+            <circle cx="58" cy="57.4" r="1.4" fill="#16a34a"/><text x="61" y="59.2" font-size="5" fill="#16a34a">实时</text>
+            <text x="10" y="68.8" font-size="8" font-weight="700" fill="#14161c">412</text><text x="30" y="68.8" font-size="8" font-weight="700" fill="#14161c">56</text><text x="49" y="68.8" font-size="8" font-weight="700" fill="#14161c">14%</text>
+            <text x="10" y="74.6" font-size="4.8" fill="#878c97">处理</text><text x="30" y="74.6" font-size="4.8" fill="#878c97">打招呼</text><text x="49" y="74.6" font-size="4.8" fill="#878c97">通过率</text>
+            <!-- 下一步 -->
+            <rect x="6" y="82" width="68" height="32" rx="4" fill="#eef4fe" stroke="#cfe1fb"/>
+            <circle cx="11" cy="89.2" r="1.4" fill="#16a34a"/><text x="14" y="91" font-size="4.9" font-weight="700" fill="#2b6cb8">今天已跑过</text>
+            <text x="10" y="99" font-size="6" font-weight="700" fill="#14355c">看看这批筛出了谁</text>
+            <rect x="10" y="102" width="30" height="9" rx="2.6" fill="#0a84ff"/><text x="25" y="108.4" font-size="5" font-weight="600" fill="#fff" text-anchor="middle">看结果 →</text>
+            <!-- 导航 -->
+            <text x="11" y="126" font-size="5.6" fill="#5a6270">新手速通</text>
+            <rect x="6" y="130" width="68" height="12" rx="3.5" fill="#e3eefd"/><rect x="6" y="133" width="1.8" height="6" rx=".9" fill="#0a84ff"/><text x="12" y="138" font-size="5.8" font-weight="700" fill="#0a6fd8">▸ 工作台</text>
+            <text x="12" y="151" font-size="5.6" fill="#5a6270">看结果</text>
+            <text x="12" y="163" font-size="5.6" fill="#5a6270">简历评分</text>
+            <text x="12" y="175" font-size="5.6" fill="#5a6270">招聘核对</text>
+            <text x="12" y="187" font-size="5.4" fill="#5a6270">WorkBuddy（测试）</text>
+            <text x="12" y="199" font-size="5.6" fill="#5a6270">岗位与条件</text>
+            <text x="12" y="211" font-size="5.6" fill="#5a6270">设置</text>
+            <text x="12" y="223" font-size="5.6" fill="#5a6270">授权</text>
+            <!-- 开工检查 -->
+            <rect x="6" y="231" width="68" height="33" rx="4" fill="#fbfcfe" stroke="#e9eef5"/>
+            <text x="10" y="239.4" font-size="4.7" fill="#878c97">开工检查</text>
+            <circle cx="11" cy="245" r="1.2" fill="#16a34a"/><text x="14.5" y="247" font-size="5" fill="#4c505b">读简历</text><text x="70" y="247" font-size="4.9" fill="#16a34a" text-anchor="end">腾讯云</text>
+            <circle cx="11" cy="252" r="1.2" fill="#16a34a"/><text x="14.5" y="254" font-size="5" fill="#4c505b">做判断</text><text x="70" y="254" font-size="4.9" fill="#16a34a" text-anchor="end">WorkBuddy</text>
+            <circle cx="11" cy="259" r="1.2" fill="#16a34a"/><text x="14.5" y="261" font-size="5" fill="#4c505b">授权</text><text x="70" y="261" font-size="4.9" fill="#16a34a" text-anchor="end">剩11天</text>
+            <text x="10" y="279" font-size="5" fill="#878c97">● 本机服务 · 实时连接</text>
+            <text x="10" y="289" font-size="4.9" fill="#878c97">官网  更新日志  遇到问题</text>
+
+            <!-- 左：命令面板 -->
+            <rect x="86" y="31" width="168" height="258" rx="8" fill="#fff" stroke="#e3e8ef"/>
+            <path d="M86 39a8 8 0 018-8h152a8 8 0 018 8v13H86z" fill="#f8fafc"/><line x1="86" y1="52" x2="254" y2="52" stroke="#e7ebf1"/>
+            <text x="94" y="45" font-size="6.4" font-weight="700" fill="#0a84ff">&gt;_</text><text x="108" y="45" font-size="6.6" font-weight="700" fill="#14161c">命令面板</text>
+            <text x="248" y="45" font-size="5.1" fill="#878c97" text-anchor="end">左侧下指令，右侧看过程</text>
+            <text x="94" y="62" font-size="5.3" fill="#878c97">任务起点</text>
+            <rect x="212" y="55" width="36" height="10" rx="3" fill="#fff" stroke="#dce2ea"/><text x="230" y="62" font-size="5.1" fill="#4c505b" text-anchor="middle">全部启动</text>
+            <rect x="94" y="69" width="152" height="17" rx="4" fill="#fbfcfd" stroke="#e3e8ef"/>
+            <text x="99" y="80.4" font-size="5.8" font-weight="600" fill="#14161c">GEO运营（AI搜索优化·成都）</text>
+            <rect x="226" y="72.5" width="15" height="10" rx="2.6" fill="#e8f2ff" stroke="#b9d7ff"/><text x="233.5" y="79.8" font-size="5.2" font-weight="600" fill="#0a84ff" text-anchor="middle">跑</text>
+            <line x1="86" y1="93" x2="254" y2="93" stroke="#e9edf3"/>
+            <rect x="86" y="93" width="168" height="137" fill="#fbfcfd"/>
+            <circle cx="103" cy="108" r="6.5" fill="url(#sc1-orb)"/>
+            <rect x="114" y="98" width="126" height="21" rx="5" fill="#fff" stroke="#e3e8ef"/>
+            <text x="120" y="107.2" font-size="5.3" fill="#14161c">我在。要跑哪个岗位、要看什么，</text>
+            <text x="120" y="115.2" font-size="5.3" fill="#14161c">直接说；也可以用下面的快捷按钮。</text>
+            <line x1="86" y1="230" x2="254" y2="230" stroke="#e9edf3"/>
+            <!-- 快捷 chips 两行 -->
+            <g fill="#fff" stroke="#e1e6ee">
+              <rect x="94" y="236" width="28" height="10" rx="5"/><rect x="125" y="236" width="18" height="10" rx="5"/><rect x="146" y="236" width="42" height="10" rx="5"/><rect x="191" y="236" width="44" height="10" rx="5"/>
+              <rect x="94" y="249" width="22" height="10" rx="5"/><rect x="119" y="249" width="18" height="10" rx="5"/><rect x="140" y="249" width="22" height="10" rx="5"/><rect x="165" y="249" width="16" height="10" rx="5"/><rect x="184" y="249" width="16" height="10" rx="5"/>
+            </g>
+            <g font-size="4.7" fill="#4c505b" text-anchor="middle">
+              <text x="108" y="243">全部启动</text><text x="134" y="243">停止</text><text x="167" y="243">这批通过率多少</text><text x="213" y="243">待重试的有几个</text>
+              <text x="105" y="256">快速筛选</text><text x="128" y="256">看复盘</text><text x="151" y="256">岗位条件</text><text x="173" y="256">设置</text><text x="192" y="256">帮助</text>
+            </g>
+            <!-- 输入栏 -->
+            <rect x="94" y="262" width="152" height="22" rx="5" fill="#fff" stroke="#dfe5ed"/>
+            <text x="99" y="270.4" font-size="4.9" fill="#878c97">直接问：这批为什么只有 3 人通过？</text>
+            <text x="99" y="279.8" font-size="5.3" fill="#5a6270">＋</text><text x="107" y="279.8" font-size="4.7" fill="#6b7280">WorkBuddy（测试） · glm-5.3-flash</text>
+            <circle cx="239" cy="276.5" r="4.2" fill="#eef1f5"/><path d="M239 278.8v-4.2M237.2 276.2l1.8-1.8 1.8 1.8" fill="none" stroke="#7a8290" stroke-width="1" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <!-- 右：过程流（简洁模式） -->
+            <rect x="260" y="31" width="194" height="258" rx="8" fill="#fff" stroke="#e3e8ef"/>
+            <path d="M260 39a8 8 0 018-8h178a8 8 0 018 8v13H260z" fill="#f8fafc"/><line x1="260" y1="52" x2="454" y2="52" stroke="#e7ebf1"/>
+            <path d="M270 39.5h8M270 42.5h5.5M270 45.5h7" stroke="#0a84ff" stroke-width="1.1" stroke-linecap="round"/>
+            <text x="282" y="45" font-size="6.6" font-weight="700" fill="#14161c">过程流</text>
+            <rect x="376" y="37" width="44" height="11" rx="3" fill="#f4f6f9" stroke="#e1e6ee"/>
+            <rect x="377.5" y="38.5" width="19" height="8" rx="2" fill="#fff" stroke="#dfe5ed"/><text x="387" y="45" font-size="4.9" font-weight="600" fill="#14161c" text-anchor="middle">简洁</text>
+            <text x="407" y="45" font-size="4.9" fill="#5a6270" text-anchor="middle">详细</text>
+            <rect x="424" y="37" width="22" height="11" rx="3" fill="#f8fafc" stroke="#e1e6ee"/><text x="435" y="45" font-size="4.9" fill="#4c505b" text-anchor="middle">清空</text>
+            <rect x="260" y="53" width="194" height="236" fill="#f8fafd"/>
+            <text x="268" y="64" font-size="5" fill="#878c97"><tspan font-family="Menlo,monospace">09:24:06</tspan> <tspan fill="#0a84ff" font-weight="600">开始筛选：GEO运营（AI搜索优化·成都）</tspan></text>
+            <!-- 候选人 1 -->
+            <rect x="268" y="70" width="178" height="31" rx="6" fill="#fff" stroke="#e3e8ef"/>
+            <text x="275" y="81.4" font-size="5.9" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="5" font-weight="400" fill="#878c97">01 </tspan>廖敏</text>
+            <text x="392" y="81.4" font-size="5.2" fill="#4c505b" font-family="Menlo,monospace">匹配度 86 分</text>
+            <rect x="424" y="74.5" width="17" height="9" rx="4.5" fill="#eaf8f0" stroke="#b8e2c9"/><text x="432.5" y="81.2" font-size="4.7" font-weight="600" fill="#067647" text-anchor="middle">通过</text>
+            <g font-size="4.7" fill="#067647" text-anchor="middle"><rect x="275" y="86" width="20" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="285" y="92.7">候选人</text><rect x="306" y="86" width="34" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="323" y="92.7">候选人解析</text><rect x="351" y="86" width="18" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="360" y="92.7">通过</text></g>
+            <text x="299" y="92.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text><text x="345" y="92.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text>
+            <!-- 候选人 2 -->
+            <rect x="268" y="105" width="178" height="31" rx="6" fill="#fff" stroke="#e3e8ef"/>
+            <text x="275" y="116.4" font-size="5.9" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="5" font-weight="400" fill="#878c97">02 </tspan>郑浩</text>
+            <text x="392" y="116.4" font-size="5.2" fill="#4c505b" font-family="Menlo,monospace">匹配度 78 分</text>
+            <rect x="424" y="109.5" width="17" height="9" rx="4.5" fill="#eaf8f0" stroke="#b8e2c9"/><text x="432.5" y="116.2" font-size="4.7" font-weight="600" fill="#067647" text-anchor="middle">通过</text>
+            <g font-size="4.7" fill="#067647" text-anchor="middle"><rect x="275" y="121" width="20" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="285" y="127.7">候选人</text><rect x="306" y="121" width="34" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="323" y="127.7">候选人解析</text><rect x="351" y="121" width="18" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="360" y="127.7">通过</text></g>
+            <text x="299" y="127.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text><text x="345" y="127.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text>
+            <!-- 候选人 3 淘汰 -->
+            <rect x="268" y="140" width="178" height="31" rx="6" fill="#fff" stroke="#e3e8ef"/>
+            <text x="275" y="151.4" font-size="5.9" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="5" font-weight="400" fill="#878c97">03 </tspan>陈宇航</text>
+            <text x="392" y="151.4" font-size="5.2" fill="#4c505b" font-family="Menlo,monospace">匹配度 64 分</text>
+            <rect x="424" y="144.5" width="17" height="9" rx="4.5" fill="#fdf0ef" stroke="#f2c1bc"/><text x="432.5" y="151.2" font-size="4.7" font-weight="600" fill="#b42318" text-anchor="middle">淘汰</text>
+            <g font-size="4.7" text-anchor="middle"><rect x="275" y="156" width="20" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="285" y="162.7" fill="#067647">候选人</text><rect x="306" y="156" width="34" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="323" y="162.7" fill="#067647">候选人解析</text><rect x="351" y="156" width="18" height="9" rx="2.5" fill="#fdf0ef" stroke="#f2c1bc"/><text x="360" y="162.7" fill="#b42318">淘汰</text></g>
+            <text x="299" y="162.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text><text x="345" y="162.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text>
+            <!-- 候选人 4 -->
+            <rect x="268" y="175" width="178" height="31" rx="6" fill="#fff" stroke="#e3e8ef"/>
+            <text x="275" y="186.4" font-size="5.9" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="5" font-weight="400" fill="#878c97">04 </tspan>王思雨</text>
+            <text x="392" y="186.4" font-size="5.2" fill="#4c505b" font-family="Menlo,monospace">匹配度 81 分</text>
+            <rect x="424" y="179.5" width="17" height="9" rx="4.5" fill="#eaf8f0" stroke="#b8e2c9"/><text x="432.5" y="186.2" font-size="4.7" font-weight="600" fill="#067647" text-anchor="middle">通过</text>
+            <g font-size="4.7" fill="#067647" text-anchor="middle"><rect x="275" y="191" width="20" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="285" y="197.7">候选人</text><rect x="306" y="191" width="34" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="323" y="197.7">候选人解析</text><rect x="351" y="191" width="18" height="9" rx="2.5" fill="#eef9f3" stroke="#c6e8d3"/><text x="360" y="197.7">通过</text></g>
+            <text x="299" y="197.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text><text x="345" y="197.7" font-size="4.6" fill="#8792a2" text-anchor="middle">→</text>
+            <!-- 完成行 -->
+            <rect x="268" y="212" width="178" height="18" rx="4" fill="#eef4fe"/>
+            <text x="274" y="223.4" font-size="4.9" fill="#365b88"><tspan font-family="Menlo,monospace">10:18:52</tspan>  本轮完成：已处理 412 人 · 打招呼 56 · 淘汰 356</text>
+            <rect x="268" y="236" width="178" height="34" rx="6" fill="#fff" stroke="#e3e8ef" opacity=".62"/>
+            <text x="275" y="247.4" font-size="5.7" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="4.9" font-weight="400" fill="#878c97">05 </tspan>李佳</text>
+            <text x="392" y="247.4" font-size="5" fill="#4c505b" font-family="Menlo,monospace">匹配度 57 分</text>
+            <rect x="424" y="241" width="17" height="9" rx="4.5" fill="#fdf0ef" stroke="#f2c1bc"/><text x="432.5" y="247.6" font-size="4.6" font-weight="600" fill="#b42318" text-anchor="middle">淘汰</text>
+            <text x="268" y="281" font-size="4.8" fill="#9aa1ad">右上角可切「简洁 / 详细」，运行中「清空」变「停止」</text>
           </g>
         </svg>
-        <figcaption><b>每一步</b> · 做了什么、为什么，都写清楚<span class="mock-tag">界面示意</span></figcaption>
+        <figcaption><b>工作台</b> · 左侧命令面板下指令，右侧看每个候选人怎么判完<span class="mock-tag">界面示意</span></figcaption>
+      </figure>
+      <figure class="shot">
+        <svg viewBox="0 0 460 300" role="img" aria-label="过程流详细模式示意：按候选人分组显示阶段、状态、时间与详情，并可展开原始输出">
+          <defs><linearGradient id="sc2-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eef3fa"/><stop offset="1" stop-color="#e9edf5"/></linearGradient></defs>
+          <g font-family="-apple-system,'PingFang SC','Microsoft YaHei',sans-serif">
+            <rect width="460" height="300" fill="url(#sc2-bg)"/>
+            <rect x="14" y="12" width="432" height="276" rx="12" fill="#fff" stroke="#dfe5ee"/>
+            <path d="M14 24a12 12 0 0112-12h408a12 12 0 0112 12v22H14z" fill="#f8fafc"/><line x1="14" y1="46" x2="446" y2="46" stroke="#e3e8ef"/>
+            <path d="M28 24h11M28 28h7.5M28 32h9.5" stroke="#0a84ff" stroke-width="1.4" stroke-linecap="round"/>
+            <text x="46" y="32" font-size="10.2" font-weight="700" fill="#14161c">过程流</text>
+            <text x="90" y="32" font-size="6" fill="#878c97">详细模式 · 按候选人分组</text>
+            <rect x="346" y="22" width="60" height="16" rx="4.5" fill="#f4f6f9" stroke="#e1e6ee"/>
+            <text x="364" y="32.8" font-size="6.4" fill="#5a6270" text-anchor="middle">简洁</text>
+            <rect x="377" y="23.5" width="27" height="13" rx="3.2" fill="#fff" stroke="#dfe5ed"/><text x="390.5" y="32.8" font-size="6.4" font-weight="700" fill="#14161c" text-anchor="middle">详细</text>
+            <rect x="410" y="22" width="28" height="16" rx="4.5" fill="#f8fafc" stroke="#e1e6ee"/><text x="424" y="32.8" font-size="6.4" fill="#4c505b" text-anchor="middle">清空</text>
+            <rect x="14" y="46" width="432" height="242" fill="#f7f9fc"/>
+            <text x="26" y="63" font-size="7" fill="#878c97"><tspan font-family="Menlo,monospace">09:24:06</tspan>  <tspan fill="#0a84ff" font-weight="600">开始筛选：GEO运营（AI搜索优化·成都）</tspan></text>
+
+            <!-- 候选人 1 详细卡 -->
+            <rect x="24" y="72" width="412" height="126" rx="9" fill="#fff" stroke="#dfe5ee"/>
+            <text x="36" y="90" font-size="9.6" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="7.6" font-weight="400" fill="#878c97">01 </tspan>廖敏</text>
+            <text x="360" y="89.6" font-size="7.6" fill="#4c505b" font-family="Menlo,monospace" text-anchor="end">匹配度 86 分</text>
+            <rect x="396" y="80" width="28" height="14" rx="7" fill="#eaf8f0" stroke="#b8e2c9"/><text x="410" y="89.6" font-size="6.8" font-weight="700" fill="#067647" text-anchor="middle">通过</text>
+            <rect x="36" y="99" width="388" height="17" rx="4" fill="#f7f9fc"/>
+            <g font-size="6.3" fill="#878c97"><text x="44" y="110.5">阶段</text><text x="128" y="110.5">状态</text><text x="188" y="110.5">时间</text><text x="262" y="110.5">详情</text></g>
+            <line x1="36" y1="116" x2="424" y2="116" stroke="#edf0f4"/>
+            <g font-size="6.8">
+              <text x="44" y="129" fill="#14161c">候选人</text><rect x="122" y="121.5" width="36" height="10" rx="5" fill="#eef9f3" stroke="#c6e8d3"/><text x="140" y="128.7" font-size="5.9" fill="#067647" text-anchor="middle">完成</text><text x="188" y="129" fill="#5a6270" font-family="Menlo,monospace" font-size="6.2">09:24:06</text><text x="262" y="129" fill="#5a6270">读取在线简历 · 基本资料</text>
+              <text x="44" y="146" fill="#14161c">候选人解析</text><rect x="122" y="138.5" width="36" height="10" rx="5" fill="#eef9f3" stroke="#c6e8d3"/><text x="140" y="145.7" font-size="5.9" fill="#067647" text-anchor="middle">完成</text><text x="188" y="146" fill="#5a6270" font-family="Menlo,monospace" font-size="6.2">09:24:12</text><text x="262" y="146" fill="#5a6270">命中 4 条硬条件 · 3 条依据</text>
+              <text x="44" y="163" fill="#14161c">通过</text><rect x="122" y="155.5" width="36" height="10" rx="5" fill="#eef9f3" stroke="#c6e8d3"/><text x="140" y="162.7" font-size="5.9" fill="#067647" text-anchor="middle">完成</text><text x="188" y="163" fill="#5a6270" font-family="Menlo,monospace" font-size="6.2">09:24:19</text><text x="262" y="163" fill="#5a6270">判定通过 · 已记录结论与依据</text>
+            </g>
+            <line x1="36" y1="174" x2="424" y2="174" stroke="#edf0f4"/>
+            <text x="44" y="187" font-size="6.2" fill="#0a84ff">▸ 原始输出（18 行）</text>
+            <text x="422" y="187" font-size="6" fill="#878c97" text-anchor="end">耗时 2.4 秒</text>
+
+            <!-- 候选人 2 淘汰卡 -->
+            <rect x="24" y="206" width="412" height="56" rx="9" fill="#fff" stroke="#dfe5ee"/>
+            <text x="36" y="223.5" font-size="9.6" font-weight="700" fill="#14161c"><tspan font-family="Menlo,monospace" font-size="7.6" font-weight="400" fill="#878c97">03 </tspan>陈宇航</text>
+            <text x="360" y="223" font-size="7.6" fill="#4c505b" font-family="Menlo,monospace" text-anchor="end">匹配度 64 分</text>
+            <rect x="396" y="213.5" width="28" height="14" rx="7" fill="#fdf0ef" stroke="#f2c1bc"/><text x="410" y="223.1" font-size="6.8" font-weight="700" fill="#b42318" text-anchor="middle">淘汰</text>
+            <g font-size="6.4" text-anchor="middle">
+              <rect x="36" y="232" width="30" height="12" rx="3" fill="#eef9f3" stroke="#c6e8d3"/><text x="51" y="240.4" fill="#067647">候选人</text>
+              <text x="74" y="240.4" fill="#8792a2">→</text>
+              <rect x="82" y="232" width="48" height="12" rx="3" fill="#eef9f3" stroke="#c6e8d3"/><text x="106" y="240.4" fill="#067647">候选人解析</text>
+              <text x="138" y="240.4" fill="#8792a2">→</text>
+              <rect x="146" y="232" width="28" height="12" rx="3" fill="#fdf0ef" stroke="#f2c1bc"/><text x="160" y="240.4" fill="#b42318">淘汰</text>
+            </g>
+            <text x="184" y="240.6" font-size="6.2" fill="#5a6270">原因：同岗位经验不足 3 年</text>
+            <rect x="36" y="249" width="388" height="1" fill="#edf0f4"/>
+            <text x="44" y="258.2" font-size="6" fill="#0a84ff">▸ 原始输出（14 行）</text>
+
+            <text x="26" y="280" font-size="6.8" fill="#878c97"><tspan font-family="Menlo,monospace">10:18:52</tspan>  <tspan fill="#4c505b">本轮完成：已处理 412 人 · 打招呼 56 · 淘汰 356 · 耗时 54分46秒</tspan></text>
+          </g>
+        </svg>
+        <figcaption><b>过程流</b> · 简洁看判定，切到详细看阶段、耗时与原始输出<span class="mock-tag">界面示意</span></figcaption>
       </figure>
     </div>
   </div>
@@ -1472,9 +1676,9 @@ body.modal-open{overflow:hidden}
     <figure class="demo-shot rv">
       <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.5.4 · 界面复刻</span><span class="mock-tag">1440×900 · 矢量复刻</span></div>
       <div class="demo-tabs" role="tablist" aria-label="切换界面示意">
-        <button class="demo-tab on" type="button" role="tab" id="demo-tab-0" aria-selected="true" aria-controls="demoStage" data-title="工作台" data-note="左侧用自然语言下指令，右侧实时看每一步判断与原文依据。"><span class="n">01</span>工作台</button>
-        <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-selected="false" aria-controls="demoStage" data-title="看结果" data-note="按区间看处理量、判定构成、各岗位对比和人工复核。"><span class="n">02</span>看结果</button>
-        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-selected="false" aria-controls="demoStage" data-title="批次复盘" data-note="每一次运行都留台账，支持按批次回看、导出CSV与清理。"><span class="n">03</span>批次复盘</button>
+        <button class="demo-tab on" type="button" role="tab" id="demo-tab-0" aria-selected="true" aria-controls="demoStage" data-title="工作台" data-note="左侧命令面板下指令，右侧过程流按「候选人 → 候选人解析 → 通过 / 淘汰」显示每个判断和匹配度。"><span class="n">01</span>工作台</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-selected="false" aria-controls="demoStage" data-title="看结果 · 数据分析" data-note="近7天的处理总数、已打招呼、需人工核实与人机一致率，以及AI判定构成和处理结果分布。"><span class="n">02</span>看结果</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-selected="false" aria-controls="demoStage" data-title="看结果 · 批次复盘" data-note="每次运行都留台账：累计统计、批次明细与删除，支持导出CSV和candidates.json。"><span class="n">03</span>批次复盘</button>
       </div>
       <div class="demo-stage" id="demoStage" role="tabpanel" aria-labelledby="demo-tab-0">
         <svg class="ui-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1488,7 +1692,7 @@ body.modal-open{overflow:hidden}
 <symbol id="uic-job" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.4A1.4 1.4 0 0110.4 4h3.2A1.4 1.4 0 0115 5.4V7M3.5 12.2h17"/></symbol>
 <symbol id="uic-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
 <symbol id="uic-lic" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="4"/><path d="M12.5 12h8M17 12v3M20 12v2.2"/></symbol>
-<symbol id="uic-list" viewBox="0 0 24 24"><path d="M8 6.5h12M8 12h12M8 17.5h12M4 6.5h.01M4 12h.01M4 17.5h.01"/></symbol>
+<symbol id="uic-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
 <symbol id="uic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7.5"/></symbol>
 <symbol id="uic-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></symbol>
 <symbol id="uic-doc" viewBox="0 0 24 24"><path d="M6.5 3.8h8l3.5 3.5v12.9h-11.5z"/><path d="M14.5 3.8v3.6h3.5M9.5 11h5M9.5 14.5h5"/></symbol>
@@ -1497,15 +1701,15 @@ body.modal-open{overflow:hidden}
 <symbol id="uic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1"/></symbol>
 <symbol id="uic-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
 </defs></svg>
-        <div class="demo-pane on" id="demo-pane-0" role="img" aria-label="工作台界面复刻：左侧用自然语言下指令，右侧实时看 AI 的每一步判断与原文依据。" aria-hidden="false"><div class="ui-canvas" aria-hidden="true">
+        <div class="demo-pane on" id="demo-pane-0" role="img" aria-label="工作台界面复刻：左侧命令面板下指令，右侧过程流按候选人、候选人解析、通过或淘汰显示每个判断与匹配度。" aria-hidden="false"><div class="ui-canvas" aria-hidden="true">
 <div class="u-top">
   <div class="u-top-title"><b>工作台</b><span>下指令、看过程、查依据</span></div>
   <div class="u-top-r">
     <span class="u-conn"><i></i>实时连接</span>
     <span class="u-topbtn">用量</span>
-    <span class="u-topbtn warn">！使用须知</span>
-    <span class="u-topbtn">？设置向导</span>
-    <span class="u-clock">17:47:14</span>
+    <span class="u-topbtn warn">⚠ 使用须知</span>
+    <span class="u-topbtn">? 设置向导</span>
+    <span class="u-clock">09:31:08</span>
   </div>
 </div>
 <div class="u-body">
@@ -1515,10 +1719,10 @@ body.modal-open{overflow:hidden}
     <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.5.4 · 本机运行</div></div>
   </div>
   <div class="u-today">
-    <div class="u-today-h"><span>今日</span><i>实时</i></div>
+    <div class="u-today-h"><span>今天</span><i>实时</i></div>
     <div class="u-today-r">
-      <div class="u-cell"><div class="u-num">147</div><div class="u-lab">处理</div></div>
-      <div class="u-cell"><div class="u-num">20</div><div class="u-lab">打招呼</div></div>
+      <div class="u-cell"><div class="u-num">412</div><div class="u-lab">处理</div></div>
+      <div class="u-cell"><div class="u-num">56</div><div class="u-lab">打招呼</div></div>
       <div class="u-cell"><div class="u-num">14%</div><div class="u-lab">通过率</div></div>
     </div>
   </div>
@@ -1539,9 +1743,9 @@ body.modal-open{overflow:hidden}
 <div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-lic"/></svg>授权</div></div>
   <div class="u-health">
     <div class="u-health-t">开工检查</div>
-    <div class="u-hrow"><i></i><span>读简历</span><em>已就绪</em></div>
+    <div class="u-hrow"><i></i><span>读简历</span><em>腾讯云</em></div>
     <div class="u-hrow"><i></i><span>做判断</span><em>WorkBuddy</em></div>
-    <div class="u-hrow"><i></i><span>授权</span><em>剩3天</em></div>
+    <div class="u-hrow"><i></i><span>授权</span><em>剩 11 天</em></div>
   </div>
   <div class="u-side-foot">
     <div class="u-sf-top"><i></i>本机服务 · 实时连接</div>
@@ -1550,102 +1754,125 @@ body.modal-open{overflow:hidden}
 </aside>
 <div class="u-main">
 <div class="u-wb">
-  <div class="u-card">
-    <div class="u-card-h"><span class="u-term">&gt;_</span><b>命令面板</b><span class="u-right">左侧下指令，右侧看过程</span></div>
-    <div class="u-cmd-top">
+  <div class="u-panel">
+    <div class="u-phead"><span class="t"><span style="font-family:ui-monospace,Menlo,monospace;font-weight:700;color:#0a84ff;font-size:12px">&gt;_</span>命令面板</span><span class="u-sub">左侧下指令，右侧看过程</span></div>
+    <div class="u-launch">
       <div class="u-task"><span>任务起点</span><span class="u-minibtn">全部启动</span></div>
       <div class="u-jobrow"><b>GEO运营（AI搜索优化·成都）</b><span class="u-runb">跑</span></div>
     </div>
-    <div class="u-msgs">
+    <div class="u-thread">
       <div class="u-msg">
         <span class="u-orb"></span>
-        <div class="u-bubble">我在。要跑哪个岗位、要看什么，直接说；也可以用下面的快捷按钮。
-          <small>已选：GEO运营 · 12条筛选条件已加载</small>
+        <div class="u-bubble">我在。要跑哪个岗位、要看什么，直接说；也可以用下面的快捷按钮。</div>
+      </div>
+    </div>
+    <div class="u-composer">
+      <div class="u-chips"><span class="u-chip">全部启动</span><span class="u-chip">停止</span><span class="u-chip">这批通过率多少</span><span class="u-chip">待重试的有几个</span><span class="u-chip">快速筛选</span><span class="u-chip">看复盘</span><span class="u-chip">岗位条件</span><span class="u-chip">设置</span><span class="u-chip">帮助</span></div>
+      <div class="u-pb"><div class="u-pbfield">
+        <div class="u-pbinput">直接问：这批为什么只有 3 人通过？ / 跳过的人卡在哪？</div>
+        <div class="u-pbbar">
+          <span class="u-pbplus">＋</span>
+          <span class="u-pbpick">WorkBuddy（测试） · glm-5.3-flash<span class="u-caret"></span></span>
+          <span class="u-pbpick effort"><svg class="star" viewBox="0 0 24 24"><path d="M12 2.5l1.9 5.6 5.6 1.9-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.9z"/></svg>中</span>
+          <span class="u-pbspacer"></span>
+          <span class="u-pbsend"><svg viewBox="0 0 24 24"><path d="M12 4.5L18.5 11H14.25V19.5H9.75V11H5.5Z"/></svg></span>
         </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="u-panel">
+    <div class="u-phead">
+      <svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-list"/></svg><span class="t">过程流</span>
+      <div class="u-flowtools">
+        <div class="u-viewmode"><span class="on">简洁</span><span>详细</span></div>
+        <span class="u-clearbtn">清空</span>
       </div>
     </div>
-    <div class="u-chips"><span class="u-chip">全部启动</span><span class="u-chip">停止</span><span class="u-chip">这批通过率多少</span><span class="u-chip">待重试的有几个</span><span class="u-chip">快速筛选</span><span class="u-chip">看复盘</span><span class="u-chip">岗位条件</span><span class="u-chip">设置</span><span class="u-chip">帮助</span></div>
-    <div class="u-compose">
-      <div class="u-ph">直接问：这批为什么只有3人通过？ / 跳过的人卡在哪？</div>
-      <div class="u-comp-row">
-        <span class="u-plus">＋</span>
-        <span class="u-model">腾讯混元 · hy4→hy4-flash <em>⌄</em></span>
-        <span class="u-pill-cn">＋ 中</span>
-        <span class="u-send"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-send"/></svg></span>
+    <div class="u-flowbody">
+      <div class="u-flow-sys">
+        <div class="u-flow-sysrow start"><span class="tm">09:24:06</span><span class="tx">开始筛选：GEO运营（AI搜索优化·成都）</span></div>
+        <div class="u-flow-sysrow end"><span class="tm">10:18:52</span><span class="tx">本轮完成：已处理 412 人 · 打招呼 56 · 淘汰 356 · 耗时 54分46秒</span></div>
       </div>
+      <div class="u-cflow">
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">01</span>廖敏</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done">通过</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 86 分</span><span class="pill pass">通过</span></div>
     </div>
-  </div>
-  <div class="u-card">
-    <div class="u-card-h">
-      <svg class="ui-ic u-ic-blue" viewBox="0 0 24 24"><use href="#uic-list"/></svg><b>过程流</b>
-      <span class="u-right"><span class="u-check"><i></i>无人值守</span><span class="u-minibtn" style="padding:3px 10px">清空</span></span>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">02</span>郑浩</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done">通过</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 78 分</span><span class="pill pass">通过</span></div>
     </div>
-    <div class="u-flow-body">
-      <div class="u-log blue">
-  <span class="u-log-ic"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-play"/></svg></span>
-  <div class="u-log-main">
-    <div class="u-log-t"><b>已启动：GEO运营（AI搜索优化·成都）</b><em>09:24:06</em></div>
-    <div class="u-log-s">原始输出</div>
-    
-  </div>
-</div>
-<div class="u-log blue">
-  <span class="u-log-ic"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-doc"/></svg></span>
-  <div class="u-log-main">
-    <div class="u-log-t"><b>筛选条件已加载 · 12条</b><em>09:24:08</em></div>
-    <div class="u-log-s">原始输出</div>
-    
-  </div>
-</div>
-<div class="u-log green">
-  <span class="u-log-ic"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-checkcircle"/></svg></span>
-  <div class="u-log-main">
-    <div class="u-log-t"><b>评估通过 · 82分</b><em>09:24:19</em></div>
-    <div class="u-log-s">依据已展开</div>
-    <div class="u-ev"><b>matched</b> 5年GEO内容与投放经验<br><b>evidence</b> 简历原文第12–18行 · 已读原话<br><b>decision</b> pass · score 82</div>
-  </div>
-</div>
-<div class="u-log green">
-  <span class="u-log-ic"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-checkcircle"/></svg></span>
-  <div class="u-log-main">
-    <div class="u-log-t"><b>评估通过 · 76分</b><em>09:24:35</em></div>
-    <div class="u-log-s">依据已展开</div>
-    <div class="u-ev"><b>matched</b> 熟悉本地生活商家投放<br><b>evidence</b> 简历原文第21–24行 · 已读原话<br><b>decision</b> pass · score 76</div>
-  </div>
-</div>
-<div class="u-log green">
-  <span class="u-log-ic"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-checkcircle"/></svg></span>
-  <div class="u-log-main">
-    <div class="u-log-t"><b>招呼已发送</b><em>09:25:02</em></div>
-    <div class="u-log-s">已记录到台账</div>
-    
-  </div>
-</div>
-<div class="u-log blue">
-  <span class="u-log-ic"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-list"/></svg></span>
-  <div class="u-log-main">
-    <div class="u-log-t"><b>本批结束 · 处理147人 / 招呼20人</b><em>09:25:30</em></div>
-    <div class="u-log-s">查看批次复盘</div>
-    
-  </div>
-</div>
-
-      <div class="u-flow-sum"><i></i>每判定一人就保存 · 中途断了也不丢</div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">03</span>陈宇航</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done fail">淘汰</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 64 分</span><span class="pill fail">淘汰</span></div>
+    </div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">04</span>王思雨</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done">通过</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 81 分</span><span class="pill pass">通过</span></div>
+    </div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">05</span>李佳</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done fail">淘汰</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 57 分</span><span class="pill fail">淘汰</span></div>
+    </div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">06</span>周梓涵</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done">通过</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 75 分</span><span class="pill pass">通过</span></div>
+    </div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">07</span>赵一鸣</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done fail">淘汰</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 48 分</span><span class="pill fail">淘汰</span></div>
+    </div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">08</span>刘畅</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done">通过</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 83 分</span><span class="pill pass">通过</span></div>
+    </div>
+<div class="u-cand">
+      <div>
+        <div class="u-cname"><span class="idx">09</span>何鑫</div>
+        <div class="u-csteps"><span class="stage done">候选人</span><span class="arr">→</span><span class="stage done">候选人解析</span><span class="arr">→</span><span class="stage done fail">淘汰</span></div>
+      </div>
+      <div class="u-cverdict"><span class="score">匹配度 55 分</span><span class="pill fail">淘汰</span></div>
+    </div>
+      </div>
     </div>
   </div>
 </div>
 </div>
 </div>
 </div></div>
-<div class="demo-pane" id="demo-pane-1" role="img" aria-label="看结果 · 数据分析界面复刻：按区间看处理量、判定构成、各岗位对比和人工复核。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
+<div class="demo-pane" id="demo-pane-1" role="img" aria-label="看结果 · 数据分析界面复刻：近7天处理总数、已打招呼、需人工核实与人机一致率，AI判定分布和处理结果分布图表。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
 <div class="u-top">
   <div class="u-top-title"><b>看结果 · 数据分析</b><span>区间趋势、判定构成与人工复核</span></div>
   <div class="u-top-r">
     <span class="u-conn"><i></i>实时连接</span>
     <span class="u-topbtn">用量</span>
-    <span class="u-topbtn warn">！使用须知</span>
-    <span class="u-topbtn">？设置向导</span>
-    <span class="u-clock">17:49:02</span>
+    <span class="u-topbtn warn">⚠ 使用须知</span>
+    <span class="u-topbtn">? 设置向导</span>
+    <span class="u-clock">09:52:14</span>
   </div>
 </div>
 <div class="u-body">
@@ -1655,17 +1882,17 @@ body.modal-open{overflow:hidden}
     <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.5.4 · 本机运行</div></div>
   </div>
   <div class="u-today">
-    <div class="u-today-h"><span>今日</span><i>实时</i></div>
+    <div class="u-today-h"><span>今天</span><i>实时</i></div>
     <div class="u-today-r">
-      <div class="u-cell"><div class="u-num">147</div><div class="u-lab">处理</div></div>
-      <div class="u-cell"><div class="u-num">20</div><div class="u-lab">打招呼</div></div>
+      <div class="u-cell"><div class="u-num">412</div><div class="u-lab">处理</div></div>
+      <div class="u-cell"><div class="u-num">56</div><div class="u-lab">打招呼</div></div>
       <div class="u-cell"><div class="u-num">14%</div><div class="u-lab">通过率</div></div>
     </div>
   </div>
   <div class="u-next">
     <div class="u-next-k">今天已跑过</div>
     <div class="u-next-t">看看这批筛出了谁</div>
-    <div class="u-next-btn">看结果 →</div>
+    <div class="u-next-btn">就在下面 ↓</div>
     <div class="u-next-s">逐人结论和依据都在</div>
   </div>
   <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>新手速通</div>
@@ -1679,9 +1906,9 @@ body.modal-open{overflow:hidden}
 <div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-lic"/></svg>授权</div></div>
   <div class="u-health">
     <div class="u-health-t">开工检查</div>
-    <div class="u-hrow"><i></i><span>读简历</span><em>已就绪</em></div>
+    <div class="u-hrow"><i></i><span>读简历</span><em>腾讯云</em></div>
     <div class="u-hrow"><i></i><span>做判断</span><em>WorkBuddy</em></div>
-    <div class="u-hrow"><i></i><span>授权</span><em>剩3天</em></div>
+    <div class="u-hrow"><i></i><span>授权</span><em>剩 11 天</em></div>
   </div>
   <div class="u-side-foot">
     <div class="u-sf-top"><i></i>本机服务 · 实时连接</div>
@@ -1693,70 +1920,63 @@ body.modal-open{overflow:hidden}
 <div class="u-toolbar">
   <div class="u-seg"><span class="on">近7天</span><span>近30天</span><span>自定义</span></div>
   <span class="u-select">全部岗位 <em>▾</em></span>
-  <span class="u-check"><i></i>对比上一周期</span>
-  <span class="u-tool-r"><span class="u-btn blue">刷新</span></span>
+  <span class="u-cmp"><i></i>对比上一周期</span>
+  <span class="u-refresh">刷新</span>
 </div>
-<div class="u-kpis"><div class="u-kpi ">
-  <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-user"/></svg></span><span>处理总数</span></div>
-  <div class="u-kpi-val">948</div>
-  <div class="u-kpi-sub">区间内判定</div>
-</div><div class="u-kpi green">
-  <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-checkcircle"/></svg></span><span>已打招呼</span></div>
-  <div class="u-kpi-val">63</div>
-  <div class="u-kpi-sub">打招呼率6.6%</div>
-</div><div class="u-kpi orange">
-  <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-eye"/></svg></span><span>需人工核实</span></div>
-  <div class="u-kpi-val">6</div>
-  <div class="u-kpi-sub">待你判定</div>
-</div><div class="u-kpi purple">
-  <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-target"/></svg></span><span>人机一致率</span></div>
-  <div class="u-kpi-val">86%</div>
-  <div class="u-kpi-sub">已复核21条</div>
-</div></div>
-<div class="u-cgrid">
-  <div class="u-ccard">
-    <div class="u-ccard-h">AI判定分布</div>
-    <div class="u-chartbox">
-      <div class="u-donut" style="--dg:conic-gradient(#16a34a 0 7.49%,#e86464 7.49% 79.01%,#b8c0cc 79.01% 100%)"></div>
-      <div class="u-call tr">通过 <b>7.49%</b></div>
-      <div class="u-call bl">未判定 <b>20.99%</b></div>
-      <div class="u-call br">不通过 <b>71.52%</b></div>
-    </div>
-    <div class="u-legend"><span><i class="u-swatch-green"></i>通过</span><span><i class="u-swatch-red"></i>不通过</span><span><i class="u-swatch-gray"></i>未判定</span></div>
+<div class="u-kpis">
+  <div class="u-kpi">
+    <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-user"/></svg></span><span class="u-kpi-lab">处理总数</span></div>
+    <div class="u-kpi-val">1323</div>
+    <div class="u-kpi-sub">区间内判定</div>
   </div>
-  <div class="u-ccard">
-    <div class="u-ccard-h">处理结果分布</div>
-    <div class="u-chartbox">
-      <div class="u-donut" style="--dg:conic-gradient(#2f95ff 0 6.65%,#f08c00 6.65% 7.49%,#b8c0cc 7.49% 100%)"></div>
-      <div class="u-call tr">已打招呼 <b>6.65%</b></div>
-      <div class="u-call tl">异常 <b>0.84%</b></div>
-      <div class="u-call bc">跳过 <b>92.51%</b></div>
-    </div>
-    <div class="u-legend"><span><i class="u-swatch-blue"></i>已打招呼</span><span><i class="u-swatch-gray"></i>跳过</span><span><i class="u-swatch-orange"></i>异常</span></div>
+  <div class="u-kpi green">
+    <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-checkcircle"/></svg></span><span class="u-kpi-lab">已打招呼</span></div>
+    <div class="u-kpi-val">99</div>
+    <div class="u-kpi-sub">打招呼率7.5%</div>
   </div>
-  <div class="u-ccard wide">
-    <div class="u-ccard-h">各岗位对比
-      <div class="u-legend" style="margin-left:auto"><span><i class="u-swatch-blue"></i>处理</span><span><i class="u-swatch-green"></i>已打招呼</span></div>
-    </div>
-    <div class="u-jrows">
-      <div class="u-jrow"><span class="u-jlabel">GEO运营（AI搜索优化·成都）</span><div class="u-jtrack"><div class="u-jbar" style="width:100%"></div><div class="u-jgreen" style="width:13.59%"></div></div><span class="u-jnum">412 · 56</span></div>
-      <div class="u-jrow"><span class="u-jlabel">前端工程师（杭州）</span><div class="u-jtrack"><div class="u-jbar" style="width:69.42%"></div><div class="u-jgreen" style="width:1.4%"></div></div><span class="u-jnum">286 · 4</span></div>
-      <div class="u-jrow"><span class="u-jlabel">产品经理（成都）</span><div class="u-jtrack"><div class="u-jbar" style="width:60.68%"></div><div class="u-jgreen" style="width:1.2%"></div></div><span class="u-jnum">250 · 3</span></div>
-    </div>
+  <div class="u-kpi orange">
+    <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-eye"/></svg></span><span class="u-kpi-lab">需人工核实</span></div>
+    <div class="u-kpi-val">99</div>
+    <div class="u-kpi-sub">待你判定</div>
   </div>
+  <div class="u-kpi purple">
+    <div class="u-kpi-top"><span class="u-kpi-ico"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-target"/></svg></span><span class="u-kpi-lab">人机一致率</span></div>
+    <div class="u-kpi-val">86%</div>
+    <div class="u-kpi-sub">已复核130条</div>
+  </div>
+</div>
+<div class="u-ccard">
+  <div class="u-ccard-h">AI 判定分布</div>
+  <div class="u-chartbox">
+    <div class="u-donut" style="--dg:conic-gradient(#2fa568 0 7.48%,#e46c6c 7.48% 74.75%,#e8a33a 74.75% 82.23%,#a9b1be 82.23% 100%)"></div>
+    <div class="u-call tr">通过 7.48%</div>
+    <div class="u-call tl">未判定 17.76%</div>
+    <div class="u-call ml">需人工 7.48%</div>
+    <div class="u-call br">不通过 67.27%</div>
+  </div>
+  <div class="u-legend"><span><i class="u-sw-green"></i>通过</span><span><i class="u-sw-red"></i>不通过</span><span><i class="u-sw-amber"></i>需人工</span><span><i class="u-sw-gray"></i>未判定</span></div>
+</div>
+<div class="u-ccard">
+  <div class="u-ccard-h">处理结果分布</div>
+  <div class="u-chartbox">
+    <div class="u-donut" style="--dg:conic-gradient(#3b82ed 0 7.48%,#e8a33a 7.48% 7.56%,#a9b1be 7.56% 100%)"></div>
+    <div class="u-call tr">已打招呼 7.48%</div>
+    <div class="u-call br gray">跳过 92.44%</div>
+  </div>
+  <div class="u-legend"><span><i class="u-sw-blue"></i>已打招呼</span><span><i class="u-sw-gray"></i>跳过</span><span><i class="u-sw-amber"></i>异常</span></div>
 </div>
 </div>
 </div>
 </div></div>
-<div class="demo-pane" id="demo-pane-2" role="img" aria-label="看结果 · 批次复盘界面复刻：每一次运行都留台账，支持按批次回看、导出CSV与清理。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
+<div class="demo-pane" id="demo-pane-2" role="img" aria-label="看结果 · 批次复盘界面复刻：运行台账统计、批次列表、明细、删除与导出。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
 <div class="u-top">
-  <div class="u-top-title"><b>看结果 · 批次复盘</b><span>运行台账与每批复盘</span></div>
+  <div class="u-top-title"><b>看结果 · 批次复盘</b><span>运行台账与单批次复盘报告</span></div>
   <div class="u-top-r">
     <span class="u-conn"><i></i>实时连接</span>
     <span class="u-topbtn">用量</span>
-    <span class="u-topbtn warn">！使用须知</span>
-    <span class="u-topbtn">？设置向导</span>
-    <span class="u-clock">17:49:06</span>
+    <span class="u-topbtn warn">⚠ 使用须知</span>
+    <span class="u-topbtn">? 设置向导</span>
+    <span class="u-clock">10:18:52</span>
   </div>
 </div>
 <div class="u-body">
@@ -1766,17 +1986,17 @@ body.modal-open{overflow:hidden}
     <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.5.4 · 本机运行</div></div>
   </div>
   <div class="u-today">
-    <div class="u-today-h"><span>今日</span><i>实时</i></div>
+    <div class="u-today-h"><span>今天</span><i>实时</i></div>
     <div class="u-today-r">
-      <div class="u-cell"><div class="u-num">147</div><div class="u-lab">处理</div></div>
-      <div class="u-cell"><div class="u-num">20</div><div class="u-lab">打招呼</div></div>
+      <div class="u-cell"><div class="u-num">412</div><div class="u-lab">处理</div></div>
+      <div class="u-cell"><div class="u-num">56</div><div class="u-lab">打招呼</div></div>
       <div class="u-cell"><div class="u-num">14%</div><div class="u-lab">通过率</div></div>
     </div>
   </div>
   <div class="u-next">
     <div class="u-next-k">今天已跑过</div>
     <div class="u-next-t">看看这批筛出了谁</div>
-    <div class="u-next-btn">看结果 →</div>
+    <div class="u-next-btn">就在下面 ↓</div>
     <div class="u-next-s">逐人结论和依据都在</div>
   </div>
   <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>新手速通</div>
@@ -1790,9 +2010,9 @@ body.modal-open{overflow:hidden}
 <div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-lic"/></svg>授权</div></div>
   <div class="u-health">
     <div class="u-health-t">开工检查</div>
-    <div class="u-hrow"><i></i><span>读简历</span><em>已就绪</em></div>
+    <div class="u-hrow"><i></i><span>读简历</span><em>腾讯云</em></div>
     <div class="u-hrow"><i></i><span>做判断</span><em>WorkBuddy</em></div>
-    <div class="u-hrow"><i></i><span>授权</span><em>剩3天</em></div>
+    <div class="u-hrow"><i></i><span>授权</span><em>剩 11 天</em></div>
   </div>
   <div class="u-side-foot">
     <div class="u-sf-top"><i></i>本机服务 · 实时连接</div>
@@ -1804,49 +2024,56 @@ body.modal-open{overflow:hidden}
 <div class="u-batches-head"><b>批次与复盘</b><span class="u-auto"><i></i>批次保存后自动刷新</span></div>
 <div class="u-sec-row"><b>运行台账</b><span class="u-ledger-note">每判定一人就保存，中途断了也不丢</span></div>
 <div class="u-lead">
-  <span><b>台账是人机比对与人才台账的底座：</b>同一份记录，既能回看每批运行，也能导出成一人一行的 CSV 台账。</span>
-  <span>点「明细」查看逐人结论与依据；点「删除」移除这次运行；「导出CSV」得到一人一行的扁平台账，可直接进入复核。</span>
+  <span><b>台账是人机比对与人才台账的底座：</b>每判定一个候选人立即写入一行本地记录（含判定、一句话结论、依据片段、耗时），进程被中断也能保留已判定的部分。</span>
+  <span>点「明细」查看逐人结论与依据；点「删除」移除这次运行；「导出 CSV」得到一人一行的扁平台账，可直接用于人机比对复核。</span>
 </div>
-<div class="u-bstats"><div class="u-bstat "><b>48</b><span>次运行</span></div><div class="u-bstat "><b>2780</b><span>累计判定</span></div><div class="u-bstat "><b>401</b><span>累计招呼</span></div><div class="u-bstat orange"><b>11</b><span>中断次数</span></div><div class="u-bstat "><b>3.1</b><span>占用MB</span></div><div class="u-bstat "><b>300</b><span>保留上限（次）</span></div></div>
-<div class="u-btns"><span class="u-btn">刷新台账</span><span class="u-btn">按保留策略清理</span><span class="u-btn">导出CSV</span><span class="u-btn">导出candidates.json</span></div>
-<div class="u-bl"><div class="u-bitem stop">
-  <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/20 16:18 · 手动停止</div><span class="u-bpill">已中断</span></div>
-  <div class="u-bcounts"><span>判定<b>45</b></span><span>招呼<b>7</b></span><span>其余<b>38</b></span></div>
-  <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+<div class="u-bstats">
+  <div class="u-bstat"><b>8</b><span>次运行</span></div>
+  <div class="u-bstat"><b>1323</b><span>累计判定</span></div>
+  <div class="u-bstat"><b>99</b><span>累计招呼</span></div>
+  <div class="u-bstat orange"><b>2</b><span>中断次数</span></div>
+  <div class="u-bstat"><b>0.4</b><span>占用 MB</span></div>
+  <div class="u-bstat"><b>300</b><span>保留上限（次）</span></div>
 </div>
+<div class="u-btns"><span class="u-btn">刷新台账</span><span class="u-btn">按保留策略清理</span><span class="u-btn">导出 CSV</span><span class="u-btn">导出 candidates.json</span></div>
+<div class="u-bl">
 <div class="u-bitem">
-  <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/20 15:01 · 已完成</div><span class="u-bpill">已完成</span></div>
-  <div class="u-bcounts"><span>判定<b>102</b></span><span>招呼<b>13</b></span><span>其余<b>89</b></span></div>
-  <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
-</div>
-<div class="u-bitem">
-  <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/19 17:39 · 已完成</div><span class="u-bpill">已完成</span></div>
-  <div class="u-bcounts"><span>判定<b>99</b></span><span>招呼<b>7</b></span><span>其余<b>92</b></span></div>
-  <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
-</div>
+      <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/21 09:24 · 已完成</div><span class="u-bpill">已完成</span></div>
+      <div class="u-bcounts"><span>判定<b>412</b></span><span>招呼<b>56</b></span><span>其余<b>356</b></span></div>
+      <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+    </div>
 <div class="u-bitem stop">
-  <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/19 17:25 · 手动停止</div><span class="u-bpill">已中断</span></div>
-  <div class="u-bcounts"><span>判定<b>7</b></span><span>招呼<b>1</b></span><span>其余<b>6</b></span></div>
-  <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
-</div>
-<div class="u-bitem stop">
-  <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/18 18:17 · 进程退出</div><span class="u-bpill">已中断</span></div>
-  <div class="u-bcounts"><span>判定<b>122</b></span><span>招呼<b>8</b></span><span>其余<b>114</b></span></div>
-  <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
-</div>
+      <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/20 16:18 · 手动停止</div><span class="u-bpill">已中断</span></div>
+      <div class="u-bcounts"><span>判定<b>45</b></span><span>招呼<b>7</b></span><span>其余<b>38</b></span></div>
+      <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+    </div>
 <div class="u-bitem">
-  <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/18 10:02 · 已完成</div><span class="u-bpill">已完成</span></div>
-  <div class="u-bcounts"><span>判定<b>81</b></span><span>招呼<b>5</b></span><span>其余<b>76</b></span></div>
-  <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
-</div>
+      <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/20 15:01 · 已完成</div><span class="u-bpill">已完成</span></div>
+      <div class="u-bcounts"><span>判定<b>102</b></span><span>招呼<b>13</b></span><span>其余<b>89</b></span></div>
+      <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+    </div>
+<div class="u-bitem">
+      <div class="u-binfo"><div class="u-btitle">GEO运营（AI搜索优化·成都）</div><div class="u-bmeta">12/19 17:39 · 已完成</div><span class="u-bpill">已完成</span></div>
+      <div class="u-bcounts"><span>判定<b>99</b></span><span>招呼<b>7</b></span><span>其余<b>92</b></span></div>
+      <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+    </div>
+<div class="u-bitem">
+      <div class="u-binfo"><div class="u-btitle">前端工程师（杭州）</div><div class="u-bmeta">12/19 11:00 · 已完成</div><span class="u-bpill">已完成</span></div>
+      <div class="u-bcounts"><span>判定<b>286</b></span><span>招呼<b>4</b></span><span>其余<b>282</b></span></div>
+      <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+    </div>
+<div class="u-bitem">
+      <div class="u-binfo"><div class="u-btitle">产品经理（成都）</div><div class="u-bmeta">12/18 09:30 · 已完成</div><span class="u-bpill">已完成</span></div>
+      <div class="u-bcounts"><span>判定<b>250</b></span><span>招呼<b>3</b></span><span>其余<b>247</b></span></div>
+      <div class="u-bactions"><span class="u-detail">明细</span><span class="u-del">删除</span></div>
+    </div>
 </div>
 </div>
 </div>
 </div></div>
-
       </div>
       <div class="demo-progress" aria-hidden="true"><i></i></div>
-      <div class="demo-caption"><b id="demoTitle">工作台</b><span id="demoCaption">左侧用自然语言下指令，右侧实时看每一步判断与原文依据。</span><span class="mock-tag">界面示意</span></div>
+      <div class="demo-caption"><b id="demoTitle">工作台</b><span id="demoCaption">左侧命令面板下指令，右侧过程流按「候选人 → 候选人解析 → 通过 / 淘汰」显示每个判断和匹配度。</span><span class="mock-tag">界面示意</span></div>
     </figure>
     <div class="demo-more rv"><span>想看打分结果长什么样？</span><a href="demo/">打开简历评分示例 →</a></div>
   </div>
@@ -1857,9 +2084,9 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head rv"><h2>三步就能用上</h2><p>不用学，像跟同事交代工作一样。</p></div>
     <div class="flow flow-3 rv">
-      <article class="step"><div class="no">01</div><h3>说清要什么人</h3><p>写几句条件，没头绪就直接用现成示例。</p></article>
-      <article class="step"><div class="no">02</div><h3>先跑几份看看</h3><p>满意了再跑整批，前后是同一套标准。</p></article>
-      <article class="step"><div class="no">03</div><h3>只看拿不准的</h3><p>确认后它发招呼，每批留小结。</p></article>
+      <article class="step"><div class="no">01</div><h3>说清要什么人</h3><p>建一个岗位，写清要什么人；没头绪就让AI把JD拆成判据。</p></article>
+      <article class="step"><div class="no">02</div><h3>先跑几份看看</h3><p>先核对是不是你要的标准，满意了再跑整批。</p></article>
+      <article class="step"><div class="no">03</div><h3>只看拿不准的</h3><p>拿不准的进「待人工核实」；通过的按你选的模式发招呼（自动或你自己点），每批留台账。</p></article>
     </div>
     <p class="flow-guide rv">第一次用？看 <a href="docs/newbie-guide.md">新手3分钟入门 →</a></p>
   </div>
