@@ -65,31 +65,29 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7/BOSS.1.5.7-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7/BOSS.1.5.7-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7/BOSS.1.5.7-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.8/BOSS.1.5.8-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.8/BOSS.1.5.8-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.8/BOSS.1.5.8-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.5.7 本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.5.8 Windows离线OCR扩展包按需装 · 官网说明更清楚**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 最近更新
 
 <!-- LATEST_RELEASE:START -->
-### v1.5.7 — 2026-12-21
+### v1.5.8 — 2026-12-22
 
 #### 新增
-- 读简历新增本机OCR兜底：macOS自带Vision免费离线识别，Windows装好PP-OCR也能用本机兜底；本机识别缺字段时才用云端OCR补位。
-- 设置页「读简历·OCR（本机免费优先）」顶部直接显示本机OCR是否就绪，并可选自动（本机优先）或关闭（只走云端）。
-- 本机OCR已就绪时，侧栏开工检查、新手向导和新手速通直接视为读简历可用，云端OCR密钥可以不填。
+- Windows 新增「离线 OCR 扩展包」：到官网按需下载、双击安装，装完主程序自动识别，不用填路径、不用装 Python，也不用管理员权限，免费离线读简历。
+- 官网 Windows 下载区单列「离线 OCR 扩展包」，写明 OCR 是把简历截图读成文字和字段、用来判断候选人经历；并说明什么时候需要下载：Windows 想免费离线读简历就装，不装可以填腾讯云/百度 OCR 密钥，macOS 自带 Vision 不用装。常见问题同步补充。
+- 设置页、新手速通和设置向导在 Windows 未就绪时增加扩展包下载入口；从官网装完切回程序会自动重新检查，无需重启。
 
 #### 修复
-- 修复开工检查「做判断」在判据判断实际走WorkBuddy时仍固定显示智谱GLM的问题；WorkBuddy未登录时会显示实际回落的通道。
-- 修复AI生成岗位判据后的提示还写「已填到下面」的问题，改为指向当前上方的「筛选判据」页签。
+- 修复 Windows 从官网装完离线 OCR 扩展包后需要手动重启或刷新才能识别的问题，切回程序会自动识别并更新开工检查状态。
 
 #### 调整
-- 左侧栏按使用顺序重排为日常、工具、配置三组；新手速通配完后收进左下角帮助入口，不再长期占主导航。
-- 「下一步」卡在当前页面已给出操作时不再显示无效按钮；「今天」卡已加载且为0时正常显示0。
-- 读简历说明不再把云端OCR密钥说成必须填写，改为本机免费优先、云端可选补位。
+- Windows 下 OCR 引导改为优先推荐离线 OCR 扩展包，云端 OCR 密钥继续作为可选补位。
+- 运行离线 OCR 子进程时统一使用 UTF-8 输出，避免 Windows 中文识别结果乱码。
 
 #### 移除
 - 无。

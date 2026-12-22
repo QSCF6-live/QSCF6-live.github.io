@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="说清你要什么样的人，它先帮你看完简历、核对条件、写好招呼。">
 <meta name="twitter:image" content="https://qscf6-live.github.io/assets/social-card.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"装在你自己电脑上的招聘初筛助手：说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.5.7","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"装在你自己电脑上的招聘初筛助手：说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.5.8","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 <style>
@@ -248,6 +248,22 @@ a.dl-main:hover{background:var(--ac-deep)}
 .dl-main .sz{font-size:12.5px;background:rgba(255,255,255,.22);padding:4px 10px;border-radius:7px;white-space:nowrap;margin-left:auto}
 .dl-alt{display:flex;justify-content:space-between;align-items:center;margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:12px 19px;font-size:13.2px;color:var(--tx2);transition:border-color .15s,color .15s;background:var(--panel)}
 .dl-alt:hover{border-color:var(--line2);color:var(--tx)}
+.dl-quark{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:10px;border:1px dashed var(--ac-line);border-radius:12px;padding:12px 19px;font-size:13.2px;color:var(--tx2);background:var(--panel);transition:border-color .15s,color .15s}
+.dl-quark:hover{border-color:var(--ac);color:var(--tx)}
+.dl-quark b{font-weight:600;color:var(--tx)}
+.dl-quark .q-tag{font-size:11.5px;color:var(--ac-deep);background:var(--ac-soft);border-radius:6px;padding:2px 7px;white-space:nowrap}
+.ocr-extra{margin-top:16px;border:1px solid var(--line);border-radius:13px;padding:16px 18px;background:var(--tipsbg);scroll-margin-top:86px}
+.ocr-extra-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:10px}
+.ocr-kicker{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--ac-deep);background:var(--ac-soft);border-radius:6px;padding:2px 7px;margin-bottom:6px}
+.ocr-extra h4{font-size:15.5px;font-weight:700;color:var(--tx);display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.ocr-extra h4 .sz{font-size:11.8px;color:var(--tx3);font-weight:500}
+.ocr-dl{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ac-line);background:var(--panel);color:var(--ac-deep);border-radius:9px;padding:9px 15px;font-size:13px;font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
+.ocr-dl:hover{border-color:var(--ac);background:var(--ac-soft)}
+.ocr-extra p{margin:0;font-size:13px;line-height:1.85;color:var(--tx2)}
+.ocr-extra p+p{margin-top:6px}
+.ocr-extra p b{color:var(--tx);font-weight:600}
+.ocr-extra .ocr-note{color:var(--tx3);font-size:12.4px;margin-top:8px}
+@media(max-width:560px){.ocr-extra-head{align-items:stretch}.ocr-dl{width:100%}}
 .tips{margin-top:18px;font-size:13px;color:var(--tx3);line-height:1.85;background:var(--tipsbg);border-radius:12px;padding:14px 17px;display:grid;gap:6px}
 .tips b{color:var(--tx2);font-weight:600}
 
@@ -1124,7 +1140,7 @@ body.modal-open{overflow:hidden}
 <main id="main">
 <header class="hero">
   <div class="wrap hero-copy">
-    <span class="badge"><i></i>v1.5.7 · 本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排</span>
+    <span class="badge"><i></i>v1.5.8 · Windows离线OCR扩展包按需装 · 官网说明更清楚</span>
     <h1>它先看一遍简历<br>你只看<em>值得看的</em></h1>
     <p class="sub"><strong>装在你自己电脑上的招聘初筛助手。</strong>说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。</p>
     <div class="cta-row">
@@ -2123,11 +2139,12 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>本机领取3天体验 · macOS / Windows · 装好跟着引导走就行</p></div>
     <div class="dl">
-      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.5.7 · 本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
+      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.5.8 · Windows离线OCR扩展包按需装 · 官网说明更清楚</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
       <div class="tips">
         <div><b>账号风险</b>：平台不允许第三方工具自动操作，账号可能被限流或封禁，本工具不能保证安全。使用前请看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div>
         <div><b>首次打开</b>：macOS若提示「无法打开 / 已损坏」，请右键→打开，或到「系统设置→隐私与安全性」点「仍要打开」；Windows遇到提示点「更多信息→仍要运行」。</div>
+        <div><b>读简历 OCR</b>：把简历截图里的文字读出来，程序才能判断候选人经历合不合适。macOS自带Vision不用装；Windows想免费离线使用，<a href="#windows-ocr" onclick="return openWindowsOcr()" style="color:var(--ac);font-weight:600">下载离线 OCR 扩展包</a>；不装也可以填腾讯云/百度密钥走云端识别。</div>
         <div><b>免费体验</b>：装好后进「授权」页点「免费领取3天体验」，免注册、免手机号、不用联网；每台电脑限领一次，3天内有效。默认AI通道为WorkBuddy（测试）→智谱免费glm，付费通道不会默认加入，需要时由你自己填写并启用。</div>
       </div>
     </div>
@@ -2154,6 +2171,7 @@ body.modal-open{overflow:hidden}
         <div class="qa"><h3><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">支持哪些平台和简历？</button></h3><div class="ans" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>目前只支持BOSS直聘在线简历与附件简历，其他招聘平台还没有接入。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">AI通道要花钱吗？</button></h3><div class="ans" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>默认优先用WorkBuddy（测试），在程序里用微信扫码登录就能用，不用先装WorkBuddy客户端；登录态只保存在本机，随时可以删除。失败会自动回落智谱免费glm。付费通道不会默认加入，需要你自己填写Key并主动启用。</p></div></div>
         <div class="qa"><h3><button type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">3天体验怎么领？</button></h3><div class="ans" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>装好后打开程序，到左侧「授权」页点「免费领取3天体验」即可。不用注册、不用手机号，也不用联网；记录绑定这台电脑，每台电脑只能领一次，3天内有效。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">Windows 读简历要装什么？</button></h3><div class="ans" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Windows 想免费离线在本机读简历，到下载区下载「离线 OCR 扩展包」，双击安装后程序会自动识别，不用填路径或装 Python。OCR 用来把简历截图读成文字和字段，程序才能判断经历合不合适；不装扩展包也可以，在「设置 → OCR」里填腾讯云或百度 OCR 密钥（有免费额度）走云端识别。macOS 自带 Vision，不用装。</p></div></div>
       </div>
       <aside class="support-card rv">
         <h3>直接找我</h3><p>安装、配置、改条件，都可以直接找我。</p>
@@ -2174,7 +2192,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap foot-in">
     <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
     <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="#notice">使用须知</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/newbie-guide.md">新手入门</a><a href="demo/">简历评分示例</a></div>
-    <span>© 2026 BOSS智能筛选 · v1.5.7</span>
+    <span>© 2026 BOSS智能筛选 · v1.5.8</span>
   </div>
   <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy（测试）或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="#notice" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
 </footer>
@@ -2182,6 +2200,8 @@ body.modal-open{overflow:hidden}
 <dialog class="info-dialog" id="changelog-dialog" aria-labelledby="changelog-title">
   <div class="dialog-head"><h2 id="changelog-title">更新日志</h2><button class="dialog-close" type="button" data-close aria-label="关闭更新日志">×</button></div>
   <div class="dialog-body">
+    <h3><span class="version">v1.5.8</span>Windows离线OCR扩展包按需装 · 官网说明更清楚</h3>
+    <ul><li><strong>新增</strong>：Windows 新增「离线 OCR 扩展包」：到官网按需下载、双击安装，装完主程序自动识别，不用填路径、不用装 Python，也不用管理员权限，免费离线读简历。</li><li><strong>新增</strong>：官网 Windows 下载区单列「离线 OCR 扩展包」，写明 OCR 是把简历截图读成文字和字段、用来判断候选人经历；并说明什么时候需要下载：Windows 想免费离线读简历就装，不装可以填腾讯云/百度 OCR 密钥，macOS 自带 Vision 不用装。常见问题同步补充。</li><li><strong>新增</strong>：设置页、新手速通和设置向导在 Windows 未就绪时增加扩展包下载入口；从官网装完切回程序会自动重新检查，无需重启。</li><li><strong>修复</strong>：修复 Windows 从官网装完离线 OCR 扩展包后需要手动重启或刷新才能识别的问题，切回程序会自动识别并更新开工检查状态。</li><li><strong>调整</strong>：Windows 下 OCR 引导改为优先推荐离线 OCR 扩展包，云端 OCR 密钥继续作为可选补位。</li><li><strong>调整</strong>：运行离线 OCR 子进程时统一使用 UTF-8 输出，避免 Windows 中文识别结果乱码。</li><li><strong>移除</strong>：无。</li></ul>
     <h3><span class="version">v1.5.7</span>本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排</h3>
     <ul><li><strong>新增</strong>：读简历新增本机OCR兜底：macOS自带Vision免费离线识别，Windows装好PP-OCR也能用本机兜底；本机识别缺字段时才用云端OCR补位。</li><li><strong>新增</strong>：设置页「读简历·OCR（本机免费优先）」顶部直接显示本机OCR是否就绪，并可选自动（本机优先）或关闭（只走云端）。</li><li><strong>新增</strong>：本机OCR已就绪时，侧栏开工检查、新手向导和新手速通直接视为读简历可用，云端OCR密钥可以不填。</li><li><strong>修复</strong>：修复开工检查「做判断」在判据判断实际走WorkBuddy时仍固定显示智谱GLM的问题；WorkBuddy未登录时会显示实际回落的通道。</li><li><strong>修复</strong>：修复AI生成岗位判据后的提示还写「已填到下面」的问题，改为指向当前上方的「筛选判据」页签。</li><li><strong>调整</strong>：左侧栏按使用顺序重排为日常、工具、配置三组；新手速通配完后收进左下角帮助入口，不再长期占主导航。</li><li><strong>调整</strong>：「下一步」卡在当前页面已给出操作时不再显示无效按钮；「今天」卡已加载且为0时正常显示0。</li><li><strong>调整</strong>：读简历说明不再把云端OCR密钥说成必须填写，改为本机免费优先、云端可选补位。</li><li><strong>移除</strong>：无。</li></ul>
     <h3><span class="version">v1.5.6</span>AI问答说人话 · 流式回答 · 待重试直接给名单</h3>
@@ -2243,10 +2263,12 @@ body.modal-open{overflow:hidden}
 </dialog>
 
 <script>
-const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7';
+const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.8';
+/* 夸克网盘备用下载：拿到分享链接后填在这里（例如 https://pan.quark.cn/s/xxxx），留空则官网不显示该入口 */
+const QUARK_URL='';
 const FILES={
-  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.5.7-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版同时支持 Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.5.7-universal-mac.zip',t:'备选：.zip 压缩包',sz:'185 MB'}},
-  win:{label:'Windows',primary:{href:REL+'/BOSS.1.5.7-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'94 MB'}}
+  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.5.8-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版同时支持 Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.5.8-universal-mac.zip',t:'备选：.zip 压缩包',sz:'185 MB'}},
+  win:{label:'Windows',primary:{href:REL+'/BOSS.1.5.8-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
 };
 let os=/Windows/i.test(navigator.userAgent)?'win':'mac';
 function pick(o){if(o===os)return;os=o;const body=document.getElementById('dl-body');body.classList.add('sw');setTimeout(()=>{render();body.classList.remove('sw')},190);render()}
@@ -2257,10 +2279,14 @@ function render(){
   document.getElementById('seg-mac').setAttribute('aria-pressed',os==='mac'?'true':'false');document.getElementById('seg-win').setAttribute('aria-pressed',os==='win'?'true':'false');
   document.getElementById('dl-title').textContent=FILES[os].label;document.getElementById('btn-primary').textContent=(os==='mac'?'下载macOS版':'获取Windows版');
   const p=FILES[os],body=document.getElementById('dl-body');
-  body.innerHTML=`<a class="dl-main" href="${esc(p.primary.href)}" download><div><div class="t">${esc(p.primary.t)}</div><div class="d">${esc(p.primary.d)}</div></div><div class="sz">${esc(p.primary.sz)}</div></a>`+(p.alt?`<a class="dl-alt" href="${esc(p.alt.href)}" download><span>${esc(p.alt.t)}</span><span>${esc(p.alt.sz)}</span></a>`:'');
+  const quark=QUARK_URL?`<a class="dl-quark" href="${esc(QUARK_URL)}" target="_blank" rel="noopener"><span><b>夸克网盘备用下载</b> · 国内网络打不开或下载慢时用</span><span class="q-tag">备用</span></a>`:'';
+  const ocrPanel=os==='win'?`<div class="ocr-extra" id="windows-ocr"><div class="ocr-extra-head"><div><span class="ocr-kicker">Windows 按需安装</span><h4>离线 OCR 扩展包 <span class="sz">${esc(p.ocr.sz)}</span></h4></div><a class="ocr-dl" href="${esc(p.ocr.href)}" download>下载离线 OCR 扩展包</a></div><p><b>OCR 是做什么的：</b>把简历截图里的文字（年龄、学历、工作年限、经历）读出来，程序才能判断候选人合不合适。没有 OCR 就读不了简历，筛选第一步会卡住。</p><p><b>什么时候需要下载：</b>Windows 版默认不带本机 OCR 识别环境。想免费离线在本机读简历，就下载这个扩展包，双击安装、一路下一步即可；装完程序会自动识别，不用填路径、不用装 Python、也不需要管理员权限。不装也可以，在程序「设置 → OCR」里填腾讯云或百度 OCR 密钥（都有免费额度）走云端识别。macOS 不用下载，系统自带 Vision 免费离线可用。</p><p class="ocr-note">安装后如果程序正开着，切回程序会自动识别；重新打开也可以。不需要时可在 Windows「设置 → 应用」里卸载。</p></div>`:'';
+  body.innerHTML=`<a class="dl-main" href="${esc(p.primary.href)}" download><div><div class="t">${esc(p.primary.t)}</div><div class="d">${esc(p.primary.d)}</div></div><div class="sz">${esc(p.primary.sz)}</div></a>`+(p.alt?`<a class="dl-alt" href="${esc(p.alt.href)}" download><span>${esc(p.alt.t)}</span><span>${esc(p.alt.sz)}</span></a>`:'')+quark+ocrPanel;
   moveThumb();
 }
+function openWindowsOcr(){if(os!=='win'){os='win';render()}setTimeout(()=>{const el=document.getElementById('windows-ocr');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},40);return false}
 render();window.addEventListener('resize',moveThumb);
+(function(){if(location.hash==='#windows-ocr')setTimeout(openWindowsOcr,80);window.addEventListener('hashchange',()=>{if(location.hash==='#windows-ocr')openWindowsOcr()})})();
 
 (function(){
   const toggle=document.getElementById('nav-toggle'),links=document.getElementById('nav-links'),nav=toggle&&toggle.closest('nav');

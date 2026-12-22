@@ -1,6 +1,6 @@
 {
-  "version": "1.5.7",
-  "notes": "本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排",
+  "version": "1.5.8",
+  "notes": "Windows离线OCR扩展包按需装 · 官网说明更清楚",
   "url": "https://qscf6-live.github.io/",
   "releasedAt": "2026-12-22"
 }

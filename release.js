@@ -66,7 +66,7 @@ function checkEnvLines(names, zipPath) {
 
 // ---------------------------------------------------------------- args
 const argv = process.argv.slice(2);
-const opts = { ver: '', dmg: '', zip: '', exe: '', suffix: '', changelog: '', siteOnly: false, noPush: false, noVerify: false };
+const opts = { ver: '', dmg: '', zip: '', exe: '', ocrExt: '', suffix: '', changelog: '', siteOnly: false, noPush: false, noVerify: false };
 for (let i = 0; i < argv.length; i++) {
   const a = argv[i];
   const next = () => {
@@ -77,6 +77,7 @@ for (let i = 0; i < argv.length; i++) {
     case '--dmg': opts.dmg = next(); break;
     case '--zip': opts.zip = next(); break;
     case '--exe': opts.exe = next(); break;
+    case '--ocr-ext': opts.ocrExt = next(); break;
     case '--suffix': opts.suffix = next(); break;
     case '--changelog': opts.changelog = next(); break;
     case '--site-only':
@@ -85,7 +86,7 @@ for (let i = 0; i < argv.length; i++) {
     case '--no-verify': opts.noVerify = true; break;
     case '-h':
     case '--help':
-      console.log('用法: node release.js <X.Y.Z> [--dmg 文件] [--zip 文件] [--exe 文件] [--suffix "一句话亮点"] [--changelog 路径] [--site-only] [--no-push] [--no-verify]');
+      console.log('用法: node release.js <X.Y.Z> [--dmg 文件] [--zip 文件] [--exe 文件] [--ocr-ext 文件] [--suffix "一句话亮点"] [--changelog 路径] [--site-only] [--no-push] [--no-verify]');
       process.exit(0);
       break;
     default:
@@ -101,7 +102,7 @@ const SUFFIX = opts.suffix || '';
 
 // 只要提供了资产文件就必须真实存在
 const assetFiles = {};
-for (const k of ['dmg', 'zip', 'exe']) {
+for (const k of ['dmg', 'zip', 'exe', 'ocrExt']) {
   if (opts[k]) {
     const p = path.resolve(opts[k]);
     if (!fs.existsSync(p)) fail('找不到资产文件 (' + k + '): ' + p);
@@ -111,6 +112,7 @@ for (const k of ['dmg', 'zip', 'exe']) {
 assetFiles.dmg && (assetFiles.dmg.name = 'BOSS.' + VER + '-universal.dmg');
 assetFiles.zip && (assetFiles.zip.name = 'BOSS.' + VER + '-universal-mac.zip');
 assetFiles.exe && (assetFiles.exe.name = 'BOSS.' + VER + '-win64.exe');
+assetFiles.ocrExt && (assetFiles.ocrExt.name = path.basename(assetFiles.ocrExt.path));
 
 // ---------------------------------------------------------------- changelog
 function findChangelog() {
@@ -305,6 +307,11 @@ function patchIndex(relInfo) {
     if (!re.test(html)) fail('index.html 里找不到 exe 的 sz 字段');
     html = html.replace(re, '$1' + formatSizeMB(bytes) + '\'');
   }
+  if (assetFiles.ocrExt) {
+    const bytes = fs.statSync(assetFiles.ocrExt.path).size;
+    const re = /(href:REL\+'\/BOSS-OCR-Extension-[\d.]+-win64\.exe'[^\n]*?sz:')[^']*'/;
+    if (re.test(html)) html = html.replace(re, '$1' + formatSizeMB(bytes) + "'");
+  }
 
   // 4) 更新日志弹窗：已存在则跳过，否则插到第一条之前
   if (!html.includes('<span class="version">v' + VER + '</span>')) {
@@ -389,11 +396,11 @@ function syncChangelog() {
 
   // 1) GitHub Release + 资产
   if (!opts.siteOnly) {
-    if (!assetFiles.dmg && !assetFiles.zip && !assetFiles.exe) {
+    if (!assetFiles.dmg && !assetFiles.zip && !assetFiles.exe && !assetFiles.ocrExt) {
       console.log('· 未提供任何资产文件，只建/更新 Release 说明');
     }
     const rel = await ensureRelease();
-    for (const k of ['dmg', 'zip', 'exe']) {
+    for (const k of ['dmg', 'zip', 'exe', 'ocrExt']) {
       if (assetFiles[k]) await uploadAsset(rel, assetFiles[k]);
     }
   }
