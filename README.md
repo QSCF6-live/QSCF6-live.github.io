@@ -65,30 +65,31 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.6/BOSS.1.5.6-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.6/BOSS.1.5.6-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.6/BOSS.1.5.6-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7/BOSS.1.5.7-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7/BOSS.1.5.7-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.7/BOSS.1.5.7-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.5.6 AI问答说人话 · 流式回答 · 待重试直接给名单**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.5.7 本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 最近更新
 
 <!-- LATEST_RELEASE:START -->
-### v1.5.6 — 2026-12-21
+### v1.5.7 — 2026-12-21
 
 #### 新增
-- 工作台 AI 问答改为逐字流式输出，回答边生成边显示，不用再等整段出来；生成中可以点停止，停止后保留已经生成的内容。
-- 工作台 AI 问答补上“问数据先查数据”：待重试、最近批次、跳过原因、当前 AI 通道等常见问题会自动读取真实记录再回答，不再反问“你想问哪个问题”或把旧批次当最新。
-- 待重试问题会直接报人数、名单和状态（失败待重试，下次会重试），并顺带给出已打招呼、已完成、卡片过滤的人数。
+- 读简历新增本机OCR兜底：macOS自带Vision免费离线识别，Windows装好PP-OCR也能用本机兜底；本机识别缺字段时才用云端OCR补位。
+- 设置页「读简历·OCR（本机免费优先）」顶部直接显示本机OCR是否就绪，并可选自动（本机优先）或关闭（只走云端）。
+- 本机OCR已就绪时，侧栏开工检查、新手向导和新手速通直接视为读简历可用，云端OCR密钥可以不填。
 
 #### 修复
-- 修复工作台 AI 回答念工具名、字段名、原始时间戳和“结论/依据如下”公文腔的问题；批次时间、人数汇总和候选人明细都改成中文可读说法。
-- 修复 AI 回答过程中关闭页面、点击停止或模型连接中断时，可能整段空白或把已生成内容弄丢的问题；中断时会保留已写出的部分并明确提示。
-- 修复工具调用标记在大小写或带空格时漏到回答正文里的问题。
+- 修复开工检查「做判断」在判据判断实际走WorkBuddy时仍固定显示智谱GLM的问题；WorkBuddy未登录时会显示实际回落的通道。
+- 修复AI生成岗位判据后的提示还写「已填到下面」的问题，改为指向当前上方的「筛选判据」页签。
 
 #### 调整
-- 工作台 AI 助手改为“坐在 HR 旁边的同事”口吻：先给结论和具体数字，少用套话；问“最近一批怎么样”直接按最新批次回答，不把旧批次堆一屏。
+- 左侧栏按使用顺序重排为日常、工具、配置三组；新手速通配完后收进左下角帮助入口，不再长期占主导航。
+- 「下一步」卡在当前页面已给出操作时不再显示无效按钮；「今天」卡已加载且为0时正常显示0。
+- 读简历说明不再把云端OCR密钥说成必须填写，改为本机免费优先、云端可选补位。
 
 #### 移除
 - 无。

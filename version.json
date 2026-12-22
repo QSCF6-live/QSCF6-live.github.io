@@ -1,6 +1,6 @@
 {
-  "version": "1.5.6",
-  "notes": "AI问答说人话 · 流式回答 · 待重试直接给名单",
+  "version": "1.5.7",
+  "notes": "本机OCR免费兜底 · 开工检查如实显示 · 侧栏按使用逻辑重排",
   "url": "https://qscf6-live.github.io/",
-  "releasedAt": "2026-12-21"
+  "releasedAt": "2026-12-22"
 }
