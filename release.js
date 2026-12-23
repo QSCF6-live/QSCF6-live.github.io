@@ -196,8 +196,28 @@ async function api(method, url, { json, raw, headers } = {}) {
     init.body = JSON.stringify(json);
   }
   if (raw !== undefined) init.body = raw;
-  const res = await fetch(url, init);
-  const text = await res.text();
+  // 网络抖动重试（fetch failed / 超时 / 5xx）；4xx 不重试
+  let res = null, text = '', lastErr = null;
+  for (let attempt = 1; attempt <= 4; attempt++) {
+    try {
+      const sig = raw !== undefined ? AbortSignal.timeout(15 * 60 * 1000) : AbortSignal.timeout(60 * 1000);
+      res = await fetch(url, Object.assign({}, init, { signal: sig }));
+      text = await res.text();
+      if (res.status >= 500 && attempt < 4) {
+        lastErr = new Error('HTTP ' + res.status);
+        console.log('  · 上传/请求临时失败（' + res.status + '），' + (attempt * 3) + 's 后重试…');
+        await sleep(attempt * 3000);
+        continue;
+      }
+      break;
+    } catch (e) {
+      lastErr = e;
+      if (attempt >= 4) break;
+      console.log('  · 网络失败（' + String((e && e.message) || e).slice(0, 80) + '），' + (attempt * 3) + 's 后重试…');
+      await sleep(attempt * 3000);
+    }
+  }
+  if (!res) throw new Error('GitHub API ' + method + ' 请求失败: ' + String((lastErr && lastErr.message) || lastErr).slice(0, 200));
   let data = null;
   try { data = text ? JSON.parse(text) : null; } catch (_) { data = text; }
   if (res.status >= 400) {
@@ -247,25 +267,53 @@ async function ensureRelease() {
 }
 
 async function uploadAsset(rel, file) {
-  const existing = await api('GET', 'https://api.github.com/repos/' + REPO + '/releases/' + rel.id + '/assets?per_page=100');
+  const buf = fs.readFileSync(file.path);
+  const listAssets = () => api('GET', 'https://api.github.com/repos/' + REPO + '/releases/' + rel.id + '/assets?per_page=100');
+  let existing = await listAssets();
   for (const a of existing || []) {
     if (a.name === file.name) {
+      if (a.size === buf.length) {
+        console.log('✓ 资产已在远端且大小一致，跳过上传：' + file.name + ' (' + formatSizeMB(buf.length) + ')');
+        return a;
+      }
       await api('DELETE', 'https://api.github.com/repos/' + REPO + '/releases/assets/' + a.id);
       console.log('  · 删除同名旧资产 ' + a.name);
     }
   }
-  const buf = fs.readFileSync(file.path);
   const url = 'https://uploads.github.com/repos/' + REPO + '/releases/' + rel.id + '/assets?name=' + encodeURIComponent(file.name);
-  const t0 = Date.now();
-  const asset = await api('POST', url, { raw: buf, headers: { 'Content-Type': 'application/octet-stream' } });
-  const secs = Math.round((Date.now() - t0) / 100) / 10;
-  console.log('✓ 上传 ' + file.name + ' (' + formatSizeMB(buf.length) + ', ' + secs + 's) → ' + asset.browser_download_url);
-  // 抽验：Range 0-1023 应返回 206/302（jsDelivr/GitHub 重定向由 fetch 跟随后应是 206 或 200）
-  const res = await fetch(asset.browser_download_url, { headers: { Range: 'bytes=0-1023' }, redirect: 'follow' });
-  if (!(res.status === 206 || res.status === 200 || res.status === 302)) {
-    fail('资产可下载性抽验失败: ' + file.name + ' HTTP ' + res.status);
+  let asset = null;
+  for (let attempt = 1; attempt <= 4 && !asset; attempt++) {
+    const t0 = Date.now();
+    try {
+      asset = await api('POST', url, { raw: buf, headers: { 'Content-Type': 'application/octet-stream' } });
+    } catch (e) {
+      // 上传响应丢了但服务端其实收下了：查一次资产列表，大小一致就算成功
+      try {
+        const now = await listAssets();
+        const hit = (now || []).find((a) => a.name === file.name && a.size === buf.length);
+        if (hit) { asset = hit; break; }
+      } catch (_) { /* ignore */ }
+      if (attempt >= 4) throw e;
+      console.log('  · 上传被中断（' + String((e && e.message) || e).slice(0, 80) + '），' + (attempt * 4) + 's 后重试…');
+      await sleep(attempt * 4000);
+    }
+    if (asset) {
+      const secs = Math.round((Date.now() - t0) / 100) / 10;
+      console.log('✓ 上传 ' + file.name + ' (' + formatSizeMB(buf.length) + ', ' + secs + 's) → ' + asset.browser_download_url);
+    }
   }
-  console.log('  · 抽验通过 HTTP ' + res.status + ' (' + res.headers.get('content-type') + ')');
+  if (!asset) fail('资产上传失败: ' + file.name);
+  // 抽验：Range 0-1023 应返回 206/302（重定向由 fetch 跟随后应是 206 或 200）
+  let ok = false, code = 0;
+  for (let i = 0; i < 3 && !ok; i++) {
+    try {
+      const res = await fetch(asset.browser_download_url, { headers: { Range: 'bytes=0-1023' }, redirect: 'follow', signal: AbortSignal.timeout(30000) });
+      code = res.status;
+      ok = (res.status === 206 || res.status === 200 || res.status === 302);
+    } catch (_) { await sleep(2000); }
+  }
+  if (!ok) fail('资产可下载性抽验失败: ' + file.name + ' HTTP ' + code);
+  console.log('  · 抽验通过 HTTP ' + code);
   return asset;
 }
 
@@ -424,13 +472,24 @@ function syncChangelog() {
       git(['-c', 'user.name=BOSS Release', '-c', 'user.email=release@local', 'commit', '-m',
         '发布 v' + VER + (SUFFIX ? ' · ' + SUFFIX : '') + '：更新说明与下载页']);
       console.log('✓ git commit: ' + GitCommitSummary(st.out));
-      let pushed = git(['push', 'origin', MAIN_BRANCH], { allowFail: true });
-      if (!pushed.ok) {
-        console.log('· 普通 push 失败，改用 token 认证重试…');
-        const basic = Buffer.from('x-access-token:' + TOKEN).toString('base64');
-        pushed = git(['-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic ' + basic, 'push', 'origin', MAIN_BRANCH]);
+      const basic = Buffer.from('x-access-token:' + TOKEN).toString('base64');
+      const proxy = process.env.BOSS_PROXY || 'http://127.0.0.1:7897';
+      const pushTries = [
+        ['直连', ['push', 'origin', MAIN_BRANCH]],
+        ['token 认证', ['-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic ' + basic, 'push', 'origin', MAIN_BRANCH]],
+        ['token + 本地代理', ['-c', 'http.proxy=' + proxy, '-c', 'http.https://github.com/.extraheader=AUTHORIZATION: basic ' + basic, 'push', 'origin', MAIN_BRANCH]],
+      ];
+      let pushedOk = false;
+      for (let i = 0; i < pushTries.length && !pushedOk; i++) {
+        const r = git(pushTries[i][1], { allowFail: true });
+        if (r.ok) {
+          pushedOk = true;
+          console.log('✓ 已推送 ' + MAIN_BRANCH + ' → ' + REPO + (i ? '（' + pushTries[i][0] + '）' : ''));
+        } else if (i < pushTries.length - 1) {
+          console.log('· ' + pushTries[i][0] + ' push 失败，换下一种方式重试…');
+        }
       }
-      console.log('✓ 已推送 ' + MAIN_BRANCH + ' → ' + REPO);
+      if (!pushedOk) fail('git push 失败（直连 / token / 代理均未成功，请检查网络后重跑）');
     }
   }
 
