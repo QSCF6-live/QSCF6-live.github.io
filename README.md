@@ -65,32 +65,32 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.0/BOSS.1.6.0-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.0/BOSS.1.6.0-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.0/BOSS.1.6.0-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.1/BOSS.1.6.1-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.1/BOSS.1.6.1-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.1/BOSS.1.6.1-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.6.0 命令面板 · 原文标黄 · 跟进提醒**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.6.1 动效优化 · 切换不重播**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 最近更新
 
 <!-- LATEST_RELEASE:START -->
-### v1.6.0 — 2026-12-24
+### v1.6.1 — 2026-12-24
 
 #### 新增
-- 全局命令面板：按 ⌘K 或 Ctrl+K 搜索页面、岗位和候选人；可直接跳转页面、开始筛选指定岗位、停止当前筛选、检查更新或打开官网。
-- 复盘弹层新增「简历原文」对照：读取本机保存的 OCR 原文，把判定引用的原句直接标黄，HR 不用来回翻 BOSS 页面核对。
-- 候选人跟进：复盘弹层可标记「待跟进 / 已联系 / 已约面 / 已发Offer / 已放弃」、下次跟进日和备注，只存本机；逐人明细显示跟进徽标；飞书日报新增「今日待跟进」和跟进中汇总。
-- 顶栏启动更新提醒：启动时静默检查官网最新版本，有新版本显示「新版本 vX · 去下载」，点击打开下载页。
+- 无
 
 #### 修复
-- 无
+- 修复点击当前已激活的导航或结果标签时页面/面板入场动效反复重播的问题：停留在当前页面再点不再重播，结果页只在切换标签时播放切换动效。
+- 修复工作台切换岗位时岗位药丸忽宽忽窄、整块布局跳动杂乱的问题：岗位药丸始终只显示岗位名，当前岗位摘要独立成固定高度的一行，切换时整块布局不位移。
+- 修复多个启用岗位时切换岗位缺少动效的问题：当前岗位摘要按切换方向横向滑出/滑入，单选圆点和选中态补上轻量过渡，岗位数量超过6个时切换器触发器同步滑入。
 
 #### 调整
-- 无
+- 页面切换改为按导航顺序横向滑入：前进从右侧进入，后退从左侧进入，并移除与页面切换叠加的二次内容块错峰入场。
+- 结果页标签切换继续使用标签滑块与面板横向切换；系统开启「减弱动态效果」时自动降为轻淡入并关闭滑块位移。
 
 #### 移除
-- 无
+- 移除不再使用的整页内容块二次错峰入场逻辑。
 
 ---
 <!-- LATEST_RELEASE:END -->

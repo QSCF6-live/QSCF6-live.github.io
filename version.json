@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "notes": "命令面板 · 原文标黄 · 跟进提醒",
+  "version": "1.6.1",
+  "notes": "动效优化 · 切换不重播",
   "url": "https://qscf6-live.github.io/",
   "releasedAt": "2026-12-24"
 }
