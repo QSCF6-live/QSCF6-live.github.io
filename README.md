@@ -65,25 +65,26 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.12/BOSS.1.5.12-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.12/BOSS.1.5.12-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.5.12/BOSS.1.5.12-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.0/BOSS.1.6.0-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.0/BOSS.1.6.0-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.0/BOSS.1.6.0-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.5.12 修复手动停止状态 · 精简启动确认**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.6.0 命令面板 · 原文标黄 · 跟进提醒**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 最近更新
 
 <!-- LATEST_RELEASE:START -->
-### v1.5.12 — 2026-12-24
+### v1.6.0 — 2026-12-24
 
 #### 新增
-- 无
+- 全局命令面板：按 ⌘K 或 Ctrl+K 搜索页面、岗位和候选人；可直接跳转页面、开始筛选指定岗位、停止当前筛选、检查更新或打开官网。
+- 复盘弹层新增「简历原文」对照：读取本机保存的 OCR 原文，把判定引用的原句直接标黄，HR 不用来回翻 BOSS 页面核对。
+- 候选人跟进：复盘弹层可标记「待跟进 / 已联系 / 已约面 / 已发Offer / 已放弃」、下次跟进日和备注，只存本机；逐人明细显示跟进徽标；飞书日报新增「今日待跟进」和跟进中汇总。
+- 顶栏启动更新提醒：启动时静默检查官网最新版本，有新版本显示「新版本 vX · 去下载」，点击打开下载页。
 
 #### 修复
-- 修复手动停止筛选后，工作台「过程流」里正在判断的候选人一直停在「进行中/待判定」的问题：停止时统一收口为「已中断」，正常结束或异常终止时收口为「未完成」；已经得出通过/淘汰结论的候选人不受影响，若真实结论随后到达会以真实结论为准。
-- 修复手动停止后工作台上遗留的确认卡片仍可点击的问题：本轮结束后按钮变为不可用。
-- 精简启动确认流程：去掉确认前提前出现的「已启动」提示和对话区里重复的整段规则确认卡，只保留一次弹窗确认；弹窗改成岗位、打招呼方式、本轮规模和今日额度摘要，确认通过后在对话区只留一条简洁的开始记录。
+- 无
 
 #### 调整
 - 无
