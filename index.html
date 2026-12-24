@@ -21,7 +21,7 @@
 <meta name="twitter:description" content="说清你要什么样的人，它先帮你看完简历、核对条件、写好招呼。">
 <meta name="twitter:image" content="https://qscf6-live.github.io/assets/social-card.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"装在你自己电脑上的招聘初筛助手：说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.6.1","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"BOSS智能筛选","applicationCategory":"BusinessApplication","operatingSystem":"macOS, Windows 10, Windows 11","description":"装在你自己电脑上的招聘初筛助手：说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。","url":"https://qscf6-live.github.io/","downloadUrl":"https://github.com/QSCF6-live/QSCF6-live.github.io/releases/tag/v1.6.3","offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"}}
 </script>
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 <style>
@@ -1149,6 +1149,16 @@ body.modal-open{overflow:hidden}
 .ui-canvas .u2-modes i.on{background:#fff;font-weight:600;color:#14161c;box-shadow:0 1px 2px rgba(16,24,40,.1)}
 .ui-canvas .u2-clear{font-size:11px;color:#4c505b;border:1px solid rgba(22,28,45,.1);border-radius:7px;padding:4px 10px;background:rgba(255,255,255,.6)}
 .ui-canvas .u2-thread{flex:1;min-height:0;padding:16px 16px 8px;display:flex;flex-direction:column;gap:14px;background:linear-gradient(180deg,#fbfcfd,#f7f8fa);overflow:hidden}
+.ui-canvas .u2-asst{flex:none;margin:0 0 1px;padding:9px 12px;border-radius:12px;background:linear-gradient(135deg,#edf6ff 0%,#eefbf6 100%);border:1px solid rgba(45,140,220,.2);box-shadow:0 1px 2px rgba(20,28,45,.03);color:#2c394a;font-size:11px;line-height:1.58}
+.ui-canvas .u2-asst-h{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:10.5px;color:#687386}
+.ui-canvas .u2-asst-h b{color:#1f5fc4;font-weight:650}
+.ui-canvas .u2-asst-h em{font-style:normal;color:#343d4d;font-weight:600}
+.ui-canvas .u2-asst-h i{margin-left:auto;font-style:normal;color:#9aa1ad}
+.ui-canvas .u2-asst p{margin:0}
+.ui-canvas .u2-asst p+p{margin-top:1px;color:#445063}
+.ui-canvas .u2-asst-f{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:10.5px}
+.ui-canvas .u2-asst-f b{color:#1f5fc4;font-weight:600}
+.ui-canvas .u2-asst-f i{font-style:normal;color:#9aa1ad}
 .ui-canvas .u2-msg{display:flex;align-items:flex-start;gap:9px}
 .ui-canvas .u2-msg.me{justify-content:flex-end}
 .ui-canvas .u2-mavatar{width:26px;height:26px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;background:#12b981;color:#fff}
@@ -1237,6 +1247,9 @@ body.modal-open{overflow:hidden}
 .ui-canvas .u2-tinput{display:inline-flex;align-items:center;justify-content:space-between;width:128px;height:32px;padding:0 11px;border:1px solid rgba(22,28,45,.14);border-radius:9px;background:#fff;font-size:12px;color:#14161c;font-variant-numeric:tabular-nums}
 .ui-canvas .u2-tinput i{font-style:normal;font-size:14px;color:#4c505b}
 .ui-canvas .u2-fhint{font-size:10px;color:#878c97;line-height:1.55;margin-top:5px}
+.ui-canvas .u2-platform{position:relative;display:inline-flex;gap:2px;padding:3px;margin:0 0 8px;border-radius:11px;background:#f1f4f8}
+.ui-canvas .u2-plat{position:relative;display:inline-flex;align-items:center;height:24px;padding:0 11px;border-radius:8px;font-size:11px;font-weight:600;color:#878c97}
+.ui-canvas .u2-plat.on{background:#fff;color:#14161c;box-shadow:0 1px 3px rgba(15,23,42,.12),0 0 0 1px rgba(15,23,42,.04)}
 .ui-canvas .u2-frow{display:flex;gap:8px}
 .ui-canvas .u2-winput{flex:1;height:32px;border:1px solid rgba(22,28,45,.14);border-radius:9px;background:#fff;display:flex;align-items:center;padding:0 11px;font-size:11px;color:#4c505b}
 .ui-canvas .u2-unbind{height:32px;padding:0 13px;border:1px solid rgba(22,28,45,.14);border-radius:9px;background:#fff;font-size:11.5px;color:#14161c;display:inline-flex;align-items:center;white-space:nowrap}
@@ -1277,9 +1290,9 @@ body.modal-open{overflow:hidden}
 <main id="main">
 <header class="hero">
   <div class="wrap hero-copy">
-    <span class="badge"><i></i>v1.6.1 · 动效优化 · 切换不重播</span>
+    <span class="badge"><i></i>v1.6.3 · 昨日小助手 · 群日报多平台</span>
     <h1>它先看一遍简历<br>你只看<em>值得看的</em></h1>
-    <p class="sub"><strong>装在你自己电脑上的招聘初筛助手。</strong>说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话。</p>
+    <p class="sub"><strong>装在你自己电脑上的招聘初筛助手。</strong>说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话，次日还会用一句小助手观察告诉你卡在哪。</p>
     <div class="cta-row">
       <a class="btn btn-p" id="btn-primary" href="#download">下载macOS版</a>
       <a class="btn btn-s" href="#demo">看真实界面</a>
@@ -1303,7 +1316,7 @@ body.modal-open{overflow:hidden}
         <aside class="hd-side" aria-hidden="true">
           <div class="hd-brand">
             <svg viewBox="0 0 64 64"><defs><linearGradient id="hdg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#hdg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            <div><b>智能筛选</b><small>v1.5.11 · 本机运行</small></div>
+            <div><b>智能筛选</b><small>v1.6.3 · 本机运行</small></div>
           </div>
           <div class="hd-today">
             <div class="hd-today-top"><span>今天</span><i>实时</i></div>
@@ -1604,8 +1617,8 @@ body.modal-open{overflow:hidden}
       </article>
       <article class="morecard">
         <span class="mi">03</span>
-        <h3>3天体验，本机直接领</h3>
-        <p>打开「授权」页点「免费领取3天体验」，不用注册、不绑手机号、不用联网；每台电脑限领一次，到期后再用正式授权码继续。</p>
+        <h3>昨日小助手：筛完给一句诊断</h3>
+        <p>前一天某个岗位大批被跳过时，它用一两句话指出主要卡在哪几条判据、有多少人其实“简历没写清”，还能一键跳到岗位条件复核。只提醒、不替你改条件，接上AI后文案更自然。</p>
       </article>
       <article class="morecard">
         <span class="mi">04</span>
@@ -1620,22 +1633,22 @@ body.modal-open{overflow:hidden}
       <article class="morecard">
         <span class="mi">06</span>
         <h3>对外JD能体检，结论有原文回验</h3>
-        <p>对外JD与内部筛选口径分开，自动体检合规、结构、空话和与判据是否一致，可让AI保守润色或按判据重写，确认后才应用；每条通过结论都做原文回验，复盘里直接在简历原文上把引用原句标黄，没有原文支撑的高分会单独提醒；候选人还能标跟进阶段、下次跟进日和备注，到点的跟进会出现在飞书日报里。</p>
+        <p>对外JD与内部筛选口径分开，自动体检合规、结构、空话和与判据是否一致，可让AI保守润色或按判据重写，确认后才应用；每条通过结论都做原文回验，复盘里直接在简历原文上把引用原句标黄，没有原文支撑的高分会单独提醒；候选人还能标跟进阶段、下次跟进日和备注，到点的跟进会出现在群日报里（支持飞书、企业微信、钉钉）。</p>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ===== 真实界面：v1.5.11 代码复刻三屏 ===== -->
+<!-- ===== 真实界面：v1.6.3 代码复刻三屏 ===== -->
 <section id="demo">
   <div class="wrap">
     <div class="sec-head rv"><h2>真实界面，点开看</h2><p>工作台、逐人明细、招聘日报。</p></div>
     <figure class="demo-shot rv">
-      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.5.11</span></div>
+      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.6.3</span></div>
       <div class="demo-tabs" role="tablist" aria-label="切换界面示意">
         <button class="demo-tab on" type="button" role="tab" id="demo-tab-0" aria-selected="true" aria-controls="demoStage" data-title="工作台" data-note="选岗位，点开始。"><span class="n">01</span>工作台</button>
         <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-selected="false" aria-controls="demoStage" data-title="看结果 · 逐人明细" data-note="每个人的结论和原文依据。"><span class="n">02</span>逐人明细</button>
-        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-selected="false" aria-controls="demoStage" data-title="招聘日报" data-note="每天定时发到飞书群。"><span class="n">03</span>招聘日报</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-selected="false" aria-controls="demoStage" data-title="招聘日报" data-note="每天定时发到飞书、企业微信或钉钉群。"><span class="n">03</span>招聘日报</button>
       </div>
       <div class="demo-stage" id="demoStage" role="tabpanel" aria-labelledby="demo-tab-0">
         <svg class="ui-sprite" aria-hidden="true" focusable="false"><defs>
@@ -1667,7 +1680,7 @@ body.modal-open{overflow:hidden}
 <aside class="u-side">
   <div class="u-brand">
     <span class="u-logo"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-logo"/></svg></span>
-    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.5.11 · 本机运行</div></div>
+    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.6.3 · 本机运行</div></div>
   </div>
   <div class="u2-navlab">招聘</div>
   <div class="u-nav"><div class="u-nav-i on"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>工作台</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-chart"/></svg>看结果</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-job"/></svg>岗位与条件</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-score"/></svg>简历评分</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-fact"/></svg>招聘核对</div></div>
@@ -1709,6 +1722,7 @@ body.modal-open{overflow:hidden}
     <div class="u2-panel">
       <div class="u2-phead"><span class="t"><b class="u2-mono">&gt;_</b> 筛选对话</span><span class="sub">随时间这批的结果、卡点或怎么改</span></div>
       <div class="u2-thread">
+        <div class="u2-asst"><div class="u2-asst-h"><b>✦ 小助手 · 昨日观察</b><em>海外社媒增长负责人</em><i>×</i></div><p>昨天筛了40人，跳过31人、9人打招呼；最常卡在「自然流增长缺可验证数据」（27人），其中8人简历没写清。</p><p>可以复核这条：是必须简历直接看到，还是能留到电话或面试确认；改不改由你决定。</p><div class="u2-asst-f"><b>去岗位条件看看 →</b><i>AI 整理</i></div></div>
         <div class="u2-msg me"><span class="u2-bub">这一批为什么只有23%通过？被跳过的人主要卡在哪？</span><span class="u2-mavatar">我</span></div>
         <div class="u2-msg"><span class="u2-mavatar ai">AI</span><div class="u2-bub"><b>先说结论：</b>今天52人里12人通过、40人跳过。卡点集中在「自然流增长缺可验证数据」和「只有投放买量经验」两项。<br><br>其中7人建议人工核实：简历写了账号增长结果，但没写清归因口径；可以直接点开逐人明细复盘。</div></div>
         <div class="u2-msg me"><span class="u2-bub">那把「TikTok/IG双平台」从硬门槛改成加分项，下一次会不会更好？</span><span class="u2-mavatar">我</span></div>
@@ -1740,7 +1754,7 @@ body.modal-open{overflow:hidden}
 <aside class="u-side">
   <div class="u-brand">
     <span class="u-logo"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-logo"/></svg></span>
-    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.5.11 · 本机运行</div></div>
+    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.6.3 · 本机运行</div></div>
   </div>
   <div class="u2-navlab">招聘</div>
   <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>工作台</div><div class="u-nav-i on"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-chart"/></svg>看结果</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-job"/></svg>岗位与条件</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-score"/></svg>简历评分</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-fact"/></svg>招聘核对</div></div>
@@ -1763,7 +1777,7 @@ body.modal-open{overflow:hidden}
 <div class="u-main u2-main-res">
   <div class="u2-res-top">
     <div class="u2-rtabs"><span>今日</span><span class="on">逐人明细</span><span>趋势</span><span>台账与导出</span><span>判断质量</span></div>
-    <span class="u2-topbtn">每天发到飞书 →</span>
+    <span class="u2-topbtn">每天发到群 →</span>
   </div>
   <div class="u2-ppl">
     <div class="u2-ppl-head">
@@ -1785,16 +1799,16 @@ body.modal-open{overflow:hidden}
 </div>
 </div>
     </div>
-<div class="demo-pane" id="demo-pane-2" role="img" aria-label="招聘日报界面复刻：每天09:00把前一天的筛选结果发到飞书群，绑好机器人后点一键部署机器人，程序没开着也按时发。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
+<div class="demo-pane" id="demo-pane-2" role="img" aria-label="招聘日报界面复刻：每天09:00把前一天的筛选结果发到飞书、企业微信或钉钉群，绑好机器人后点一键部署机器人，程序没开着也按时发。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
 <div class="u-top">
-  <div class="u-top-title"><b>招聘日报</b><span>每天把筛选结果发成一张飞书卡片</span></div>
+  <div class="u-top-title"><b>招聘日报</b><span>每天把筛选结果发到飞书、企业微信或钉钉群</span></div>
   <div class="u-top-r"><span class="u2-dots">···</span><span class="u-conn"><i></i>实时连接</span></div>
 </div>
 <div class="u-body">
 <aside class="u-side">
   <div class="u-brand">
     <span class="u-logo"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-logo"/></svg></span>
-    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.5.11 · 本机运行</div></div>
+    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.6.3 · 本机运行</div></div>
   </div>
   <div class="u2-navlab">招聘</div>
   <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>工作台</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-chart"/></svg>看结果</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-job"/></svg>岗位与条件</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-score"/></svg>简历评分</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-fact"/></svg>招聘核对</div></div>
@@ -1815,15 +1829,15 @@ body.modal-open{overflow:hidden}
   </div>
 </aside>
 <div class="u-main u2-main-dig">
-  <div class="u2-dig-intro">每天固定时间，把前一天的筛选结果（看了多少人、打了多少招呼、高分候选人）发成一张飞书卡片。绑好飞书群后点「一键部署机器人」，之后每天到点自动发，程序不用开着。</div>
+  <div class="u2-dig-intro">每天固定时间，把前一天的筛选结果（看了多少人、打了多少招呼、高分候选人）发到飞书、企业微信或钉钉群。选好平台、绑好群机器人后点「一键部署机器人」，之后每天到点自动发，程序不用开着。</div>
   <div class="u2-dig-status">
-    <div><div class="u2-dig-on"><i></i>已开启：每天09:00发一张</div><div class="u2-dig-sub">发送到：飞书群机器人·上次发送：12-22 09:00</div></div>
+    <div><div class="u2-dig-on"><i></i>已开启：每天09:00发到飞书</div><div class="u2-dig-sub">发送到：飞书群机器人 · 上次发送：12-22 09:00</div></div>
     <span class="u2-deploy-top">一键部署机器人</span>
   </div>
   <div class="u2-dig-card">
     <div class="u2-dig-h">日报设置</div>
-    <div class="u2-dig-sub2">两步：定个时间，绑一个飞书群。绑好点「一键部署机器人」，之后就不用管了。</div>
-    <div class="u2-check"><i></i>开启每日招聘卡片<span>每天09:00发前一天的日报</span></div>
+    <div class="u2-dig-sub2">两步：定个时间，选一个群。绑好点「一键部署机器人」，之后就不用管了。</div>
+    <div class="u2-check"><i></i>开启每日群日报<span>每天09:00发前一天的日报</span></div>
     <div class="u2-field">
       <div class="u2-fnum">1</div>
       <div class="u2-fbody">
@@ -1836,12 +1850,13 @@ body.modal-open{overflow:hidden}
       <div class="u2-fnum">2</div>
       <div class="u2-fbody">
         <div class="u2-flab">发到哪个飞书群？</div>
+        <div class="u2-platform"><span class="u2-plat on">飞书</span><span class="u2-plat">企业微信</span><span class="u2-plat">钉钉</span></div>
         <div class="u2-frow"><div class="u2-winput">已绑定，要换就粘贴新的地址</div><span class="u2-unbind">解绑</span></div>
-        <div class="u2-fhint">怎么拿到这个地址 ＋</div>
+        <div class="u2-fhint">怎么拿到飞书群机器人地址 ＋</div>
       </div>
     </div>
-    <div class="u2-deploybox"><b>一键部署机器人</b><p>自动验证飞书能不能收到、保存设置，并装好每天定时的系统任务（之后程序不用开着）。飞书群机器人的地址需要你先粘贴一次。</p></div>
-    <div class="u2-dbtns"><span class="u2-btn">只保存设置</span><span class="u2-btn">现在发一张测试卡片</span></div>
+    <div class="u2-deploybox"><b>一键部署机器人</b><p>自动验证群机器人能不能收到、保存设置，并装好每天定时的系统任务（之后程序不用开着）。群机器人的地址需要你先粘贴一次。</p></div>
+    <div class="u2-dbtns"><span class="u2-btn">只保存设置</span><span class="u2-btn">现在发一条测试日报</span></div>
     <div class="u2-dfoot">今天已经看了52人，打了12个招呼，打招呼的人平均85.8分。日报内容只读本机的筛选结果：昨天看了多少人、打了多少招呼、高分候选人前5名、近7天趋势。</div>
   </div>
 </div>
@@ -1898,7 +1913,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap">
     <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>本机领取3天体验 · macOS / Windows · 装好跟着引导走就行</p></div>
     <div class="dl">
-      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.6.1 · 动效优化 · 切换不重播</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
+      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.6.3 · 昨日小助手 · 群日报多平台</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
       <div id="dl-body"></div>
       <div class="tips">
         <div><b>账号风险</b>：平台不允许第三方工具自动操作，账号可能被限流或封禁，本工具不能保证安全。使用前请看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div>
@@ -1951,7 +1966,7 @@ body.modal-open{overflow:hidden}
   <div class="wrap foot-in">
     <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
     <div class="foot-links"><button class="link-btn" type="button" data-dialog="changelog-dialog">更新日志</button><button class="link-btn" type="button" data-dialog="privacy-dialog">隐私说明</button><a href="#notice">使用须知</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/newbie-guide.md">新手入门</a><a href="demo/">简历评分示例</a></div>
-    <span>© 2026 BOSS智能筛选 · v1.6.1</span>
+    <span>© 2026 BOSS智能筛选 · v1.6.3</span>
   </div>
   <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy连接或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="#notice" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
 </footer>
@@ -1959,6 +1974,8 @@ body.modal-open{overflow:hidden}
 <dialog class="info-dialog" id="changelog-dialog" aria-labelledby="changelog-title">
   <div class="dialog-head"><h2 id="changelog-title">更新日志</h2><button class="dialog-close" type="button" data-close aria-label="关闭更新日志">×</button></div>
   <div class="dialog-body">
+    <h3><span class="version">v1.6.3</span>昨日小助手 · 群日报多平台</h3>
+    <ul><li><strong>新增</strong>：新增「昨日筛选诊断」小助手：每天根据前一天的筛选结果，挑出跳过率偏高（如 20 人以上里 70% 被跳过）的岗位，指出主要卡在哪几条判据、有多少人其实“没写清”，并给出可自行复核的建议；接上 AI 后改写成更自然的一两句话，没接 AI 或调用失败时保留规则版。</li><li><strong>新增</strong>：小助手只作提醒，不替用户改条件：卡片可点「去岗位条件看看」直达对应岗位，也可点「×」当天不再提醒；同时出现在工作台筛选对话顶部、招聘日报页和群日报的「小助手观察」。</li><li><strong>新增</strong>：招聘日报支持发送到企业微信群（内部群消息推送机器人）和钉钉群（自定义机器人），与飞书并列可选；日报页新增「飞书 / 企业微信 / 钉钉」滑块切换，按平台显示获取步骤和输入框。</li><li><strong>新增</strong>：钉钉机器人支持加签密钥（SEC 开头，发送时自动签名）或自定义关键词（自动保证标题和正文包含该词）；企业微信日报按 Markdown 字节上限自动收敛，超长时省略部分明细并提示；各平台机器人绑定分开保存，切换平台不会丢，旧版仅配置飞书 Webhook 的配置自动兼容迁移。</li><li><strong>修复</strong>：修复招聘日报相关文案仍写死飞书的问题：导航、看结果入口、页面说明和部署提示统一改为多平台表述；测试与部署失败提示改为能直接处理的人话（如机器人不在群里、钉钉关键词不匹配、加签密钥不对）。</li><li><strong>调整</strong>：小助手文案只引用统计里真实存在的数字，不替用户做“放宽 / 降低门槛”的决定，也明确“没写清不等于不会”；每天只提醒仍然适用的岗位，忽略后次日自动恢复。</li><li><strong>调整</strong>：日报发送、测试、一键部署统一按所选平台校验并发送；定时任务与部署机制不变，切换平台不需要额外安装任务。</li><li><strong>移除</strong>：无。</li></ul>
     <h3><span class="version">v1.6.1</span>动效优化 · 切换不重播</h3>
     <ul><li><strong>修复</strong>：点击当前已激活的导航或结果标签时，页面和面板入场动效不再反复重播。</li><li><strong>修复</strong>：工作台切换岗位时岗位药丸不再忽宽忽窄、整块布局不再跳动；当前岗位摘要独立成固定高度的一行。</li><li><strong>修复</strong>：切换岗位补上横向滑动动效，单选圆点与选中态过渡更顺；启用岗位超过6个时切换器同步滑入。</li><li><strong>调整</strong>：页面切换按导航顺序横向滑入，前进从右侧进入、后退从左侧进入；开启「减弱动态效果」时自动降为轻淡入。</li></ul>
     <h3><span class="version">v1.6.0</span>命令面板 · 原文标黄 · 跟进提醒</h3>
@@ -2034,12 +2051,12 @@ body.modal-open{overflow:hidden}
 </dialog>
 
 <script>
-const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.1';
+const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.3';
 /* 夸克网盘备用下载：拿到分享链接后填在这里（例如 https://pan.quark.cn/s/xxxx），留空则官网不显示该入口 */
 const QUARK_URL='https://pan.quark.cn/s/bd54b9db93df';
 const FILES={
-  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.6.1-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版同时支持 Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.6.1-universal-mac.zip',t:'备选：.zip 压缩包',sz:'185 MB'}},
-  win:{label:'Windows',primary:{href:REL+'/BOSS.1.6.1-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
+  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.6.3-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版同时支持 Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.6.3-universal-mac.zip',t:'备选：.zip 压缩包',sz:'185 MB'}},
+  win:{label:'Windows',primary:{href:REL+'/BOSS.1.6.3-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
 };
 let os=/Windows/i.test(navigator.userAgent)?'win':'mac';
 function pick(o){if(o===os)return;os=o;const body=document.getElementById('dl-body');body.classList.add('sw');setTimeout(()=>{render();body.classList.remove('sw')},190);render()}
