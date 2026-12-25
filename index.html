@@ -67,12 +67,12 @@
   </div>
 
   <div class="hero-demo-wrap">
-    <div class="hero-demo rv" id="heroDemo" role="group" aria-label="BOSS智能筛选工作台模拟界面">
+    <div class="hero-demo hd-convo rv" id="heroDemo" role="group" aria-label="BOSS智能筛选工作台对话回放">
       <div class="hd-top">
         <span class="hd-dots" aria-hidden="true"><i></i><i></i><i></i></span>
         <span class="hd-title">BOSS智能筛选</span>
-        <span class="hd-sub">工作台 · 选岗位、点开始、边跑边问</span>
-        <span class="hd-tag">模拟界面</span>
+        <span class="hd-sub">工作台 · 对话回放</span>
+        <span class="hd-tag">模拟对话 · 自动播放</span>
       </div>
       <div class="hd-app">
         <aside class="hd-side" aria-hidden="true">
@@ -110,88 +110,209 @@
         <div class="hd-main">
           <div class="hd-main-head">
             <div>
-              <b>工作台 · 对话演示</b>
-              <span>直接说你要招什么人，或把岗位描述贴过来</span>
+              <b>工作台 · 对话回放</b>
+              <span>一句一句聊，把筛简历这件事干完</span>
             </div>
-            <span class="hd-live"><i></i>实时连接</span>
+            <span class="hd-live"><i></i>本机运行</span>
           </div>
 
-          <div class="hd-chat">
-            <div class="hd-msg user"><span>可以介绍一下自己吗？</span></div>
-            <div class="hd-msg ai">
-              <span class="hd-avatar" aria-hidden="true">B</span>
-              <div class="hd-bubble">
-                <p class="hd-intro"><b>我是BOSS智能筛选</b>，一个装在你电脑上的招聘初筛助手。你把要招的人说清楚，我会先看完简历、核对条件，再把值得聊的人留给你。</p>
-                <p class="hd-ask">我可以帮你：</p>
-                <ol class="hd-can">
-                  <li><b>说清岗位，就拆成判据</b><span>填岗位描述或上传JD，自动拆成可逐条修改的判断依据，保存前先由你确认。</span></li>
-                  <li><b>先核对，再让AI判断</b><span>工作年限、空档、学历由程序先算；BOSS在线简历和附件简历都能读。</span></li>
-                  <li><b>每条结论都有原话</b><span>为什么通过、为什么没通过，点开就是简历原句；拿不准的标成「待人工核实」。</span></li>
-                  <li><b>不白花招呼，不重复打扰</b><span>每日上限自动停，打过招呼的人不会发第二次；每批留下台账和复盘。</span></li>
-                  <li><b>AI通道你来定</b><span>WorkBuddy微信扫码登录（不用装客户端，登录态随时可删），失败自动回落智谱免费glm；付费通道不会默认加入。</span></li>
-                </ol>
-                <div class="hd-mini-result">
-                  <div class="hd-mini-head"><b>顺手跑了一小批</b><span>128份简历已看完</span></div>
-                  <div class="hd-mini-nums">
-                    <div class="ok"><b data-count="42">42</b><span>通过</span></div>
-                    <div class="warn"><b data-count="11">11</b><span>待人工核实</span></div>
-                    <div class="no"><b data-count="75">75</b><span>淘汰</span></div>
+          <div class="hd-tabsrow">
+            <div class="hd-tabs" role="tablist" aria-label="对话回放章节">
+              <span class="hd-tab-thumb" id="hdTabThumb" aria-hidden="true"></span>
+              <button class="hd-tab on" type="button" role="tab" id="hd-tab-0" aria-selected="true" aria-controls="hdChat" data-hd-tab="0"><i>01</i>认识它</button>
+              <button class="hd-tab" type="button" role="tab" id="hd-tab-1" aria-selected="false" aria-controls="hdChat" data-hd-tab="1" tabindex="-1"><i>02</i>筛一批</button>
+              <button class="hd-tab" type="button" role="tab" id="hd-tab-2" aria-selected="false" aria-controls="hdChat" data-hd-tab="2" tabindex="-1"><i>03</i>问依据</button>
+            </div>
+            <button class="hd-play" id="hdPlay" type="button">暂停</button>
+          </div>
+
+          <div class="hd-chat" id="hdChat" tabindex="0" aria-label="对话记录（可上下滚动）">
+            <div class="hd-date"><span>今天 09:24</span></div>
+            <div class="hd-empty" id="hdEmpty" aria-hidden="true">
+              <span class="hd-empty-ic"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-3.8 3v-3H7.5A2.5 2.5 0 0 1 5 12.5z"/><path d="M8.5 9.5h7M8.5 12h4"/></svg></span>
+              <b>正在回放一场真实对话</b>
+              <span>看HR怎么一句一句把筛选干完</span>
+            </div>
+
+            <div class="hd-turn" data-turn="0">
+              <div class="hd-msg user"><span>可以介绍一下你自己吗？</span></div>
+              <div class="hd-msg ai">
+                <span class="hd-avatar" aria-hidden="true">B</span>
+                <div class="hd-bubble">
+                  <p class="hd-intro"><b>我是BOSS智能筛选</b>，装在你电脑上的招聘初筛助手。你说清要招什么人，我读完简历，把值得聊的留给你。</p>
+                  <div class="hd-caprow">
+                    <div>
+                      <span class="hd-capic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h4"/></svg></span>
+                      <b>拆成判据</b><small>先给你确认</small>
+                    </div>
+                    <div>
+                      <span class="hd-capic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3 7.8 7.5 9.5 4.5-1.7 7.5-5 7.5-9.5V6z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></span>
+                      <b>逐份核对</b><small>数字程序先算</small>
+                    </div>
+                    <div>
+                      <span class="hd-capic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14v14H5z"/><path d="M8 9h8M8 13h5"/></svg></span>
+                      <b>结论带原话</b><small>点开就能看</small>
+                    </div>
                   </div>
-                  <div class="hd-evidence">
-                    <span class="hd-ev-tag">通过</span>
-                    <p>“2021.03–2024.08 · 大客户销售”</p>
-                    <em>简历原话</em>
+                  <p class="hd-footnote">数据与密钥只存本机 · 默认只用免费额度</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="hd-turn" data-turn="1">
+              <div class="hd-msg user"><span>帮我筛大客户销售，3年以上，本科，成都。</span></div>
+              <div class="hd-msg ai">
+                <span class="hd-avatar" aria-hidden="true">B</span>
+                <div class="hd-bubble">
+                  <p>先拆成4条判据，你确认后我再开筛。</p>
+                  <div class="hd-crit">
+                    <div class="hd-crit-head"><div><b>大客户销售</b><span>成都 · 4条判据</span></div><em>可逐条修改</em></div>
+                    <div class="hd-crit-list">
+                      <span><i>✓</i>3年以上经验</span>
+                      <span><i>✓</i>本科及以上</span>
+                      <span><i>✓</i>有大客户销售经验</span>
+                      <span><i>✓</i>现居成都</span>
+                    </div>
+                    <div class="hd-crit-foot">
+                      <span class="hd-crit-note">保存前先由你确认</span>
+                      <span class="hd-crit-btn" aria-hidden="true">确认并开筛</span>
+                      <span class="hd-crit-done" aria-hidden="true"><i>✓</i>已确认 · 正在筛128份</span>
+                    </div>
+                  </div>
+                  <div class="hd-batch">
+                    <div class="hd-batch-top"><b>128份简历看完了</b><span>用时2分14秒</span></div>
+                    <div class="hd-batch-nums">
+                      <div class="ok"><b data-hdnum="42">42</b><span>值得聊</span></div>
+                      <div class="warn"><b data-hdnum="11">11</b><span>待人工核实</span></div>
+                      <div class="no"><b data-hdnum="75">75</b><span>淘汰</span></div>
+                    </div>
+                    <div class="hd-batch-bar"><i class="ok"></i><i class="warn"></i><i class="no"></i></div>
+                    <div class="hd-batch-foot"><span>先看这位</span><b>张*</b><em>匹配86分</em><i aria-hidden="true">→</i></div>
                   </div>
                 </div>
               </div>
+            </div>
+
+            <div class="hd-turn" data-turn="2">
+              <div class="hd-msg user"><span>为什么推荐张*？</span></div>
+              <div class="hd-msg ai">
+                <span class="hd-avatar" aria-hidden="true">B</span>
+                <div class="hd-bubble">
+                  <p>4条判据全中，推荐先聊。</p>
+                  <div class="hd-evcard">
+                    <div class="hd-ev-head">
+                      <span class="hd-ev-avatar">张</span>
+                      <div><b>张*</b><small>大客户销售 · 现居成都</small></div>
+                      <span class="hd-ev-score"><b>86</b>分</span>
+                      <span class="hd-pill pass">通过</span>
+                    </div>
+                    <div class="hd-ev-checks">
+                      <span><em>3年以上</em><b>41个月</b><i>✓</i></span>
+                      <span><em>本科及以上</em><b>本科</b><i>✓</i></span>
+                      <span><em>大客户销售</em><b>命中</b><i>✓</i></span>
+                      <span><em>现居成都</em><b>成都</b><i>✓</i></span>
+                    </div>
+                    <div class="hd-ev-quote">
+                      <span class="hd-ev-tag">原话</span>
+                      <p>“<mark>2021.03–2024.08</mark> · 大客户销售”</p>
+                    </div>
+                    <div class="hd-ev-foot"><span><i>✓</i>招呼已写好</span><em>发不发，你点确认</em></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="hd-typing" id="hdTyping" hidden>
+              <span class="hd-avatar" aria-hidden="true">B</span>
+              <div class="hd-dotbox" aria-hidden="true"><i></i><i></i><i></i></div>
             </div>
           </div>
 
           <div class="hd-input" aria-hidden="true">
             <span class="hd-plus">＋</span>
-            <span class="hd-ph">直接问：这批为什么只有 3 人通过？ / 跳过的人卡在哪？</span>
+            <span class="hd-ph" id="hdPh">接着问：待核实的11人卡在哪？ / 王*为什么被淘汰？</span>
             <span class="hd-model">WorkBuddy连接</span>
-            <span class="hd-send">发送</span>
+            <span class="hd-send" id="hdSend">发送</span>
           </div>
-          <div class="hd-quick" aria-label="快捷指令示意">
-            <button type="button" data-toast="下载后打开「工作台」，直接问：这批通过率多少">这批通过率多少</button>
-            <button type="button" data-toast="下载后打开「工作台」，直接问：待重试的有几个">待重试的有几个</button>
-            <button type="button" data-toast="下载后打开「工作台」，直接说：看复盘">看复盘</button>
+          <div class="hd-quick" aria-label="点一句，切换对应对话">
+            <button type="button" data-hd-jump="0">可以介绍一下你自己吗</button>
+            <button type="button" data-hd-jump="1">帮我筛大客户销售</button>
+            <button type="button" data-hd-jump="2">为什么推荐张*</button>
           </div>
         </div>
 
         <aside class="hd-flow" aria-hidden="true">
-          <div class="hd-flow-head"><b>过程流</b><span class="hd-flow-tools"><span class="hd-mode"><i class="on">简洁</i><i>详细</i></span><span class="hd-clear">清空</span></span></div>
-          <div class="hd-pflow">
-            <div class="hd-psys start"><span>09:24:06</span><b>开始筛选：大客户销售（成都）</b></div>
-            <div class="hd-pcand">
-              <div class="hd-pcand-top"><b><i>01</i>张*</b><span class="hd-score">匹配度 86 分</span><span class="hd-pill pass">通过</span></div>
-              <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span>通过</span></div>
+          <div class="hd-flow-head"><b>过程流</b><span class="hd-flow-tag" id="hdFlowTag">待开始</span></div>
+          <div class="hd-flows" id="hdFlows">
+            <div class="hd-fpane on" data-flow="0">
+              <div class="hd-idle">
+                <span class="hd-idle-ic"><svg viewBox="0 0 24 24"><path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v6a2.5 2.5 0 0 1-2.5 2.5H11l-3.8 3v-3H7.5A2.5 2.5 0 0 1 5 12.5z"/><path d="M8.5 9.5h7M8.5 12h4"/></svg></span>
+                <b>它还没动手</b>
+                <span>先聊清你要招什么人</span>
+              </div>
+              <div class="hd-map">
+                <div><i>1</i><span><b>说清岗位</b><small>岗位描述 → 可改判据</small></span></div>
+                <div><i>2</i><span><b>逐份核对</b><small>年限、空档、学历程序先算</small></span></div>
+                <div><i>3</i><span><b>只看值得聊</b><small>每条结论都能点开原话</small></span></div>
+              </div>
+              <div class="hd-flow-foot"><b>本机运行</b><span>数据与密钥只存本机</span></div>
             </div>
-            <div class="hd-pcand">
-              <div class="hd-pcand-top"><b><i>02</i>李*</b><span class="hd-score">匹配度 74 分</span><span class="hd-pill pass">通过</span></div>
-              <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span>通过</span></div>
+
+            <div class="hd-fpane" data-flow="1">
+              <div class="hd-pflow">
+                <div class="hd-psys start"><span>09:24:06</span><b>开始筛：大客户销售（成都）</b></div>
+                <div class="hd-pcand">
+                  <div class="hd-pcand-top"><b><i>01</i>张*</b><span class="hd-score">匹配度 86 分</span><span class="hd-pill pass">通过</span></div>
+                  <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span>通过</span></div>
+                </div>
+                <div class="hd-pcand">
+                  <div class="hd-pcand-top"><b><i>02</i>李*</b><span class="hd-score">匹配度 74 分</span><span class="hd-pill pass">通过</span></div>
+                  <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span>通过</span></div>
+                </div>
+                <div class="hd-pcand">
+                  <div class="hd-pcand-top"><b><i>03</i>王*</b><span class="hd-score">匹配度 58 分</span><span class="hd-pill fail">淘汰</span></div>
+                  <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span class="fail">淘汰</span></div>
+                </div>
+                <div class="hd-psys end"><span>09:26:20</span><b>看完128份 · 耗时2分14秒</b></div>
+              </div>
+              <div class="hd-flow-card">
+                <div class="hd-flow-card-top"><span>本批结果</span><b>128</b></div>
+                <div class="hd-bar"><i style="width:33%"></i><i style="width:9%"></i><i style="width:58%"></i></div>
+                <div class="hd-legend">
+                  <span><i class="ok"></i>值得聊 42</span>
+                  <span><i class="warn"></i>待人工核实 11</span>
+                  <span><i class="no"></i>淘汰 75</span>
+                </div>
+              </div>
+              <div class="hd-flow-foot"><b>台账已记下</b><span>逐人明细复盘 · 下一步怎么改条件</span></div>
             </div>
-            <div class="hd-pcand">
-              <div class="hd-pcand-top"><b><i>03</i>王*</b><span class="hd-score">匹配度 58 分</span><span class="hd-pill fail">淘汰</span></div>
-              <div class="hd-psteps"><span>候选人</span><em>→</em><span>候选人解析</span><em>→</em><span class="fail">淘汰</span></div>
+
+            <div class="hd-fpane" data-flow="2">
+              <div class="hd-detail">
+                <div class="hd-detail-head">
+                  <span class="hd-ev-avatar">张</span>
+                  <div><b>张*</b><span>大客户销售 · 成都</span></div>
+                  <em>86分</em>
+                </div>
+                <div class="hd-detail-tags"><span class="hd-pill pass">通过</span><span>判据 4/4</span><span>已看原话</span></div>
+                <div class="hd-detail-checks">
+                  <div><span>3年以上</span><b>41个月</b><i>✓</i></div>
+                  <div><span>本科及以上</span><b>本科</b><i>✓</i></div>
+                  <div><span>大客户销售</span><b>命中</b><i>✓</i></div>
+                  <div><span>现居成都</span><b>成都</b><i>✓</i></div>
+                </div>
+                <div class="hd-detail-quote">
+                  <span>简历原话</span>
+                  <p>“<mark>2021.03–2024.08</mark> · 大客户销售”</p>
+                </div>
+              </div>
+              <div class="hd-flow-foot"><b>招呼已写好</b><span>发不发由你点确认，不会自动发出</span></div>
             </div>
-            <div class="hd-psys end"><span>09:26:20</span><b>本轮完成：已处理 128 人 · 打招呼 42 · 淘汰 75 · 耗时 2分14秒</b></div>
           </div>
-          <div class="hd-flow-card">
-            <div class="hd-flow-card-top"><span>本批结果</span><b data-count="128">128</b></div>
-            <div class="hd-bar"><i style="width:33%"></i><i style="width:9%"></i><i style="width:58%"></i></div>
-            <div class="hd-legend">
-              <span><i class="ok"></i>通过 42</span>
-              <span><i class="warn"></i>待人工核实 11</span>
-              <span><i class="no"></i>淘汰 75</span>
-            </div>
-          </div>
-          <div class="hd-flow-foot"><b>台账已记下</b><span>逐人明细复盘 · 下一步怎么改条件</span></div>
         </aside>
       </div>
     </div>
-    <p class="hd-caption">左边聊需求，右边看过程。</p>
+    <p class="hd-caption">左边聊一句，右边把过程和依据摆出来。</p>
   </div>
 </header>
 
