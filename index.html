@@ -1260,8 +1260,356 @@ body.modal-open{overflow:hidden}
 .ui-canvas .u2-btn{display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid rgba(22,28,45,.14);border-radius:9px;background:#fff;font-size:11.5px;color:#14161c;font-weight:500;white-space:nowrap}
 .ui-canvas .u2-dfoot{font-size:10px;color:#878c97;line-height:1.6;margin-top:10px}
 
+/* ===== v1.6.4 官网改版：用画面说话 ===== */
+#controls .wrap,#more .wrap,#notice .wrap,#download .wrap{max-width:1160px}
+
+/* ---------- controls：账算得清，疑点留得下 ---------- */
+.ctrl-bento{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}
+.ctrl-tile{grid-column:span 5;background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:12px 12px 16px;box-shadow:var(--sh-sm);overflow:hidden;transition:border-color .22s,box-shadow .22s,transform .22s}
+.ctrl-tile.span7{grid-column:span 7}
+.ctrl-tile:hover{border-color:var(--ac-line);box-shadow:var(--sh-md);transform:translateY(-2px)}
+.ct-visual{position:relative;min-height:240px;border-radius:15px;padding:18px;overflow:hidden;background:radial-gradient(420px 220px at 0% 0%,var(--ac-soft),transparent 70%),linear-gradient(180deg,var(--tipsbg),var(--panel));border:1px solid var(--line);display:flex;flex-direction:column}
+.ct-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:13px}
+.ct-title{font-size:13.5px;font-weight:700;color:var(--tx);letter-spacing:-.01em}
+.ct-pill{font-size:10px;color:var(--tx3);border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:2px 8px;white-space:nowrap}
+.ct-pill.warn{color:var(--warn);border-color:var(--warn-line);background:var(--warn-bg)}
+.ct-dot{width:6px;height:6px;border-radius:50%;background:#16a34a;flex:none;box-shadow:0 0 0 3px rgba(22,163,74,.14)}
+.ct-dot.blue{background:var(--ac);box-shadow:0 0 0 3px var(--ac-soft)}
+.ct-quota-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ct-qcard{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:13px 14px;box-shadow:0 8px 18px -16px rgba(16,24,40,.35)}
+.ct-qlabel{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--tx2)}
+.ct-qlabel b{font-size:23px;line-height:1;letter-spacing:-.02em;color:var(--tx);font-variant-numeric:tabular-nums}
+.ct-qlabel b span{font-size:11px;font-weight:500;color:var(--tx3)}
+.ct-bar{height:7px;border-radius:999px;background:var(--segtrack);margin:13px 0 9px;overflow:hidden}
+.ct-bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5b95f5,#2f6bf0);transform-origin:left}
+.ct-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:10px;color:var(--tx3)}
+.ct-ok{font-style:normal;color:var(--warn);font-weight:600;white-space:nowrap}
+.ct-micro{margin-top:auto;padding-top:11px;font-size:10.5px;color:var(--tx3);display:flex;align-items:center;gap:6px;line-height:1.5}
+.ct-micro b{color:var(--tx2);font-weight:650}
+.ct-ledger-table{border:1px solid var(--line);border-radius:12px;background:var(--panel);overflow:hidden}
+.ct-lrow{display:grid;grid-template-columns:1.45fr .7fr .6fr;gap:8px;align-items:center;padding:8px 11px;font-size:11px;color:var(--tx2);border-top:1px solid var(--line)}
+.ct-lrow.head{border-top:0;background:var(--tipsbg);font-size:9.5px;color:var(--tx3)}
+.ct-lrow span{display:flex;align-items:center;gap:6px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ct-lrow span i{width:6px;height:6px;border-radius:50%;background:var(--ac);flex:none}
+.ct-lrow b{text-align:right;font-weight:650;color:var(--tx);font-variant-numeric:tabular-nums}
+.ct-lrow.stop span i{background:#e9902f}
+.ct-lrow.stop b{color:var(--tx3);font-weight:500}
+.ct-ledger-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-top:auto;padding-top:13px}
+.ct-spark{height:34px;display:flex;align-items:flex-end;gap:4px}
+.ct-spark i{display:block;width:7px;border-radius:3px 3px 0 0;background:var(--ac-soft);border-top:3px solid var(--ac)}
+.ct-save{text-align:right;font-size:10px;line-height:1.5;color:var(--tx3)}
+.ct-save b{display:block;font-size:11.5px;color:var(--tx);font-weight:650}
+.ct-srow{display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:9px;padding:7px 9px;background:var(--panel);border:1px solid var(--line);border-radius:11px;margin-bottom:6px}
+.ct-sic{width:26px;height:26px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);font-size:12px;font-weight:700}
+.ct-srow b{display:block;font-size:11px;font-weight:600;color:var(--tx);line-height:1.35}
+.ct-srow div span{display:block;font-size:9.5px;color:var(--tx3);line-height:1.45;margin-top:1px}
+.ct-srow em{font-style:normal;font-size:9px;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:2px 6px;white-space:nowrap}
+.ct-extra{display:flex;flex-wrap:wrap;gap:5px;margin-top:1px}
+.ct-extra span{font-size:9.5px;color:var(--tx3);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+.ct-note{margin-top:auto;padding-top:9px;display:flex;align-items:center;gap:7px;font-size:10.5px;color:var(--tx3)}
+.ct-local-body{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;flex:1;padding:3px 4px 12px}
+.ct-device{position:relative;width:124px;max-width:100%;margin:0 auto;padding:10px 10px 25px;background:var(--panel);border:1.5px solid var(--line2);border-radius:11px;box-shadow:0 14px 24px -18px rgba(16,24,40,.4)}
+.ct-device::after{content:"";position:absolute;left:50%;bottom:8px;width:34px;height:4px;border-radius:4px;background:var(--line2);transform:translateX(-50%)}
+.ct-screen{height:66px;border-radius:6px;background:linear-gradient(160deg,var(--ac-soft),var(--tipsbg));padding:10px 9px;display:flex;flex-direction:column;gap:5px}
+.ct-screen span{height:4px;border-radius:999px;background:var(--ac-line);display:block}
+.ct-screen span:nth-child(1){width:55%}.ct-screen span:nth-child(2){width:86%}.ct-screen span:nth-child(3){width:70%}.ct-screen span:nth-child(4){width:42%}
+.ct-lock{position:absolute;right:7px;bottom:18px;width:24px;height:24px;border-radius:8px;background:var(--ac);display:flex;align-items:center;justify-content:center;border:2px solid var(--panel);color:#fff}
+.ct-lock svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ct-device b{position:absolute;left:11px;bottom:15px;font-size:9.5px;color:var(--tx2);font-weight:650}
+.ct-route{position:relative;width:105px;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.ct-route span{font-size:9px;color:var(--tx3);white-space:nowrap}
+.ct-route i{position:relative;display:block;width:100%;height:2px;background:repeating-linear-gradient(90deg,var(--ac-line) 0 5px,transparent 5px 9px)}
+.ct-route i::after{content:"";position:absolute;right:-1px;top:-3px;border-left:6px solid var(--ac);border-top:4px solid transparent;border-bottom:4px solid transparent}
+.ct-route em{position:absolute;left:50%;bottom:11px;width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 0 4px var(--ac-soft);transform:translateX(-50%)}
+.ct-ai{width:88px;height:88px;margin:0 auto;border-radius:22px;border:1px solid var(--ac-line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;box-shadow:0 10px 20px -16px rgba(47,107,240,.6)}
+.ct-ai b{font-size:20px;font-weight:800;color:var(--ac-deep);line-height:1}
+.ct-ai span{font-size:9.5px;color:var(--tx3)}
+.ct-chips{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.ct-chips span{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:6px 9px;border:1px solid var(--line);background:var(--panel);border-radius:9px;font-size:9.5px;color:var(--tx3);white-space:nowrap}
+.ct-chips b{color:var(--tx2);font-weight:650}
+.ct-cap{padding:13px 8px 0}
+.ct-cap h3{font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+.ct-cap p{margin-top:3px;font-size:12.5px;line-height:1.55;color:var(--tx2)}
+
+/* ---------- more：还有这些，用过就知道 ---------- */
+.moregrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.morecard{padding:9px 9px 15px;border-radius:19px;display:flex;flex-direction:column;transition:transform .22s,border-color .22s,box-shadow .22s}
+.morecard:hover{transform:translateY(-3px);border-color:var(--ac-line);box-shadow:var(--sh-md)}
+.morecard h3{margin:0 7px;font-size:15.5px;font-weight:650;letter-spacing:-.01em;line-height:1.4}
+.morecard p{margin:3px 7px 0;font-size:12px;line-height:1.55;color:var(--tx2)}
+.mv{position:relative;height:158px;margin-bottom:12px;border-radius:13px;background:radial-gradient(var(--line) .65px,transparent .65px) 0 0/9px 9px,linear-gradient(160deg,var(--tipsbg),var(--panel));border:1px solid var(--line);overflow:hidden;display:flex;align-items:center;justify-content:center;padding:13px;isolation:isolate}
+.mv .mi{position:absolute;left:10px;top:9px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:9.5px;font-weight:650;letter-spacing:.06em;color:var(--tx3);background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1px 5px;line-height:1.5;z-index:3}
+.mv-pill{position:absolute;right:10px;top:9px;z-index:3;font-size:9.5px;font-weight:650;padding:2px 7px;border-radius:999px;white-space:nowrap}
+.mv-pill.ok{color:#067647;background:rgba(7,163,92,.1);border:1px solid rgba(7,163,92,.28)}
+.mv-pill.blue{color:var(--ac-deep);background:var(--ac-soft);border:1px solid var(--ac-line);position:static}
+.mv-arrow{font-size:16px;color:var(--tx3);flex:none;line-height:1}
+.mv-jdflow{display:flex;align-items:center;gap:9px;width:100%;padding-top:17px}
+.mv-doc{position:relative;width:70px;height:92px;flex:none;border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:13px 9px 21px;display:flex;flex-direction:column;gap:5px;box-shadow:0 12px 22px -18px rgba(16,24,40,.4)}
+.mv-doc i{display:block;height:4px;border-radius:99px;background:var(--line)}
+.mv-doc i:nth-child(1){width:58%;background:var(--ac-line);height:5px}
+.mv-doc i:nth-child(3){width:76%}
+.mv-doc i:nth-child(4){width:44%}
+.mv-doc span{position:absolute;left:9px;bottom:7px;font-size:8.5px;font-weight:700;color:var(--ac-deep);background:var(--ac-soft);border-radius:4px;padding:0 4px;line-height:1.6}
+.mv-rules{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.mv-rule div{display:flex;align-items:baseline;justify-content:space-between;font-size:9.5px;margin-bottom:2px}
+.mv-rule b{font-weight:600;color:var(--tx2)}
+.mv-rule em{font-style:normal;font-weight:700;color:var(--ac-deep);font-variant-numeric:tabular-nums}
+.mv-rule i{display:block;height:5px;border-radius:999px;background:var(--segtrack);overflow:hidden}
+.mv-rule u{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#5b95f5,#2f6bf0);text-decoration:none}
+.mv-phone{position:relative;width:74px;height:110px;border-radius:16px;background:var(--panel);border:1.5px solid var(--line2);padding:13px 8px 8px;box-shadow:0 14px 24px -18px rgba(16,24,40,.42);flex:none;margin-right:22px;overflow:hidden}
+.mv-phone::before{content:"";position:absolute;left:50%;top:5px;width:18px;height:3px;border-radius:3px;background:var(--line2);transform:translateX(-50%)}
+.mv-qr{width:100%;height:100%;border-radius:7px;background:#fff;padding:5px;box-shadow:inset 0 0 0 1px rgba(15,18,30,.08)}
+.mv-qr svg{display:block;width:100%;height:100%;fill:#1b2437}
+.mv-scan{position:absolute;left:8px;right:8px;top:15px;height:2px;border-radius:2px;background:var(--ac);box-shadow:0 0 8px rgba(47,107,240,.75)}
+.mv-wxside{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.mv-conn{display:inline-flex;align-items:center;gap:5px;font-size:10.5px;font-weight:650;color:#067647;background:rgba(7,163,92,.08);border:1px solid rgba(7,163,92,.22);border-radius:999px;padding:2px 8px}
+.mv-conn i{width:6px;height:6px;border-radius:50%;background:#12a05f}
+.mv-mini{font-size:9px;color:var(--tx3);white-space:nowrap}
+.mv-asstcard{width:100%;max-width:230px;padding:10px 11px 9px;border-radius:12px;background:linear-gradient(135deg,var(--ac-soft),rgba(16,185,129,.07));border:1px solid var(--ac-line);box-shadow:0 10px 20px -16px rgba(47,107,240,.45)}
+.mv-ah{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9.5px;color:var(--tx3);margin-bottom:5px}
+.mv-ah b{color:var(--ac-deep);font-weight:700;white-space:nowrap}
+.mv-at{font-size:11px;font-weight:650;color:var(--tx);line-height:1.45}
+.mv-ac{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}
+.mv-ac span{font-size:8.5px;color:var(--warn);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+.mv-af{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:9px}
+.mv-af b{color:var(--ac-deep);font-weight:650}
+.mv-af i{font-style:normal;color:var(--tx3)}
+.mv-check{gap:8px}
+.mv-ccol{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 8px 7px;box-shadow:0 8px 16px -16px rgba(16,24,40,.35)}
+.mv-ctitle{display:block;font-size:8.5px;font-weight:700;color:var(--tx3);margin-bottom:5px;white-space:nowrap}
+.mv-ctitle.blue{color:var(--ac-deep)}
+.mv-crow{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--tx2);line-height:1.5;white-space:nowrap}
+.mv-crow+.mv-crow{margin-top:3px}
+.mv-crow i{width:13px;height:13px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:8px;font-weight:700;color:var(--ac-deep);background:var(--ac-soft);flex:none}
+.mv-ccol:last-child .mv-crow i{color:var(--warn);background:var(--warn-bg)}
+.mv-sched{gap:16px}
+.mv-clock{width:88px;height:88px;flex:none;border-radius:50%;background:var(--panel);border:4px solid var(--ac-soft);box-shadow:0 12px 24px -16px rgba(47,107,240,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative}
+.mv-clock::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--ac-line);border-top-color:transparent}
+.mv-clock b{font-size:17px;font-weight:750;letter-spacing:-.02em;color:var(--tx);line-height:1.1;font-variant-numeric:tabular-nums}
+.mv-clock span{font-size:9px;color:var(--tx3);margin-top:1px}
+.mv-schedside{display:flex;flex-direction:column;gap:9px;min-width:0}
+.mv-week{display:flex;gap:3px}
+.mv-week i{width:17px;height:17px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:8px;color:var(--tx3);background:var(--panel);border:1px solid var(--line)}
+.mv-week i.on{background:var(--ac);border-color:var(--ac);color:#fff;font-weight:650}
+.mv-toggle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:5px 7px;border-radius:9px;background:var(--panel);border:1px solid var(--line);font-size:9.5px;color:var(--tx2)}
+.mv-toggle b{font-size:8.5px;color:#067647;background:rgba(7,163,92,.1);border:1px solid rgba(7,163,92,.25);border-radius:999px;padding:1px 6px;font-weight:650}
+.mv-verify{flex-direction:column;gap:7px}
+.mv-resume{position:relative;width:190px;max-width:100%;border-radius:10px;background:var(--panel);border:1px solid var(--line);padding:9px 10px 10px;box-shadow:0 10px 20px -16px rgba(16,24,40,.35)}
+.mv-rh{display:block;font-size:8.5px;font-weight:650;color:var(--tx3);margin-bottom:5px}
+.mv-resume .l{display:block;height:3px;border-radius:99px;background:var(--line);margin:4px 0;width:84%}
+.mv-resume .l.short{width:58%}
+.mv-resume mark{display:block;font-size:9px;line-height:1.45;color:#5c4300;background:#fff0b8;border-radius:4px;padding:3px 5px;margin:5px 0 4px;font-weight:600}
+.mv-checkb{position:absolute;right:7px;top:6px;font-size:8px;font-weight:650;color:#067647;background:rgba(7,163,92,.1);border:1px solid rgba(7,163,92,.25);border-radius:999px;padding:1px 5px}
+.mv-vtags{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}
+.mv-vtags span{font-size:8.5px;color:var(--tx3);background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:1px 6px;white-space:nowrap}
+
+/* ---------- notice：用之前，请先看这里 ---------- */
+.nv-shell{border:1px solid var(--warn-line);border-radius:24px;background:linear-gradient(180deg,var(--warn-bg),var(--panel) 58%);padding:22px;overflow:hidden;box-shadow:var(--sh-sm)}
+.nv-top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;padding:2px 4px 18px}
+.nv-warn-ic{width:44px;height:44px;border-radius:14px;background:var(--warn);color:#fff;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800;box-shadow:0 10px 22px -12px rgba(164,83,10,.7)}
+.nv-top b{display:block;font-size:18px;font-weight:700;color:var(--tx);letter-spacing:-.01em;line-height:1.45}
+.nv-top p{margin-top:3px;font-size:13.5px;color:var(--tx2);line-height:1.6}
+.nv-status{display:flex;align-items:flex-start;gap:8px;font-size:11px;line-height:1.55;color:var(--tx3);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:9px 12px;max-width:225px}
+.nv-status i{width:7px;height:7px;border-radius:50%;background:#12a05f;flex:none;margin-top:4px;box-shadow:0 0 0 3px rgba(18,160,95,.14)}
+.nv-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nv-tile{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:13px 13px 14px;display:flex;flex-direction:column}
+.nv-art{position:relative;height:128px;margin-bottom:11px;border-radius:12px;background:radial-gradient(circle at 50% 45%,var(--ac-soft),transparent 68%),var(--tipsbg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.nv-tile h3{font-size:14.5px;font-weight:650;line-height:1.35}
+.nv-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.nv-chips span{font-size:10.5px;color:var(--tx2);background:var(--tipsbg);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.nv-phone{position:relative;z-index:2;width:58px;height:94px;border-radius:14px;background:var(--panel);border:1.5px solid var(--line2);box-shadow:0 12px 20px -16px rgba(16,24,40,.42);padding:14px 8px 8px;display:flex;flex-direction:column;gap:5px}
+.nv-phone::before{content:"";position:absolute;left:50%;top:6px;width:18px;height:3px;border-radius:3px;background:var(--line2);transform:translateX(-50%)}
+.nv-alert{width:21px;height:21px;border-radius:50%;background:#e5484d;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;margin:0 auto 1px}
+.nv-line{height:4px;border-radius:999px;background:var(--line);display:block}
+.nv-line.red{width:72%;background:rgba(229,72,77,.38)}
+.nv-line.short{width:56%}
+.nv-pings{position:absolute;left:50%;top:50%;width:62px;height:62px;transform:translate(-50%,-50%);pointer-events:none;z-index:1}
+.nv-pings i{position:absolute;inset:0;border-radius:50%;border:1px solid rgba(229,72,77,.4);opacity:0}
+.nv-guard .nv-art{flex-direction:row;gap:14px;padding:0 18px}
+.nv-shield{width:62px;height:68px;flex:none;border-radius:18px 18px 24px 24px;background:var(--ac);display:flex;align-items:center;justify-content:center;color:#fff;position:relative;box-shadow:0 12px 24px -14px rgba(47,107,240,.75)}
+.nv-shield::before{content:"";position:absolute;inset:-6px;border-radius:22px 22px 28px 28px;border:1px solid var(--ac-line)}
+.nv-shield svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nv-sliders{flex:1;display:flex;flex-direction:column;gap:7px;min-width:0}
+.nv-sliders span{position:relative;display:flex;align-items:center;height:22px;border-radius:7px;background:var(--panel);border:1px solid var(--line);font-size:9.5px;color:var(--tx2);padding:0 7px;overflow:hidden;white-space:nowrap}
+.nv-sliders span i{position:absolute;left:0;top:0;bottom:0;background:var(--ac-soft)}
+.nv-sliders b{position:relative;font-weight:600}
+.nv-sliders span.stop{background:#e5484d;border-color:#e5484d;color:#fff;justify-content:center}
+.nv-limit .nv-art{flex-direction:column;gap:6px}
+.nv-open{width:68px;height:55px;border-radius:15px;border:1.5px dashed var(--warn-line);background:var(--panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--warn);font-size:8.5px;font-weight:650}
+.nv-open svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nv-not{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--tx2);background:var(--panel);border:1px solid var(--warn-line);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.nv-not i{width:13px;height:13px;border-radius:50%;background:rgba(229,72,77,.12);color:#e5484d;display:inline-flex;align-items:center;justify-content:center;font-style:normal;font-size:9px;font-weight:700}
+.nv-bottom{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:13px;padding:11px 14px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+.nv-bottom>b{font-size:12px;font-weight:650;color:var(--tx);white-space:nowrap;display:flex;align-items:center;gap:7px}
+.nv-bottom>b::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--warn)}
+.nv-tips{display:flex;flex-wrap:wrap;gap:7px;flex:1}
+.nv-tips span{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:var(--tx2);border:1px solid var(--line);background:var(--tipsbg);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.nv-tips i{font-style:normal;width:16px;height:16px;border-radius:50%;background:var(--warn-bg);color:var(--warn);border:1px solid var(--warn-line);font-size:8.5px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+
+/* ---------- download：下载区 ---------- */
+#download .sec-head{margin-bottom:28px}
+.dl2{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:16px;align-items:stretch;max-width:1080px;margin:0 auto}
+.dl-pick{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:21px 21px 18px;box-shadow:var(--sh-md);display:flex;flex-direction:column}
+.dl-os{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:13px}
+.dl-ver{font-size:10.5px;color:var(--tx3);line-height:1.5}
+.dl-pick h3{font-size:24px;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin-bottom:11px}
+.dl-main{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#3d7bf3,#1f56d6);border-radius:16px;padding:15px 15px;color:#fff;box-shadow:0 16px 30px -18px rgba(47,107,240,.9);transition:transform .18s,box-shadow .18s,filter .18s}
+.dl-main:hover{transform:translateY(-2px);filter:brightness(1.04);box-shadow:0 20px 34px -18px rgba(47,107,240,.95)}
+.dl-main .dl-arrow{width:42px;height:42px;flex:none;border-radius:13px;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;border:1px solid rgba(255,255,255,.28)}
+.dl-main .dl-mtext{min-width:0}
+.dl-main .t{font-size:16.5px;font-weight:650;line-height:1.3}
+.dl-main .d{font-size:11px;opacity:.84;margin-top:2px;line-height:1.45}
+.dl-main .sz{margin-left:auto;flex:none;font-size:11px;font-weight:600;background:rgba(255,255,255,.18);padding:5px 8px;border-radius:8px;white-space:nowrap}
+.dl-links{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}
+.dl-links>:only-child{grid-column:1/-1}
+.dl-alt,.dl-quark{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding:9px 11px;border:1px solid var(--line);border-radius:10px;font-size:11px;line-height:1.4;background:var(--panel);color:var(--tx2);min-width:0;transition:border-color .18s,color .18s,background .18s}
+.dl-alt:hover,.dl-quark:hover{border-color:var(--ac-line);color:var(--ac-deep);background:var(--ac-soft)}
+.dl-quark{border-style:dashed}
+.dl-alt span,.dl-quark span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dl-quark .q-tag{font-size:9px;color:var(--tx3);flex:none}
+.dl-badges{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.dl-badges span{display:inline-flex;align-items:center;gap:5px;font-size:10px;color:var(--tx3);background:var(--tipsbg);border:1px solid var(--line);border-radius:999px;padding:3px 8px;white-space:nowrap}
+.dl-badges span::before{content:"";width:4px;height:4px;border-radius:50%;background:var(--ac)}
+.dl-info{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-content:stretch}
+.dl-icard{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px 12px 11px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sh-sm);transition:border-color .2s,transform .2s}
+.dl-icard:hover{border-color:var(--ac-line);transform:translateY(-2px)}
+.dl-iic{width:30px;height:30px;border-radius:9px;background:var(--ac-soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ac-deep);font-size:14px;font-weight:700;line-height:1}
+.dl-icard b{display:block;font-size:12.5px;font-weight:650;color:var(--tx);line-height:1.35}
+.dl-icard p{font-size:10.5px;line-height:1.55;color:var(--tx3);margin-top:3px}
+.dl-riskbar{grid-column:1/-1;display:flex;align-items:center;gap:9px;padding:10px 13px;border:1px solid var(--warn-line);background:var(--warn-bg);border-radius:12px;font-size:11px;line-height:1.55;color:var(--tx2)}
+.dl-risk-ic{width:18px;height:18px;border-radius:6px;background:var(--warn);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;flex:none}
+.dl-riskbar a{margin-left:auto;color:var(--warn);font-weight:650;white-space:nowrap;flex:none}
+.ocr-extra{margin-top:9px;border:1px solid var(--line);border-radius:12px;padding:10px 11px;background:var(--tipsbg);scroll-margin-top:86px}
+.ocr-row{display:flex;align-items:center;gap:9px}
+.ocr-ic{width:30px;height:30px;border-radius:9px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ac-deep);flex:none;font-size:13px}
+.ocr-row>div{min-width:0;flex:1}
+.ocr-extra b{display:block;font-size:11.5px;font-weight:650;color:var(--tx);line-height:1.35}
+.ocr-extra .sz{font-size:10px;color:var(--tx3);font-weight:500;margin-left:5px}
+.ocr-extra p{margin:2px 0 0;font-size:10px;line-height:1.5;color:var(--tx3)}
+.ocr-dl{margin-left:auto;flex:none;width:auto;padding:6px 11px;font-size:10.5px;border-radius:8px;border:1px solid var(--ac-line);background:var(--panel);color:var(--ac-deep);font-weight:600;white-space:nowrap}
+.ocr-dl:hover{background:var(--ac-soft)}
+.ocr-more{margin-top:7px;font-size:10px;color:var(--tx3);line-height:1.55}
+.ocr-more summary{cursor:pointer;color:var(--tx2);font-weight:600;list-style:none}
+.ocr-more summary::-webkit-details-marker{display:none}
+.ocr-more summary::before{content:"＋ ";}
+.ocr-more[open] summary::before{content:"－ ";}
+.ocr-more p{margin-top:4px;font-size:10px}
+#download .pair{max-width:1080px;margin:14px auto 0;padding:13px 17px;gap:12px;border-radius:17px;justify-content:flex-start}
+.pair-ic{width:38px;height:38px;border-radius:11px;background:var(--ac-soft);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--ac-deep);font-size:16px;font-weight:700;flex:none}
+#download .pair b{font-size:13.5px;margin-bottom:2px}
+#download .pair p{font-size:11px;color:var(--tx3);line-height:1.5;max-width:none}
+#download .pair .btn{margin-left:auto;flex:none}
+
+/* ---------- 新卡片进入动效 ---------- */
+@keyframes ctGrow{from{transform:scaleX(0)}}
+@keyframes ctRise{from{opacity:0;transform:translateY(8px)}}
+@keyframes ctPop{from{opacity:0;transform:scale(.85)}}
+@keyframes ctPkt{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes nvPing{0%{transform:scale(.65);opacity:.65}100%{transform:scale(1.25);opacity:0}}
+@keyframes mvScan{0%,100%{transform:translateY(0);opacity:.5}50%{transform:translateY(78px);opacity:1}}
+.ctrl-bento.in .ct-bar i{animation:ctGrow .9s cubic-bezier(.22,.61,.36,1) .15s both}
+.ctrl-bento.in .ct-qcard,.ctrl-bento.in .ct-srow,.ctrl-bento.in .ct-lrow{animation:ctRise .5s cubic-bezier(.22,.61,.36,1) var(--d,0ms) both}
+.ctrl-bento.in .ct-chips span,.ctrl-bento.in .ct-extra span{animation:ctPop .42s cubic-bezier(.22,.61,.36,1) .16s both}
+.ctrl-bento.in .ct-route em{animation:ctPkt 2.2s ease-in-out 1.2s infinite}
+.ctrl-bento.in .ct-ai{animation:ctPop .55s cubic-bezier(.22,.61,.36,1) .18s both}
+.moregrid.in .mv-rule u{animation:ctGrow .8s cubic-bezier(.22,.61,.36,1) var(--d,80ms) both;transform-origin:left}
+.moregrid.in .mv-asstcard,.moregrid.in .mv-resume{animation:ctRise .55s cubic-bezier(.22,.61,.36,1) .08s both}
+.moregrid.in .mv-check .mv-ccol{animation:ctRise .5s cubic-bezier(.22,.61,.36,1) both}
+.moregrid.in .mv-check .mv-ccol:first-of-type{animation-delay:.06s}
+.moregrid.in .mv-check .mv-ccol:last-of-type{animation-delay:.18s}
+.moregrid.in .mv-clock{animation:ctPop .55s cubic-bezier(.22,.61,.36,1) .06s both}
+.moregrid.in .mv-scan{animation:mvScan 2.6s ease-in-out .3s infinite}
+.nv-shell.in .nv-phone{animation:ctRise .55s cubic-bezier(.22,.61,.36,1) .06s both}
+.nv-shell.in .nv-shield{animation:ctPop .55s cubic-bezier(.22,.61,.36,1) .12s both}
+.nv-shell.in .nv-open{animation:ctPop .5s cubic-bezier(.22,.61,.36,1) .18s both}
+.nv-shell.in .nv-pings i{animation:nvPing 2.8s ease-out infinite}
+.nv-shell.in .nv-pings i:nth-child(2){animation-delay:.9s}
+.nv-shell.in .nv-pings i:nth-child(3){animation-delay:1.8s}
+.nv-shell.in .nv-sliders span{animation:ctRise .45s cubic-bezier(.22,.61,.36,1) both}
+.nv-shell.in .nv-sliders span:nth-child(1){animation-delay:.14s}
+.nv-shell.in .nv-sliders span:nth-child(2){animation-delay:.22s}
+.nv-shell.in .nv-sliders span:nth-child(3){animation-delay:.3s}
+.dl2.in .dl-main{animation:ctRise .55s cubic-bezier(.22,.61,.36,1) .06s both}
+.dl2.in .dl-links,.dl2.in .ocr-extra{animation:ctRise .5s cubic-bezier(.22,.61,.36,1) .14s both}
+.dl2.in .dl-icard{animation:ctRise .5s cubic-bezier(.22,.61,.36,1) both}
+.dl2.in .dl-icard:nth-child(2){animation-delay:.07s}
+.dl2.in .dl-icard:nth-child(3){animation-delay:.14s}
+.dl2.in .dl-icard:nth-child(4){animation-delay:.21s}
+
+@media (prefers-color-scheme:dark){
+  .ct-qcard,.ct-lrow,.ct-srow,.ct-chips span,.ct-extra span,.ct-device,.ct-ai,.mv-doc,.mv-ccol,.mv-clock,.mv-resume,.mv-vtags span,.mv-ah,.mv-week i,.mv-toggle,.nv-status,.nv-open,.nv-not,.nv-bottom,.dl-icard,.dl-alt,.dl-quark,.dl-badges span,.ocr-ic,.ocr-dl{background:#161a21}
+  .ct-visual,.mv,.nv-art{background:radial-gradient(420px 220px at 0% 0%,rgba(79,140,240,.12),transparent 70%),linear-gradient(180deg,#12151b,#161a21)}
+  .mv{background:radial-gradient(rgba(255,255,255,.07) .65px,transparent .65px) 0 0/9px 9px,linear-gradient(160deg,#12151b,#161a21)}
+  .mv-resume mark{background:#4a3d12;color:#ffe8a3}
+  .mv-qr{background:#f5f7fb}
+  .dl-main{box-shadow:0 16px 30px -18px rgba(0,0,0,.8)}
+  .nv-warn-ic,.dl-risk-ic{background:#b45309;color:#fff}
+}
+@media (max-width:900px){
+  .ctrl-bento{grid-template-columns:1fr 1fr}
+  .ctrl-tile,.ctrl-tile.span7{grid-column:span 1}
+  .moregrid{grid-template-columns:1fr 1fr}
+  .nv-grid{grid-template-columns:1fr}
+  .nv-top{grid-template-columns:40px minmax(0,1fr)}
+  .nv-status{grid-column:1/-1;max-width:none}
+  .dl2{grid-template-columns:1fr}
+  .dl-riskbar{grid-column:auto}
+}
+@media (max-width:620px){
+  .ctrl-bento,.moregrid{grid-template-columns:1fr}
+  .ct-visual{min-height:0;padding:15px}
+  .ct-quota-grid{grid-template-columns:1fr 1fr;gap:8px}
+  .ct-qcard{padding:11px 11px}
+  .ct-qlabel{flex-direction:column;align-items:flex-start;gap:4px}
+  .ct-qlabel b{font-size:21px}
+  .ct-foot{flex-direction:column;align-items:flex-start;gap:2px}
+  .ct-mic{font-size:10px}
+  .ct-local-body{gap:4px}
+  .ct-device{width:96px;padding:8px 8px 22px}
+  .ct-screen{height:52px;padding:8px 7px}
+  .ct-route{width:56px}
+  .ct-ai{width:70px;height:70px;border-radius:17px}
+  .ct-ai b{font-size:17px}
+  .ct-chips{grid-template-columns:1fr 1fr}
+  .ct-chips span{padding:5px 7px;font-size:9px}
+  .nv-shell{padding:16px 13px 14px}
+  .nv-top{gap:10px;padding-bottom:14px}
+  .nv-top b{font-size:16px}
+  .nv-top p{font-size:12.5px}
+  .nv-art{height:112px}
+  .nv-bottom{padding:10px 11px;flex-direction:column;align-items:stretch;gap:8px}
+  .nv-bottom>b{white-space:normal}
+  .nv-tips{gap:6px}
+  .nv-tips span{font-size:10.5px}
+  .dl-pick{padding:17px 15px 15px}
+  .dl-os{gap:8px}
+  .dl-pick h3{font-size:21px;margin-bottom:9px}
+  .dl-main{padding:13px 12px;gap:10px}
+  .dl-main .t{font-size:15px}
+  .dl-main .d{font-size:10px}
+  .dl-main .dl-arrow{width:36px;height:36px;font-size:17px}
+  .dl-links{grid-template-columns:1fr}
+  .dl-info{grid-template-columns:1fr 1fr}
+  .dl-icard{padding:11px}
+  .ocr-dl{width:auto}
+  .dl-riskbar{flex-wrap:wrap;gap:7px}
+  .dl-riskbar a{margin-left:0}
+  #download .pair{flex-wrap:wrap}
+  #download .pair .btn{margin-left:0}
+  .mv{height:150px}
+}
+@media (max-width:420px){
+  .dl-info{grid-template-columns:1fr}
+  .dl-main .sz{display:none}
+  .ct-chips{grid-template-columns:1fr}
+  .ct-route{width:40px}
+  .ct-route span{display:none}
+}
+
+
 </style>
-<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}
+</style></noscript>
 </head>
 <body>
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -1468,134 +1816,74 @@ body.modal-open{overflow:hidden}
 
 <section id="controls">
   <div class="wrap">
-    <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>权益不白花、每批有复盘、疑点标给你、数据不出本机。</p></div>
-    <div class="frow four rv">
-      <article class="fcard">
-        <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="看下今日用量" data-busy="读取中…">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">安全运行中</span></span></div>
-            <div class="win-body">
-              <div class="win-rail">
-                <span class="rail-logo">B</span>
-                <span class="rail-item on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                <span class="rail-avatar">L</span>
-              </div>
-              <div class="win-main">
-                <div class="win-heading"><span>今日用量</span><span class="win-chip">本机统计</span></div>
-                <div class="quota-stack">
-                  <div class="quota-item">
-                    <div class="quota-label"><span>今日查看简历</span><b><i data-countto="12">12</i><span> 人</span></b></div>
-                    <div class="quota-track"><i style="width:40%"></i></div>
-                    <div class="quota-note"><span>今日实际处理</span><span>用完即停</span></div>
-                  </div>
-                  <div class="quota-item">
-                    <div class="quota-label"><span>今日打招呼</span><b><i data-countto="26">26</i><span>/60</span></b></div>
-                    <div class="quota-track"><i style="width:43%"></i></div>
-                    <div class="quota-note"><span>每日上限60 · 剩余34次</span><span>到上限即停</span></div>
-                  </div>
-                </div>
-                <div class="win-callout"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg><span>上限守住，不硬跑</span></div>
-                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
-              </div>
+    <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>每一笔用量、每一批结果、每个疑点，都看得见。</p></div>
+    <div class="ctrl-bento rv">
+      <article class="ctrl-tile span7">
+        <div class="ct-visual ct-quota">
+          <div class="ct-head"><span class="ct-title">今日用量</span><span class="ct-pill">12月24日 · 本机统计</span></div>
+          <div class="ct-quota-grid">
+            <div class="ct-qcard" style="--d:40ms">
+              <div class="ct-qlabel"><span>今日查看简历</span><b>12<span>/30</span></b></div>
+              <div class="ct-bar"><i style="width:40%"></i></div>
+              <div class="ct-foot"><span>今日实际处理</span><em class="ct-ok">用完即停</em></div>
+            </div>
+            <div class="ct-qcard" style="--d:140ms">
+              <div class="ct-qlabel"><span>今日打招呼</span><b>26<span>/60</span></b></div>
+              <div class="ct-bar"><i style="width:43%"></i></div>
+              <div class="ct-foot"><span>剩余34次</span><em class="ct-ok">到上限自动停</em></div>
             </div>
           </div>
+          <div class="ct-micro"><i class="ct-dot"></i>查看简历、打招呼、AI调用都记在本机 · <b>用完即停</b></div>
         </div>
-        <div class="fcopy"><h3>权益不白花</h3><p>今日查看简历、今日打招呼和AI调用都记在本机用量里；招呼到上限自动停，查看权益用完会收尾，已判定的结果照常保留。</p></div>
+        <div class="ct-cap"><h3>权益不白花</h3><p>用量看在眼里，到上限自动停。</p></div>
       </article>
-      <article class="fcard">
-        <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="看看运行台账" data-busy="汇总中…">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">台账已更新</span></span></div>
-            <div class="win-body">
-              <div class="win-rail">
-                <span class="rail-logo">B</span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
-                <span class="rail-item on"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                <span class="rail-avatar">L</span>
-              </div>
-              <div class="win-main">
-                <div class="win-heading"><span>运行台账</span><span class="win-chip">近7天</span></div>
-                <div class="mini-stats">
-                  <div class="mini-stat"><b data-countto="8">8</b><span>次运行</span></div>
-                  <div class="mini-stat"><b data-countto="1323">1323</b><span>累计判定</span></div>
-                  <div class="mini-stat"><b data-countto="99">99</b><span>累计招呼</span></div>
-                </div>
-                <div class="ledger-table">
-                  <div class="ledger-head"><span>岗位</span><span>判定</span><span>招呼</span></div>
-                  <div class="ledger-row"><span class="job"><i></i>GEO运营</span><span>412</span><b>56</b></div>
-                  <div class="ledger-row"><span class="job"><i></i>前端工程师</span><span>286</span><b>4</b></div>
-                  <div class="ledger-row stop"><span class="job"><i></i>中断</span><span class="muted">手动停止</span><b class="muted">45</b></div>
-                </div>
-                <div class="ledger-bottom">
-                  <div class="spark-bars"><i style="height:38%"></i><i style="height:62%;transition-delay:.04s"></i><i style="height:48%;transition-delay:.08s"></i><i style="height:82%;transition-delay:.12s"></i><i style="height:58%;transition-delay:.16s"></i><i style="height:100%;transition-delay:.2s"></i><i style="height:72%;transition-delay:.24s"></i></div>
-                  <div class="ledger-summary"><b>8个批次已保存</b>中断也保留已判部分</div>
-                </div>
-                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
-              </div>
-            </div>
+      <article class="ctrl-tile span5">
+        <div class="ct-visual ct-ledger">
+          <div class="ct-head"><span class="ct-title">运行台账</span><span class="ct-pill">近7天</span></div>
+          <div class="ct-ledger-table">
+            <div class="ct-lrow head"><span>岗位</span><span>判定</span><span>招呼</span></div>
+            <div class="ct-lrow" style="--d:60ms"><span><i></i>GEO运营</span><span>412</span><b>56</b></div>
+            <div class="ct-lrow" style="--d:120ms"><span><i></i>前端工程师</span><span>286</span><b>4</b></div>
+            <div class="ct-lrow stop" style="--d:180ms"><span><i></i>中断</span><span>手动停止</span><b>45</b></div>
+          </div>
+          <div class="ct-ledger-foot">
+            <div class="ct-spark"><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:72%"></i></div>
+            <div class="ct-save"><b>8个批次已保存</b><span>中断也留档 · 可导出CSV</span></div>
           </div>
         </div>
-        <div class="fcopy"><h3>每批都有账复盘</h3><p>每一次运行都留台账：岗位、判定数、招呼数、耗时与中断原因都记下；明细能回看逐人结论与依据，还能导出CSV。</p></div>
+        <div class="ct-cap"><h3>每批都有账</h3><p>每批留着，复盘能回看。</p></div>
       </article>
-      <article class="fcard">
-        <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="看看这3个人的信号" data-busy="核对中…">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">本机核对中</span></span></div>
-            <div class="win-body">
-              <div class="win-rail">
-                <span class="rail-logo">B</span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
-                <span class="rail-item on"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="6"/><path d="M15 15l5 5"/></svg></span>
-                <span class="rail-avatar">L</span>
-              </div>
-              <div class="win-main">
-                <div class="win-heading"><span>信号质量</span><span class="win-chip">3条待核实</span></div>
-                <div class="signal-list">
-                  <div class="signal-item"><span class="signal-avatar">A</span><div><div class="signal-name">在职时间重叠</div><div class="signal-evidence">两段经历重叠2个月</div></div><span class="signal-pill">待核实</span></div>
-                  <div class="signal-item"><span class="signal-avatar">B</span><div><div class="signal-name">同质化（疑似模板）</div><div class="signal-evidence">自我评价与同批高度相似</div></div><span class="signal-pill">待核实</span></div>
-                  <div class="signal-item"><span class="signal-avatar">C</span><div><div class="signal-name">投递意图不符</div><div class="signal-evidence">期望岗位：内容运营</div></div><span class="signal-pill">待核实</span></div>
-                </div>
-                <div class="win-note"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16v.1"/></svg><span>只提示，不自动淘汰</span></div>
-                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
-              </div>
-            </div>
-          </div>
+      <article class="ctrl-tile span5">
+        <div class="ct-visual ct-signal">
+          <div class="ct-head"><span class="ct-title">信号质量</span><span class="ct-pill warn">3条待核实</span></div>
+          <div class="ct-srow" style="--d:40ms"><span class="ct-sic">!</span><div><b>在职时间重叠</b><span>两段经历重叠2个月</span></div><em>待核实</em></div>
+          <div class="ct-srow" style="--d:110ms"><span class="ct-sic">≈</span><div><b>同质化（疑似模板）</b><span>自我评价与同批高度相似</span></div><em>待核实</em></div>
+          <div class="ct-srow" style="--d:180ms"><span class="ct-sic">?</span><div><b>投递意图不符</b><span>期望岗位：内容运营</span></div><em>待核实</em></div>
+          <div class="ct-extra"><span>时间线冲突</span><span>同质化</span><span>技能错位</span><span>意图不符</span><span>站外引流</span></div>
+          <div class="ct-note"><i class="ct-dot blue"></i>只提示，不自动淘汰</div>
         </div>
-        <div class="fcopy"><h3>疑点先标给你</h3><p>信号质量页标出时间线冲突、同质化、技能与经历不对应、投递意图不符和站外引流，并附原文依据；只提示，不自动淘汰。</p></div>
+        <div class="ct-cap"><h3>疑点先标给你</h3><p>拿不准的，不替你下结论。</p></div>
       </article>
-      <article class="fcard">
-        <div class="fdemo fwin" aria-hidden="true">
-          <div class="appwin" data-type="用AI帮我看这份简历" data-busy="发送中…">
-            <div class="win-top"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title">BOSS智能筛选</span><span class="win-state"><i></i><span class="st-txt">本机模式</span></span></div>
-            <div class="win-body">
-              <div class="win-rail">
-                <span class="rail-logo">B</span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M4 19V5M4 19h16M8 15l3-4 3 2 5-7"/></svg></span>
-                <span class="rail-item"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M9 12l2 2 4-4"/></svg></span>
-                <span class="rail-avatar">L</span>
-              </div>
-              <div class="win-main">
-                <div class="win-heading"><span>数据与隐私</span><span class="win-chip">最小化发送</span></div>
-                <div class="privacy-stage">
-                  <div class="device"><div class="device-screen"><span class="screen-line"></span><span class="screen-line"></span><span class="screen-line"></span><span class="screen-line"></span></div><span class="lock-badge"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span></div>
-                  <span class="route-label">按需发送</span><span class="privacy-route"><i class="pkt"></i></span><span class="ai-node">AI</span>
-                </div>
-                <div class="privacy-list">
-                  <div class="privacy-row"><i>✓</i><span>简历原文件</span><b>不出本机</b></div>
-                  <div class="privacy-row"><i>✓</i><span>API密钥</span><b>只存本机</b></div>
-                  <div class="privacy-row"><i>✓</i><span>云端账号</span><b>0个</b></div>
-                </div>
-                <div class="win-composer"><span class="comp-ic">AI</span><span class="comp-text"><span class="comp-typed"></span><span class="comp-caret"></span></span><span class="comp-send"><svg viewBox="0 0 24 24"><path d="M5 12l7-7M7 5h5v5"/></svg><span class="click-ring"></span><span class="cursor"><svg viewBox="0 0 16 16"><path d="M2.6 1.6l1.1 11.3 2.9-2.6 2 4.4 1.8-.8-2-4.3 3.8.3z" fill="#fff" stroke="#16181d" stroke-width="1.1" stroke-linejoin="round"/></svg></span></span></div>
-              </div>
+      <article class="ctrl-tile span7">
+        <div class="ct-visual ct-local">
+          <div class="ct-head"><span class="ct-title">数据与隐私</span><span class="ct-pill">最小化发送</span></div>
+          <div class="ct-local-body">
+            <div class="ct-device">
+              <div class="ct-screen"><span></span><span></span><span></span><span></span></div>
+              <div class="ct-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+              <b>本机</b>
             </div>
+            <div class="ct-route"><span>只发本次所需</span><i></i><em></em></div>
+            <div class="ct-ai"><b>AI</b><span>判断摘要</span></div>
+          </div>
+          <div class="ct-chips">
+            <span>简历原文件<b>不出本机</b></span>
+            <span>API密钥<b>只存本机</b></span>
+            <span>云端账号<b>0个</b></span>
+            <span>扫码登录态<b>随时可删</b></span>
           </div>
         </div>
-        <div class="fcopy"><h3>数据留在本机</h3><p>程序跑在自己电脑上；WorkBuddy扫码登录态和API密钥只存本机、随时可删；调用AI时只发送当次需要的内容，官网不收简历和密钥。</p></div>
+        <div class="ct-cap"><h3>数据留在本机</h3><p>只把当次要判断的内容发出去。</p></div>
       </article>
     </div>
   </div>
@@ -1603,37 +1891,98 @@ body.modal-open{overflow:hidden}
 
 <section id="more">
   <div class="wrap">
-    <div class="sec-head rv"><h2>还有这些，用过就知道</h2><p>新版本里补上的能力，不用翻更新日志也能一眼看到。</p></div>
+    <div class="sec-head rv"><h2>还有这些，用过就知道</h2><p>新版本补上的能力，直接看图。</p></div>
     <div class="moregrid rv">
       <article class="morecard">
-        <span class="mi">01</span>
-        <h3>岗位描述拆成判据，改前还能先试跑</h3>
-        <p>贴一段岗位描述或上传JD，自动拆成带三档样例和权重的判断依据；想微调直接在「AI规则助手」里说，改动逐项预览再确认。保存前可拿历史简历试跑，先看一致率、误杀和误放，不影响正在用的判据。</p>
+        <div class="mv mv-jd">
+          <span class="mi">01</span>
+          <span class="mv-pill ok">试跑一致率 92%</span>
+          <div class="mv-jdflow">
+            <div class="mv-doc"><i></i><i></i><i></i><i></i><span>JD</span></div>
+            <span class="mv-arrow">→</span>
+            <div class="mv-rules">
+              <div class="mv-rule" style="--d:60ms"><div><b>硬门槛</b><em>30</em></div><i><u style="width:76%"></u></i></div>
+              <div class="mv-rule" style="--d:140ms"><div><b>加分项</b><em>12</em></div><i><u style="width:48%"></u></i></div>
+              <div class="mv-rule" style="--d:220ms"><div><b>参考项</b><em>5</em></div><i><u style="width:26%"></u></i></div>
+            </div>
+          </div>
+        </div>
+        <h3>岗位描述拆成判据</h3>
+        <p>贴JD自动拆，保存前先拿历史简历试跑。</p>
       </article>
       <article class="morecard">
-        <span class="mi">02</span>
-        <h3>WorkBuddy微信扫码就能用</h3>
-        <p>不用先装WorkBuddy客户端：在程序里打开WorkBuddy页，用微信扫码登录即可。登录态只存在本机BOSS数据目录，随时可以点「删除本机保存的扫码登录」清掉。</p>
+        <div class="mv mv-wx">
+          <span class="mi">02</span>
+          <div class="mv-phone">
+            <div class="mv-qr"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/><rect x="9" y="0" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/><rect x="3" y="9" width="6" height="3"/><rect x="12" y="9" width="3" height="3"/><rect x="18" y="9" width="3" height="6"/><rect x="9" y="12" width="3" height="6"/><rect x="15" y="15" width="3" height="3"/><rect x="12" y="18" width="9" height="3"/></svg></div>
+            <span class="mv-scan"></span>
+          </div>
+          <div class="mv-wxside">
+            <span class="mv-pill blue">微信扫码</span>
+            <div class="mv-conn"><i></i>已连接</div>
+            <div class="mv-mini">登录态只存本机</div>
+          </div>
+        </div>
+        <h3>WorkBuddy微信扫码</h3>
+        <p>不用装客户端，扫码就能登录。</p>
       </article>
       <article class="morecard">
-        <span class="mi">03</span>
-        <h3>昨日小助手：筛完给一句诊断</h3>
-        <p>前一天某个岗位大批被跳过时，它用一两句话指出主要卡在哪几条判据、有多少人其实“简历没写清”，还能一键跳到岗位条件复核。只提醒、不替你改条件，接上AI后文案更自然。</p>
+        <div class="mv mv-asst">
+          <span class="mi">03</span>
+          <div class="mv-asstcard">
+            <div class="mv-ah"><b>✦ 小助手 · 昨日观察</b><span>×</span></div>
+            <div class="mv-at">昨天筛了76人，0人打招呼</div>
+            <div class="mv-ac"><span>卡C1 76人</span><span>22人没写清</span></div>
+            <div class="mv-af"><b>去岗位条件 →</b><i>改不改你定</i></div>
+          </div>
+        </div>
+        <h3>昨日小助手</h3>
+        <p>筛完给一句诊断，只提醒不替你改条件。</p>
       </article>
       <article class="morecard">
-        <span class="mi">04</span>
-        <h3>招聘核对：筛前对口径，筛后给清单</h3>
-        <p>筛前用岗位口径确认卡把关键标准定下来，确认的条目进入AI判定；筛后再给面试核实清单，面试结果可以回填，下一批判断更有依据。</p>
+        <div class="mv mv-check">
+          <span class="mi">04</span>
+          <div class="mv-ccol">
+            <span class="mv-ctitle">筛前 · 对口径</span>
+            <div class="mv-crow"><i>✓</i>硬门槛</div>
+            <div class="mv-crow"><i>✓</i>加分项</div>
+          </div>
+          <span class="mv-arrow">→</span>
+          <div class="mv-ccol">
+            <span class="mv-ctitle blue">筛后 · 核实清单</span>
+            <div class="mv-crow"><i>?</i>面试确认</div>
+            <div class="mv-crow"><i>↺</i>回填结果</div>
+          </div>
+        </div>
+        <h3>招聘核对</h3>
+        <p>筛前定口径，筛后给面试核实清单。</p>
       </article>
       <article class="morecard">
-        <span class="mi">05</span>
-        <h3>到点自动跑，错过会补跑</h3>
-        <p>可以设最多4个时间点、星期几、跑哪些岗位，以及错过多久内补跑。自动模式按当前页面的筛选条件和职位直接开始，不会弹VIP确认，也不会改你的设置。</p>
+        <div class="mv mv-sched">
+          <span class="mi">05</span>
+          <div class="mv-clock"><b>09:00</b><span>每天</span></div>
+          <div class="mv-schedside">
+            <div class="mv-week"><i class="on">一</i><i class="on">二</i><i class="on">三</i><i class="on">四</i><i class="on">五</i><i>六</i><i>日</i></div>
+            <div class="mv-toggle"><span>错过补跑</span><b>开</b></div>
+          </div>
+        </div>
+        <h3>到点自动跑</h3>
+        <p>设好时间自动开始，错过会补跑。</p>
       </article>
       <article class="morecard">
-        <span class="mi">06</span>
-        <h3>对外JD能体检，结论有原文回验</h3>
-        <p>对外JD与内部筛选口径分开，自动体检合规、结构、空话和与判据是否一致，可让AI保守润色或按判据重写，确认后才应用；每条通过结论都做原文回验，复盘里直接在简历原文上把引用原句标黄，没有原文支撑的高分会单独提醒；候选人还能标跟进阶段、下次跟进日和备注，到点的跟进会出现在群日报里（支持飞书、企业微信、钉钉）。</p>
+        <div class="mv mv-verify">
+          <span class="mi">06</span>
+          <div class="mv-resume">
+            <span class="mv-rh">简历原文</span>
+            <i class="l"></i><i class="l"></i>
+            <mark>负责TikTok账号从0到12万粉</mark>
+            <i class="l short"></i>
+            <span class="mv-checkb">✓ 原话回验</span>
+          </div>
+          <div class="mv-vtags"><span>JD体检</span><span>原文标黄</span><span>跟进进群日报</span></div>
+        </div>
+        <h3>JD体检 · 原文回验</h3>
+        <p>结论有原文支撑，跟进提醒进日报。</p>
       </article>
     </div>
   </div>
@@ -1884,49 +2233,93 @@ body.modal-open{overflow:hidden}
 
 <section id="notice">
   <div class="wrap">
-    <div class="sec-head rv"><h2>用之前，请先看这里</h2></div>
-    <div class="notice-wrap rv">
-      <div class="notice-lead">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4.2 2.6 20h18.8L12 4.2z"/><path d="M12 10v4.3M12 17.5v.1"/></svg>
-        <p><b>先说清楚</b>：BOSS直聘不允许用第三方工具自动操作，账号可能被限流或封号。这个工具只能降低风险，不能保证安全；能不能接受，由你决定。<br><span class="record-note"><i></i>截至目前，尚未收到封禁记录反馈；但不代表没有风险。</span></p>
+    <div class="sec-head rv"><h2>用之前，请先看这里</h2><p>先说清楚风险，再决定要不要用。</p></div>
+    <div class="nv-shell rv">
+      <div class="nv-top">
+        <div class="nv-warn-ic">!</div>
+        <div><b>BOSS直聘不允许第三方工具自动操作</b><p>账号可能被限流、冻结或封号；本工具只能降低风险，不能保证安全。</p></div>
+        <span class="nv-status"><i></i>截至目前：未收到封禁反馈<br>但不代表没有风险</span>
       </div>
-      <div class="notice-grid">
-        <article class="notice-card">
-          <h3><i>1</i>可能发生什么</h3>
-          <p>轻则功能受限、频繁验证；重则被冻结或封号，事后很难挽回。</p>
-        </article>
-        <article class="notice-card">
-          <h3><i>2</i>它怎么帮你避险</h3>
-          <p>随机等待、限制每天打招呼数量；遇到验证或异常，马上停下来。</p>
-        </article>
-        <article class="notice-card">
-          <h3><i>3</i>它保证不了什么</h3>
-          <p>它仍然是自动操作，不能让你变合规，也不能保证不被平台发现。</p>
-        </article>
+      <div class="nv-grid">
+        <div class="nv-tile nv-risk">
+          <div class="nv-art">
+            <div class="nv-pings"><i></i><i></i><i></i></div>
+            <div class="nv-phone"><span class="nv-alert">!</span><span class="nv-line red"></span><span class="nv-line"></span><span class="nv-line short"></span></div>
+          </div>
+          <h3>可能发生什么</h3>
+          <div class="nv-chips"><span>频繁验证</span><span>功能受限</span><span>冻结封号</span></div>
+        </div>
+        <div class="nv-tile nv-guard">
+          <div class="nv-art">
+            <div class="nv-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+            <div class="nv-sliders">
+              <span><i style="width:64%"></i><b>随机间隔</b></span>
+              <span><i style="width:42%"></i><b>每日限额</b></span>
+              <span class="stop"><b>遇验证即停</b></span>
+            </div>
+          </div>
+          <h3>它怎么帮你避险</h3>
+          <div class="nv-chips"><span>随机等待</span><span>限制招呼</span><span>异常即停</span></div>
+        </div>
+        <div class="nv-tile nv-limit">
+          <div class="nv-art">
+            <div class="nv-open"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M4 4l16 16"/></svg><span>仍是自动操作</span></div>
+            <div class="nv-not"><i>×</i>不能保证合规</div>
+            <div class="nv-not"><i>×</i>不能保证不被发现</div>
+          </div>
+          <h3>它保证不了什么</h3>
+          <div class="nv-chips"><span>不能变合规</span><span>不能保证安全</span></div>
+        </div>
       </div>
-      <div class="notice-foot"><b>如果还是想用，建议把风险控制在自己手里：</b>先用小号试跑；每天少打一些招呼；看到验证码、异地登录提醒就立刻停手；能用平台自带功能，就优先用自带的。</div>
+      <div class="nv-bottom">
+        <b>把风险握在自己手里</b>
+        <div class="nv-tips">
+          <span><i>1</i>小号先试跑</span>
+          <span><i>2</i>每天少打招呼</span>
+          <span><i>3</i>见验证或异地登录立刻停</span>
+          <span><i>4</i>优先用平台自带功能</span>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section id="download">
   <div class="wrap">
-    <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>本机领取3天体验 · macOS / Windows · 装好跟着引导走就行</p></div>
-    <div class="dl">
-      <div class="dl-top"><div><h3 id="dl-title">macOS</h3><div class="dl-ver">v1.6.3 · 昨日小助手 · 群日报多平台</div></div><div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div></div>
-      <div id="dl-body"></div>
-      <div class="tips">
-        <div><b>账号风险</b>：平台不允许第三方工具自动操作，账号可能被限流或封禁，本工具不能保证安全。使用前请看「<a href="#notice" style="color:var(--warn);font-weight:600">使用须知</a>」。</div>
-        <div><b>首次打开</b>：macOS若提示「无法打开 / 已损坏」，请右键→打开，或到「系统设置→隐私与安全性」点「仍要打开」；Windows遇到提示点「更多信息→仍要运行」。</div>
-        <div><b>读简历 OCR</b>：把简历截图里的文字读出来，程序才能判断候选人经历合不合适。macOS自带Vision不用装；Windows想免费离线使用，<a href="#windows-ocr" onclick="return openWindowsOcr()" style="color:var(--ac);font-weight:600">下载离线 OCR 扩展包</a>；不装也可以填腾讯云/百度密钥走云端识别。</div>
-        <div><b>免费体验</b>：装好后进「授权」页点「免费领取3天体验」，免注册、免手机号、不用联网；每台电脑限领一次，3天内有效。默认AI通道为WorkBuddy连接→智谱免费glm，付费通道不会默认加入，需要时由你自己填写并启用。</div>
+    <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>macOS / Windows · 3天体验本机直接领</p></div>
+    <div class="dl2 rv">
+      <div class="dl-pick">
+        <div class="dl-os">
+          <div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div>
+          <div class="dl-ver">v1.6.3 · 昨日小助手 · 群日报多平台</div>
+        </div>
+        <h3 id="dl-title">macOS</h3>
+        <div id="dl-body"></div>
+        <div class="dl-badges"><span>本机运行</span><span>无需注册</span><span>3天体验</span><span>默认免费AI通道</span></div>
       </div>
+      <div class="dl-info">
+        <div class="dl-icard">
+          <span class="dl-iic">↗</span>
+          <div><b>首次打开</b><p>macOS右键→打开；Windows点「更多信息→仍要运行」。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">⌕</span>
+          <div><b>读简历OCR</b><p>macOS自带Vision；Windows可装离线扩展包，或填云端OCR密钥。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">✦</span>
+          <div><b>3天体验本机领</b><p>授权页点一下，免注册、免手机号、不用联网。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">∞</span>
+          <div><b>默认只用免费额度</b><p>WorkBuddy连接→智谱免费GLM；付费通道需你主动填写启用。</p></div>
+        </div>
+      </div>
+      <div class="dl-riskbar"><span class="dl-risk-ic">!</span><span>平台不允许第三方工具自动操作，账号可能被限流或封禁；本工具只能降低风险，不能保证安全。</span><a href="#notice">看使用须知 →</a></div>
     </div>
     <div class="pair rv">
-      <div>
-        <b>配套：招聘分析与面试工具包</b>
-        <p>帮你把“这个岗位到底要什么人”写清楚，导出后直接导入这里。</p>
-      </div>
+      <span class="pair-ic">⇄</span>
+      <div><b>配套：招聘分析与面试工具包</b><p>把这个岗位到底要什么人写清楚，导出后直接导入。</p></div>
       <a class="btn btn-s" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener">看看这个工具</a>
     </div>
   </div>
@@ -2055,8 +2448,8 @@ const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/
 /* 夸克网盘备用下载：拿到分享链接后填在这里（例如 https://pan.quark.cn/s/xxxx），留空则官网不显示该入口 */
 const QUARK_URL='https://pan.quark.cn/s/bd54b9db93df';
 const FILES={
-  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.6.3-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版同时支持 Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.6.3-universal-mac.zip',t:'备选：.zip 压缩包',sz:'185 MB'}},
-  win:{label:'Windows',primary:{href:REL+'/BOSS.1.6.3-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置 · 桌面自动创建快捷方式',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
+  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.6.3-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版支持Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.6.3-universal-mac.zip',t:'下载ZIP备用包',sz:'185 MB'}},
+  win:{label:'Windows',primary:{href:REL+'/BOSS.1.6.3-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
 };
 let os=/Windows/i.test(navigator.userAgent)?'win':'mac';
 function pick(o){if(o===os)return;os=o;const body=document.getElementById('dl-body');body.classList.add('sw');setTimeout(()=>{render();body.classList.remove('sw')},190);render()}
@@ -2067,9 +2460,11 @@ function render(){
   document.getElementById('seg-mac').setAttribute('aria-pressed',os==='mac'?'true':'false');document.getElementById('seg-win').setAttribute('aria-pressed',os==='win'?'true':'false');
   document.getElementById('dl-title').textContent=FILES[os].label;document.getElementById('btn-primary').textContent=(os==='mac'?'下载macOS版':'获取Windows版');
   const p=FILES[os],body=document.getElementById('dl-body');
-  const quark=QUARK_URL?`<a class="dl-quark" href="${esc(QUARK_URL)}" target="_blank" rel="noopener"><span><b>夸克网盘备用下载</b> · 国内网络打不开或下载慢时用，内有下载说明</span><span class="q-tag">备用</span></a>`:'';
-  const ocrPanel=os==='win'?`<div class="ocr-extra" id="windows-ocr"><div class="ocr-extra-head"><div><span class="ocr-kicker">Windows 按需安装</span><h4>离线 OCR 扩展包 <span class="sz">${esc(p.ocr.sz)}</span></h4></div><a class="ocr-dl" href="${esc(p.ocr.href)}" download>下载离线 OCR 扩展包</a></div><p><b>OCR 是做什么的：</b>把简历截图里的文字（年龄、学历、工作年限、经历）读出来，程序才能判断候选人合不合适。没有 OCR 就读不了简历，筛选第一步会卡住。</p><p><b>什么时候需要下载：</b>Windows 版默认不带本机 OCR 识别环境。想免费离线在本机读简历，就下载这个扩展包，双击安装、一路下一步即可；装完程序会自动识别，不用填路径、不用装 Python、也不需要管理员权限。不装也可以，在程序「设置 → OCR」里填腾讯云或百度 OCR 密钥（都有免费额度）走云端识别。macOS 不用下载，系统自带 Vision 免费离线可用。</p><p class="ocr-note">安装后如果程序正开着，切回程序会自动识别；重新打开也可以。不需要时可在 Windows「设置 → 应用」里卸载。</p></div>`:'';
-  body.innerHTML=`<a class="dl-main" href="${esc(p.primary.href)}" download><div><div class="t">${esc(p.primary.t)}</div><div class="d">${esc(p.primary.d)}</div></div><div class="sz">${esc(p.primary.sz)}</div></a>`+(p.alt?`<a class="dl-alt" href="${esc(p.alt.href)}" download><span>${esc(p.alt.t)}</span><span>${esc(p.alt.sz)}</span></a>`:'')+quark+ocrPanel;
+  const quark=QUARK_URL?`<a class="dl-quark" href="${esc(QUARK_URL)}" target="_blank" rel="noopener"><span>夸克网盘备用</span><span class="q-tag">备用</span></a>`:'';
+  const alt=p.alt?`<a class="dl-alt" href="${esc(p.alt.href)}" download><span>${esc(p.alt.t)}</span><span>${esc(p.alt.sz)}</span></a>`:'';
+  const links=(alt||quark)?`<div class="dl-links">${alt}${quark}</div>`:'';
+  const ocrPanel=os==='win'?`<div class="ocr-extra" id="windows-ocr"><div class="ocr-row"><span class="ocr-ic">⌕</span><div><b>离线OCR扩展包<span class="sz">${esc(p.ocr.sz)}</span></b><p>把简历截图里的字读出来，装完即用。</p></div><a class="ocr-dl" href="${esc(p.ocr.href)}" download>下载</a></div><details class="ocr-more"><summary>什么时候需要？</summary><p>Windows默认不带本机OCR；想免费离线用就装这个扩展包，不装也可在「设置→OCR」填腾讯云或百度密钥走云端识别。macOS不用下载，系统自带Vision。</p></details></div>`:'';
+  body.innerHTML=`<a class="dl-main" href="${esc(p.primary.href)}" download><span class="dl-arrow">↓</span><div class="dl-mtext"><div class="t">${esc(p.primary.t)}</div><div class="d">${esc(p.primary.d)}</div></div><div class="sz">${esc(p.primary.sz)}</div></a>`+links+ocrPanel;
   moveThumb();
 }
 function openWindowsOcr(){if(os!=='win'){os='win';render()}setTimeout(()=>{const el=document.getElementById('windows-ocr');if(el)el.scrollIntoView({behavior:'smooth',block:'center'})},40);return false}
