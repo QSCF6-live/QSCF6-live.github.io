@@ -18,6 +18,12 @@
     '改条件｜说人话改，确认后才生效',
     '看结果｜结论能回到简历原话'
   ];
+  scenes.forEach(function(sc,i){
+    var d=parseInt(sc.getAttribute('data-dur'),10);
+    if(d>0) DUR[i]=d;
+    var c=sc.getAttribute('data-cap');
+    if(c) CAPS[i]=c;
+  });
   var idx=0,timer=0,started=false,active=false;
 
   function place(){

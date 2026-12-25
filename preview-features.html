@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预览 · 功能 — BOSS智能筛选</title>
+<meta name="description" content="细功能演示：拆JD、到点自动跑与小助手、面试核实清单；以及用量、台账、疑点与数据隐私。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://qscf6-live.github.io/features.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOSS智能筛选">
+<meta property="og:title" content="功能 — BOSS智能筛选">
+<meta property="og:description" content="岗位判据、逐人明细、运行台账、数据隐私与三步上手。">
+<meta property="og:url" content="https://qscf6-live.github.io/features.html">
+<meta property="og:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/tour.css">
+<link rel="stylesheet" href="assets/feat-demo.css">
+</head>
+<body data-page="features" class="subpage">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</a>
+    <div class="nav-actions">
+      <div class="nav-r" id="nav-links">
+      <a href="index.html">首页</a>
+      <a href="demo.html">界面</a>
+      <a href="features.html" class="on" aria-current="page">功能</a>
+      <a href="download.html">下载</a>
+      <a href="notice.html">使用须知</a>
+      <a href="faq.html">常见问题</a>
+      </div>
+      <a class="nav-cta js-primary-dl" id="nav-cta" href="download.html">免费试用3天</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="page-head"><span class="eyebrow">功能</span><h1>先核对，再判断，每条结论都有原话</h1><p>从筛人标准、运行台账到隐私，把能看的都摊开。</p></div>
+<section id="demo" class="how how-tour feat-demo">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <span class="eyebrow">细功能演示</span>
+      <h2><span class="tf-h2a">说明不用读，</span><em class="tf-pill">看它用一遍</em></h2>
+      <p>从拆JD、到点自动跑，到面试前核实，三段连着看。</p>
+    </div>
+    <div class="tf rv" id="tf">
+      <div class="tf-top">
+        <span class="tf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tf-kicker">跟着张*跑一批</span>
+        <span class="tf-mock">界面示意</span>
+        <div class="tf-tabs" role="tablist" aria-label="功能演示章节">
+          <span class="tf-thumb" id="tfThumb" aria-hidden="true"></span>
+          <button class="tf-tab on" type="button" role="tab" id="tf-tab-0" aria-selected="true" aria-controls="tf-scene-0" data-go="0"><span class="n">01</span>拆JD</button>
+          <button class="tf-tab" type="button" role="tab" id="tf-tab-1" aria-selected="false" aria-controls="tf-scene-1" data-go="1" tabindex="-1"><span class="n">02</span>自动跑+小助手</button>
+          <button class="tf-tab" type="button" role="tab" id="tf-tab-2" aria-selected="false" aria-controls="tf-scene-2" data-go="2" tabindex="-1"><span class="n">03</span>核实清单</button>
+        </div>
+        <button class="tf-replay" id="tfReplay" type="button" title="从头再播一遍"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.4 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 3v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>重播</span></button>
+      </div>
+
+      <div class="tf-stage">
+        <div class="tf-track" id="tfTrack">
+
+          <article class="tf-scene on" id="tf-scene-0" role="tabpanel" aria-labelledby="tf-tab-0" data-sc="0" aria-hidden="true" data-dur="6200" data-cap="拆JD｜贴一段岗位描述，拆成能直接开筛的标准" style="--cd:.35s;--rk:1.45s">
+            <div class="jd-grid">
+              <div class="jd-doc">
+                <div class="jd-dhead"><span class="jd-ic">JD</span><b>岗位描述</b><em>门店督导，成都</em></div>
+                <div class="jd-text">
+                  <i class="l1"></i><i class="l2"></i>
+                  <p>负责门店日常运营与督导；<mark>大专及以上</mark>，<mark>3年以上零售经验</mark>，带过5人以上团队优先。</p>
+                  <i class="l3"></i><i class="l1"></i>
+                </div>
+                <div class="jd-actions">
+                  <span class="jd-btn" data-cursor><span class="o" style="--d:1.42s">拆成筛人标准</span><span class="n" style="--d:1.48s">已拆成4条 ✓</span></span>
+                  <span class="jd-manual">也可以自己写</span>
+                </div>
+              </div>
+              <div class="jd-out">
+                <div class="jd-ohead"><b>筛人标准</b><span class="jd-ver"><em class="o" style="--d:1.46s">等待拆解</em><em class="n" style="--d:1.54s">草案 · 待你确认</em></span></div>
+                <div class="jd-body">
+                  <div class="jd-empty o" style="--d:1.46s">
+                    <span class="jd-emptyic" aria-hidden="true">→</span>
+                    <b>贴一段岗位描述</b>
+                    <p>点左边，把它拆成硬门槛、加分项和参考项。</p>
+                  </div>
+                  <div class="jd-list">
+                    <div class="jd-row n" style="--d:1.64s"><em class="hard">硬门槛</em><b>大专及以上</b></div>
+                    <div class="jd-row n" style="--d:1.78s"><em class="hard">硬门槛</em><b>3年以上零售经验</b></div>
+                    <div class="jd-row n" style="--d:1.92s"><em class="plus">加分项</em><b>带过5人以上团队</b></div>
+                    <div class="jd-row n" style="--d:2.06s"><em class="ref">参考项</em><b>薪资15–25K</b></div>
+                  </div>
+                  <div class="jd-trial n" style="--d:2.44s">
+                    <span class="jd-trialic" aria-hidden="true">✓</span>
+                    <div><b>先拿3份旧简历试跑</b><small>一致率92%，满意再保存</small></div>
+                    <span class="jd-save n" style="--d:3.12s">保存并开跑</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <svg class="tf-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.2 19.4 12l-6.5 1.4L9.8 20z"/></svg>
+            <i class="tf-ripple" aria-hidden="true"></i>
+          </article>
+
+          <article class="tf-scene" id="tf-scene-1" role="tabpanel" aria-labelledby="tf-tab-1" data-sc="1" aria-hidden="true" data-dur="6600" data-cap="自动跑｜到点自己开跑，跑完小助手递一句诊断" style="--cd:.45s;--rk:1.55s">
+            <div class="auto-grid">
+              <div class="auto-card">
+                <div class="auto-head"><span class="auto-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="7"/><path d="M12 9.5V13l2.3 1.4M9.5 3.5h5"/></svg></span><b>到点自动跑</b><span class="auto-badge"><em class="o" style="--d:1.5s">未开启</em><em class="n" style="--d:1.58s">已开启</em></span></div>
+                <div class="auto-main">
+                  <div class="auto-clock"><b>09:00</b><span>工作日，每天</span></div>
+                  <div class="auto-days"><i class="on">一</i><i class="on">二</i><i class="on">三</i><i class="on">四</i><i class="on">五</i><i>六</i><i>日</i></div>
+                </div>
+                <div class="auto-row"><span>错过补跑</span><em>开</em></div>
+                <div class="auto-swrow"><span>到点自动开始</span><span class="auto-toggle" data-cursor><i></i></span><span class="auto-swstate"><em class="o" style="--d:1.5s">关</em><em class="n" style="--d:1.58s">开</em></span></div>
+                <div class="auto-run">
+                  <div class="auto-wait o" style="--d:1.48s">到点自动开跑，跑完结果会出现在这里</div>
+                  <div class="auto-runhead n" style="--d:1.62s"><i></i><span>12月25日09:00已自动开跑</span><em>刚跑完</em></div>
+                  <div class="auto-bar n" style="--d:1.8s"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+                  <div class="auto-res n" style="--d:1.98s"><span><b>128</b>已看完</span><span class="ok"><b>42</b>通过</span><span class="warn"><b>11</b>待核实</span><span class="no"><b>75</b>淘汰</span></div>
+                </div>
+              </div>
+
+              <div class="asst-card">
+                <div class="asst-head"><span class="asst-ic" aria-hidden="true">✦</span><b>小助手·昨日观察</b><em class="n" style="--d:2.8s">只提醒，不替你改</em></div>
+                <div class="asst-body">
+                  <div class="asst-wait o" style="--d:2.7s"><span class="asst-waitive" aria-hidden="true">…</span><b>等这一批跑完</b><p>它会递上一句诊断。</p></div>
+                  <div class="asst-msg n" style="--d:2.75s">
+                    <p class="asst-big">昨天筛了76人，<b>0人打招呼</b></p>
+                    <div class="asst-why"><span>可能卡在</span><em>学历：本科及以上</em></div>
+                    <p class="asst-reason">22人没写清学历，看看要不要放宽。</p>
+                    <div class="asst-act"><span class="asst-go n" style="--d:3.35s">去岗位条件 →</span><span class="asst-later n" style="--d:3.45s">先不改</span></div>
+                    <small class="asst-note n" style="--d:3.6s">不会自动改，你确认才生效</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <svg class="tf-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.2 19.4 12l-6.5 1.4L9.8 20z"/></svg>
+            <i class="tf-ripple" aria-hidden="true"></i>
+          </article>
+
+          <article class="tf-scene" id="tf-scene-2" role="tabpanel" aria-labelledby="tf-tab-2" data-sc="2" aria-hidden="true" data-dur="6000" data-cap="核实清单｜筛前对好口径，面试照着问，结果回填进日报" style="--cd:.4s;--rk:1.5s">
+            <div class="chk-grid">
+              <div class="chk-pre">
+                <div class="chk-head"><b>筛前·对口径</b><em class="chk-done">已对好</em></div>
+                <div class="chk-rules">
+                  <div class="chk-rule"><i>✓</i><span>硬门槛</span><em>2条</em></div>
+                  <div class="chk-rule"><i>✓</i><span>加分项</span><em>1条</em></div>
+                  <div class="chk-rule"><i>✓</i><span>参考项</span><em>1条</em></div>
+                </div>
+                <div class="chk-btnwrap">
+                  <span class="chk-btn" data-cursor><span class="o" style="--d:1.5s">生成核实清单</span><span class="n" style="--d:1.56s">已生成 ✓</span></span>
+                  <small>筛完拿不准的点，面试时逐条问</small>
+                </div>
+              </div>
+              <div class="chk-card">
+                <div class="chk-head"><b>筛后·核实清单</b><em>张*，门店督导</em></div>
+                <div class="chk-body">
+                  <div class="chk-wait o" style="--d:1.55s">
+                    <span class="chk-waitive" aria-hidden="true">?</span>
+                    <b>点左边生成清单</b>
+                    <p>每条要问什么，都写清楚。</p>
+                  </div>
+                  <div class="chk-list n" style="--d:1.66s">
+                    <div class="chk-item n" style="--d:1.8s"><span class="chk-box"></span><div><b>在职时间</b><small>简历原话：“<mark>2021.03–2024.08</mark>，门店督导”</small></div><em class="ok">已回验</em></div>
+                    <div class="chk-item n" style="--d:1.98s"><span class="chk-box"></span><div><b>带过几人团队</b><small>JD加分项：带过5人以上团队</small></div><em>面试确认</em></div>
+                    <div class="chk-item n" style="--d:2.16s"><span class="chk-box"></span><div><b>到岗时间</b><small>参考项：一个月内到岗</small></div><em>面试确认</em></div>
+                    <div class="chk-foot n" style="--d:2.5s"><i>✓</i>回填结果，自动写进跟进日报</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <svg class="tf-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.2 19.4 12l-6.5 1.4L9.8 20z"/></svg>
+            <i class="tf-ripple" aria-hidden="true"></i>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="tf-foot">
+        <div class="tf-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <span class="tf-cap" id="tfCap">拆JD｜贴一段岗位描述，拆成能直接开筛的标准</span>
+        <span class="tf-time" id="tfTime">约19秒</span>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="controls">
+  <div class="wrap">
+        <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>用量、台账、疑点、数据去向，都摆明面上。</p></div>
+    <div class="ctrl-bento rv">
+      <article class="ctrl-tile span7">
+        <div class="ct-visual ct-quota">
+          <div class="ct-head"><span class="ct-title">今日用量</span><span class="ct-pill">12月24日 · 本机统计</span></div>
+          <div class="ct-quota-grid">
+            <div class="ct-qcard" style="--d:40ms">
+              <div class="ct-qlabel"><span>今日查看简历</span><b>12<span>/30</span></b></div>
+              <div class="ct-bar"><i style="width:40%"></i></div>
+              <div class="ct-foot"><span>今日实际处理</span><em class="ct-ok">用完即停</em></div>
+            </div>
+            <div class="ct-qcard" style="--d:140ms">
+              <div class="ct-qlabel"><span>今日打招呼</span><b>26<span>/60</span></b></div>
+              <div class="ct-bar"><i style="width:43%"></i></div>
+              <div class="ct-foot"><span>剩余34次</span><em class="ct-ok">到上限自动停</em></div>
+            </div>
+          </div>
+          <div class="ct-micro"><i class="ct-dot"></i>查看简历、打招呼、AI调用都记在本机 · <b>用完即停</b></div>
+        </div>
+        <div class="ct-cap"><h3>权益不白花</h3><p>用量看在眼里，到上限自动停。</p></div>
+      </article>
+      <article class="ctrl-tile span5">
+        <div class="ct-visual ct-ledger">
+          <div class="ct-head"><span class="ct-title">运行台账</span><span class="ct-pill">近7天</span></div>
+          <div class="ct-ledger-table">
+            <div class="ct-lrow head"><span>岗位</span><span>判定</span><span>招呼</span></div>
+            <div class="ct-lrow" style="--d:60ms"><span><i></i>GEO运营</span><span>412</span><b>56</b></div>
+            <div class="ct-lrow" style="--d:120ms"><span><i></i>前端工程师</span><span>286</span><b>4</b></div>
+            <div class="ct-lrow stop" style="--d:180ms"><span><i></i>中断</span><span>手动停止</span><b>45</b></div>
+          </div>
+          <div class="ct-ledger-foot">
+            <div class="ct-spark"><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:72%"></i></div>
+            <div class="ct-save"><b>8个批次已保存</b><span>中断也留档 · 可导出CSV</span></div>
+          </div>
+        </div>
+        <div class="ct-cap"><h3>每批都有账</h3><p>每批留着，复盘能回看。</p></div>
+      </article>
+      <article class="ctrl-tile span5">
+        <div class="ct-visual ct-signal">
+          <div class="ct-head"><span class="ct-title">信号质量</span><span class="ct-pill warn">3条待核实</span></div>
+          <div class="ct-srow" style="--d:40ms"><span class="ct-sic">!</span><div><b>在职时间重叠</b><span>两段经历重叠2个月</span></div><em>待核实</em></div>
+          <div class="ct-srow" style="--d:110ms"><span class="ct-sic">≈</span><div><b>同质化（疑似模板）</b><span>自我评价与同批高度相似</span></div><em>待核实</em></div>
+          <div class="ct-srow" style="--d:180ms"><span class="ct-sic">?</span><div><b>投递意图不符</b><span>期望岗位：内容运营</span></div><em>待核实</em></div>
+          <div class="ct-extra"><span>时间线冲突</span><span>同质化</span><span>技能错位</span><span>意图不符</span><span>站外引流</span></div>
+          <div class="ct-note"><i class="ct-dot blue"></i>只提示，不自动淘汰</div>
+        </div>
+        <div class="ct-cap"><h3>疑点先标给你</h3><p>拿不准的，不替你下结论。</p></div>
+      </article>
+      <article class="ctrl-tile span7">
+        <div class="ct-visual ct-local">
+          <div class="ct-head"><span class="ct-title">数据与隐私</span><span class="ct-pill">最小化发送</span></div>
+          <div class="ct-local-body">
+            <div class="ct-device">
+              <div class="ct-screen"><span></span><span></span><span></span><span></span></div>
+              <div class="ct-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+              <b>本机</b>
+            </div>
+            <div class="ct-route"><span>只发本次所需</span><i></i><em></em></div>
+            <div class="ct-ai"><b>AI</b><span>判断摘要</span></div>
+          </div>
+          <div class="ct-chips">
+            <span>简历原文件<b>不出本机</b></span>
+            <span>API密钥<b>只存本机</b></span>
+            <span>云端账号<b>0个</b></span>
+            <span>扫码登录态<b>随时可删</b></span>
+          </div>
+        </div>
+        <div class="ct-cap"><h3>数据留在本机</h3><p>只把当次要判断的内容发出去。</p></div>
+      </article>
+    </div>
+    <p class="flow-guide rv">第一次用？看 <a href="docs/newbie-guide.md">新手3分钟入门 →</a></p>
+  </div>
+</section>
+<div class="page-end"><div class="wrap page-end-in"><span><b>不想再逐份翻简历？</b>装在你自己的电脑上，3天体验本机领取。</span><a class="btn btn-p js-primary-dl" href="download.html">获取应用</a></div></div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
+    <div class="foot-links"><a href="index.html">首页</a><a href="features.html">功能</a><a href="demo.html">界面</a><a href="download.html">下载</a><a href="notice.html">使用须知</a><a href="faq.html">常见问题</a><a href="changelog.html">更新日志</a><a href="notice.html#privacy">隐私说明</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/newbie-guide.md">新手入门</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="demo/">简历评分示例</a></div>
+    <span>© 2026 BOSS智能筛选 · v1.6.3</span>
+  </div>
+  <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy连接或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="notice.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
+</footer>
+<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script src="assets/site.js"></script>
+<script src="assets/tour.js"></script>
+</body>
+</html>
