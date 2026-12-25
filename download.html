@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>下载 — BOSS智能筛选</title>
+<meta name="description" content="下载BOSS智能筛选macOS或Windows版，3天体验本机直接领取。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://qscf6-live.github.io/download.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOSS智能筛选">
+<meta property="og:title" content="下载 — BOSS智能筛选">
+<meta property="og:description" content="下载BOSS智能筛选macOS或Windows版，3天体验本机直接领取。">
+<meta property="og:url" content="https://qscf6-live.github.io/download.html">
+<meta property="og:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="download" class="subpage">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</a>
+    <div class="nav-actions">
+      <div class="nav-r" id="nav-links">
+      <a href="demo.html">界面</a>
+      <a href="features.html">功能</a>
+      <a href="download.html" class="on" aria-current="page">下载</a>
+      <a href="notice.html">使用须知</a>
+      <a href="faq.html">常见问题</a>
+      </div>
+      <a class="nav-cta js-primary-dl" id="nav-cta" href="download.html">免费试用3天</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="page-head"><span class="eyebrow">下载</span><h1>获取BOSS智能筛选</h1><p>macOS / Windows · 3天体验本机直接领。</p></div>
+<section id="download">
+  <div class="wrap">
+    <div class="dl2 rv">
+      <div class="dl-pick">
+        <div class="dl-os">
+          <div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div>
+          <div class="dl-ver">v1.6.3 · 昨日小助手 · 群日报多平台</div>
+        </div>
+        <h3 id="dl-title">macOS</h3>
+        <div id="dl-body"></div>
+        <div class="dl-badges"><span>本机运行</span><span>无需注册</span><span>3天体验</span><span>默认免费AI通道</span></div>
+      </div>
+      <div class="dl-info">
+        <div class="dl-icard">
+          <span class="dl-iic">↗</span>
+          <div><b>首次打开</b><p>macOS右键→打开；Windows点「更多信息→仍要运行」。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">⌕</span>
+          <div><b>读简历OCR</b><p>macOS自带Vision；Windows可装离线扩展包，或填云端OCR密钥。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">✦</span>
+          <div><b>3天体验本机领</b><p>授权页点一下，免注册、免手机号、不用联网。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">∞</span>
+          <div><b>默认只用免费额度</b><p>WorkBuddy连接→智谱免费GLM；付费通道需你主动填写启用。</p></div>
+        </div>
+      </div>
+      <div class="dl-riskbar"><span class="dl-risk-ic">!</span><span>平台不允许第三方工具自动操作，账号可能被限流或封禁；本工具只能降低风险，不能保证安全。</span><a href="notice.html">看使用须知 →</a></div>
+    </div>
+    <div class="pair rv">
+      <span class="pair-ic">⇄</span>
+      <div><b>配套：招聘分析与面试工具包</b><p>把这个岗位到底要什么人写清楚，导出后直接导入。</p></div>
+      <a class="btn btn-s" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener">看看这个工具</a>
+    </div>
+  
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
+    <div class="foot-links"><a href="features.html">功能</a><a href="demo.html">界面</a><a href="download.html">下载</a><a href="notice.html">使用须知</a><a href="faq.html">常见问题</a><a href="changelog.html">更新日志</a><a href="notice.html#privacy">隐私说明</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/newbie-guide.md">新手入门</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="demo/">简历评分示例</a></div>
+    <span>© 2026 BOSS智能筛选 · v1.6.3</span>
+  </div>
+  <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy连接或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="notice.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
+</footer>
+<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script src="assets/site.js"></script>
+</body>
+</html>

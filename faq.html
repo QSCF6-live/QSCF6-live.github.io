@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>常见问题 — BOSS智能筛选</title>
+<meta name="description" content="封号风险、打招呼去重、隐私、AI通道与Windows OCR等常见问题。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://qscf6-live.github.io/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOSS智能筛选">
+<meta property="og:title" content="常见问题 — BOSS智能筛选">
+<meta property="og:description" content="封号风险、打招呼去重、隐私、AI通道与Windows OCR等常见问题。">
+<meta property="og:url" content="https://qscf6-live.github.io/faq.html">
+<meta property="og:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="faq" class="subpage">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</a>
+    <div class="nav-actions">
+      <div class="nav-r" id="nav-links">
+      <a href="demo.html">界面</a>
+      <a href="features.html">功能</a>
+      <a href="download.html">下载</a>
+      <a href="notice.html">使用须知</a>
+      <a href="faq.html" class="on" aria-current="page">常见问题</a>
+      </div>
+      <a class="nav-cta js-primary-dl" id="nav-cta" href="download.html">免费试用3天</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="page-head"><span class="eyebrow">常见问题</span><h1>还有问题？</h1><p>没写到的，直接找我。</p></div>
+<section id="support">
+  <div class="wrap">
+    <div class="support-grid">
+      <div class="faq rv">
+        <div class="qa"><h3><button type="button" id="faq-q0" aria-expanded="false" aria-controls="faq-a0">用这个会不会被封号？</button></h3><div class="ans" id="faq-a0" role="region" aria-labelledby="faq-q0"><p>有可能。截至目前，尚未收到封禁记录反馈，但自动操作仍有风险；它能降低被发现的概率，不能保证账号安全，介意的话建议别用。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q1" aria-expanded="false" aria-controls="faq-a1">会不会给同一个人发两次招呼？</button></h3><div class="ans" id="faq-a1" role="region" aria-labelledby="faq-q1"><p>不会。打过招呼的人会记下来；对方重投简历，只会重新评估，不会再发第二条。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q2" aria-expanded="false" aria-controls="faq-a2">我的简历和密钥会上传吗？</button></h3><div class="ans" id="faq-a2" role="region" aria-labelledby="faq-q2"><p>程序跑在你自己的电脑上，密钥只存在本机。只有让AI判断时，才会把当次需要看的内容发出去。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q3" aria-expanded="false" aria-controls="faq-a3">AI看错了怎么办？</button></h3><div class="ans" id="faq-a3" role="region" aria-labelledby="faq-q3"><p>对不上、拿不准的会进入“待人工核实”，等你确认，不会直接放行；每条结论都能点开看原句。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q4" aria-expanded="false" aria-controls="faq-a4">筛选条件能自己改吗？</button></h3><div class="ans" id="faq-a4" role="region" aria-labelledby="faq-q4"><p>可以，随时改、马上生效；先跑几份试试，再跑整批，用的都是同一套标准。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q5" aria-expanded="false" aria-controls="faq-a5">支持哪些平台和简历？</button></h3><div class="ans" id="faq-a5" role="region" aria-labelledby="faq-q5"><p>目前只支持BOSS直聘在线简历与附件简历，其他招聘平台还没有接入。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q6" aria-expanded="false" aria-controls="faq-a6">AI通道要花钱吗？</button></h3><div class="ans" id="faq-a6" role="region" aria-labelledby="faq-q6"><p>默认优先用WorkBuddy连接，在程序里用微信扫码登录就能用，不用先装WorkBuddy客户端；登录态只保存在本机，随时可以删除。失败会自动回落智谱免费glm。付费通道不会默认加入，需要你自己填写Key并主动启用。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q7" aria-expanded="false" aria-controls="faq-a7">3天体验怎么领？</button></h3><div class="ans" id="faq-a7" role="region" aria-labelledby="faq-q7"><p>装好后打开程序，到左侧「授权」页点「免费领取3天体验」即可。不用注册、不用手机号，也不用联网；记录绑定这台电脑，每台电脑只能领一次，3天内有效。</p></div></div>
+        <div class="qa"><h3><button type="button" id="faq-q8" aria-expanded="false" aria-controls="faq-a8">Windows 读简历要装什么？</button></h3><div class="ans" id="faq-a8" role="region" aria-labelledby="faq-q8"><p>Windows 想免费离线在本机读简历，到下载区下载「离线 OCR 扩展包」，双击安装后程序会自动识别，不用填路径或装 Python。OCR 用来把简历截图读成文字和字段，程序才能判断经历合不合适；不装扩展包也可以，在「设置 → OCR」里填腾讯云或百度 OCR 密钥（有免费额度）走云端识别。macOS 自带 Vision，不用装。</p></div></div>
+      </div>
+      <aside class="support-card rv">
+        <h3>直接找我</h3><p>安装、配置、改条件，都可以直接找我。</p>
+        <div class="contact-list">
+          <div class="contact-row"><span class="k">GitHub</span><span class="v"><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">QSCF6-live</a></span></div>
+          <div class="contact-row"><span class="k">微信</span><span class="v">a1207379244</span><button class="copy-btn" type="button" data-copy="a1207379244">复制</button></div>
+          <div class="contact-row"><span class="k">QQ</span><span class="v">1207379244</span><button class="copy-btn" type="button" data-copy="1207379244">复制</button></div>
+          <div class="contact-row"><span class="k">邮箱</span><span class="v">a1207379244@163.com</span><button class="copy-btn" type="button" data-copy="a1207379244@163.com">复制</button></div>
+        </div>
+        <div class="support-note">问题反馈与版本更新请优先看GitHub Releases。</div>
+      </aside>
+    </div>
+  
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
+    <div class="foot-links"><a href="features.html">功能</a><a href="demo.html">界面</a><a href="download.html">下载</a><a href="notice.html">使用须知</a><a href="faq.html">常见问题</a><a href="changelog.html">更新日志</a><a href="notice.html#privacy">隐私说明</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/newbie-guide.md">新手入门</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="demo/">简历评分示例</a></div>
+    <span>© 2026 BOSS智能筛选 · v1.6.3</span>
+  </div>
+  <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy连接或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="notice.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
+</footer>
+<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script src="assets/site.js"></script>
+</body>
+</html>

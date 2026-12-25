@@ -318,71 +318,86 @@ async function uploadAsset(rel, file) {
 }
 
 // ---------------------------------------------------------------- site files
+const HTML_PAGES = ['index.html','demo.html','features.html','download.html','notice.html','faq.html','changelog.html'];
 function patchIndex(relInfo) {
-  const p = path.join(DIR, 'index.html');
-  let html = fs.readFileSync(p, 'utf8');
-  const before = html;
   const suffixHtml = escHtml(SUFFIX);
+  const li = items.map((it) => {
+    const text = inlineMd(it.text);
+    return '<li>' + (it.group ? '<strong>' + escHtml(it.group) + '</strong>：' : '') + text + '</li>';
+  }).join('');
+  const entry = '    <h3><span class="version">v' + VER + '</span>' + suffixHtml + '</h3>\n    <ul>' + li + '</ul>\n';
+  const changed = [];
 
-  // 1) 版本号全局替换（下载链接 / tag 链接 / 资产名）
-  html = html.replace(/releases\/download\/v[\d.]+/g, 'releases/download/v' + VER);
-  html = html.replace(/releases\/tag\/v[\d.]+/g, 'releases/tag/v' + VER);
-  html = html.replace(/BOSS\.\d+\.\d+\.\d+/g, 'BOSS.' + VER);
-
-  // 2) 徽章、下载区版本行、版权行
-  html = html.replace(/(<span class="badge"><i><\/i>v)\d+\.\d+\.\d+ · [^<]*(<\/span>)/,
-    (m, a, b) => a + VER + ' · ' + suffixHtml + b);
-  html = html.replace(/(<div class="dl-ver">v)\d+\.\d+\.\d+ · [^<]*(<\/div>)/,
-    (m, a, b) => a + VER + ' · ' + suffixHtml + b);
-  html = html.replace(/(© \d{4} BOSS智能筛选 · v)[\d.]+/, (m, a) => a + VER);
-
-  // 3) 下载区大小（仅当本次提供了对应资产）
-  if (assetFiles.dmg) {
-    const bytes = fs.statSync(assetFiles.dmg.path).size;
-    const re = new RegExp('(href:REL\\+\'/BOSS\\.' + VER_RE + '-universal\\.dmg\'[^\\n]*?sz:\')[^\']*\'');
-    if (!re.test(html)) fail('index.html 里找不到 dmg 的 sz 字段');
-    html = html.replace(re, '$1' + formatSizeMB(bytes) + '\'');
-  }
-  if (assetFiles.zip) {
-    const bytes = fs.statSync(assetFiles.zip.path).size;
-    const re = new RegExp('(href:REL\\+\'/BOSS\\.' + VER_RE + '-universal-mac\\.zip\'[^\\n]*?sz:\')[^\']*\'');
-    if (!re.test(html)) fail('index.html 里找不到 zip 的 sz 字段');
-    html = html.replace(re, '$1' + formatSizeMB(bytes) + '\'');
-  }
-  if (assetFiles.exe) {
-    const bytes = fs.statSync(assetFiles.exe.path).size;
-    const re = new RegExp('(href:REL\\+\'/BOSS\\.' + VER_RE + '-win64\\.exe\'[^\\n]*?sz:\')[^\']*\'');
-    if (!re.test(html)) fail('index.html 里找不到 exe 的 sz 字段');
-    html = html.replace(re, '$1' + formatSizeMB(bytes) + '\'');
-  }
-  if (assetFiles.ocrExt) {
-    const bytes = fs.statSync(assetFiles.ocrExt.path).size;
-    const re = /(href:REL\+'\/BOSS-OCR-Extension-[\d.]+-win64\.exe'[^\n]*?sz:')[^']*'/;
-    if (re.test(html)) html = html.replace(re, '$1' + formatSizeMB(bytes) + "'");
-  }
-
-  // 4) 更新日志弹窗：已存在则跳过，否则插到第一条之前
-  if (!html.includes('<span class="version">v' + VER + '</span>')) {
-    const li = items.map((it) => {
-      const text = inlineMd(it.text);
-      return '<li>' + (it.group ? '<strong>' + escHtml(it.group) + '</strong>：' : '') + text + '</li>';
-    }).join('');
-    const entry = '    <h3><span class="version">v' + VER + '</span>' + suffixHtml + '</h3>\n    <ul>' + li + '</ul>\n';
-    const first = /([ \t]*)<h3><span class="version">v/.exec(html);
-    if (!first) fail('index.html 里找不到更新日志第一条');
-    const at = first.index;
-    html = html.slice(0, at) + entry + html.slice(at);
-    console.log('✓ 更新日志新增 v' + VER + ' 条目 (' + items.length + ' 条)');
-  } else {
-    console.log('· 更新日志里已有 v' + VER + '，跳过');
+  // 1) HTML 页面：版本号、徽章、下载区版本行、版权行；更新日志写到 changelog.html
+  for (const name of HTML_PAGES) {
+    const p = path.join(DIR, name);
+    if (!fs.existsSync(p)) continue;
+    let html = fs.readFileSync(p, 'utf8');
+    const before = html;
+    html = html.replace(/releases\/download\/v[\d.]+/g, 'releases/download/v' + VER);
+    html = html.replace(/releases\/tag\/v[\d.]+/g, 'releases/tag/v' + VER);
+    html = html.replace(/BOSS\.\d+\.\d+\.\d+/g, 'BOSS.' + VER);
+    html = html.replace(/(<span class="badge"><i><\/i>v)\d+\.\d+\.\d+ · [^<]*(<\/span>)/,
+      (m, a, b) => a + VER + ' · ' + suffixHtml + b);
+    html = html.replace(/(<div class="dl-ver">v)\d+\.\d+\.\d+ · [^<]*(<\/div>)/,
+      (m, a, b) => a + VER + ' · ' + suffixHtml + b);
+    html = html.replace(/(© \d{4} BOSS智能筛选 · v)[\d.]+/, (m, a) => a + VER);
+    if (name === 'changelog.html') {
+      if (!html.includes('<span class="version">v' + VER + '</span>')) {
+        const first = /([ \t]*)<h3><span class="version">v/.exec(html);
+        if (!first) fail('changelog.html 里找不到更新日志第一条');
+        const at = first.index;
+        html = html.slice(0, at) + entry + html.slice(at);
+        console.log('✓ 更新日志新增 v' + VER + ' 条目 (' + items.length + ' 条)');
+      } else {
+        console.log('· 更新日志里已有 v' + VER + '，跳过');
+      }
+    }
+    if (html !== before) {
+      fs.writeFileSync(p, html);
+      changed.push(name);
+    }
   }
 
-  if (html === before) {
-    console.log('· index.html 无变化（可能已是 v' + VER + '）');
-    return;
+  // 2) 共享下载脚本：版本号、Release 地址、安装包大小
+  const jsp = path.join(DIR, 'assets/site.js');
+  if (fs.existsSync(jsp)) {
+    let js = fs.readFileSync(jsp, 'utf8');
+    const before = js;
+    js = js.replace(/releases\/download\/v[\d.]+/g, 'releases/download/v' + VER);
+    js = js.replace(/releases\/tag\/v[\d.]+/g, 'releases/tag/v' + VER);
+    js = js.replace(/BOSS\.\d+\.\d+\.\d+/g, 'BOSS.' + VER);
+    if (assetFiles.dmg) {
+      const bytes = fs.statSync(assetFiles.dmg.path).size;
+      const re = new RegExp('(href:REL\\+\'/BOSS\\.' + VER_RE + '-universal\\.dmg\'[^\\n]*?sz:\')[^\']*\'');
+      if (!re.test(js)) fail('assets/site.js 里找不到 dmg 的 sz 字段');
+      js = js.replace(re, '$1' + formatSizeMB(bytes) + '\'');
+    }
+    if (assetFiles.zip) {
+      const bytes = fs.statSync(assetFiles.zip.path).size;
+      const re = new RegExp('(href:REL\\+\'/BOSS\\.' + VER_RE + '-universal-mac\\.zip\'[^\\n]*?sz:\')[^\']*\'');
+      if (!re.test(js)) fail('assets/site.js 里找不到 zip 的 sz 字段');
+      js = js.replace(re, '$1' + formatSizeMB(bytes) + '\'');
+    }
+    if (assetFiles.exe) {
+      const bytes = fs.statSync(assetFiles.exe.path).size;
+      const re = new RegExp('(href:REL\\+\'/BOSS\\.' + VER_RE + '-win64\\.exe\'[^\\n]*?sz:\')[^\']*\'');
+      if (!re.test(js)) fail('assets/site.js 里找不到 exe 的 sz 字段');
+      js = js.replace(re, '$1' + formatSizeMB(bytes) + '\'');
+    }
+    if (assetFiles.ocrExt) {
+      const bytes = fs.statSync(assetFiles.ocrExt.path).size;
+      const re = /(href:REL\+'\/BOSS-OCR-Extension-[\d.]+-win64\.exe'[^\n]*?sz:')[^']*'/;
+      if (re.test(js)) js = js.replace(re, '$1' + formatSizeMB(bytes) + "'");
+    }
+    if (js !== before) {
+      fs.writeFileSync(jsp, js);
+      changed.push('assets/site.js');
+    }
   }
-  fs.writeFileSync(p, html);
-  console.log('✓ index.html 已更新');
+
+  if (changed.length) console.log('✓ 官网文件已更新：' + changed.join('、'));
+  else console.log('· 官网文件无变化（可能已是 v' + VER + '）');
 }
 
 function renderMarkers(readme) {

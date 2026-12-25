@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用须知 — BOSS智能筛选</title>
+<meta name="description" content="平台规则与账号风险、隐私与数据说明。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://qscf6-live.github.io/notice.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOSS智能筛选">
+<meta property="og:title" content="使用须知 — BOSS智能筛选">
+<meta property="og:description" content="平台规则与账号风险、隐私与数据说明。">
+<meta property="og:url" content="https://qscf6-live.github.io/notice.html">
+<meta property="og:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="notice" class="subpage">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</a>
+    <div class="nav-actions">
+      <div class="nav-r" id="nav-links">
+      <a href="demo.html">界面</a>
+      <a href="features.html">功能</a>
+      <a href="download.html">下载</a>
+      <a href="notice.html" class="on" aria-current="page">使用须知</a>
+      <a href="faq.html">常见问题</a>
+      </div>
+      <a class="nav-cta js-primary-dl" id="nav-cta" href="download.html">免费试用3天</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="page-head"><span class="eyebrow">使用须知</span><h1>用之前，请先看这里</h1><p>先说清楚风险，再决定要不要用。</p></div>
+<section id="notice">
+  <div class="wrap">
+    <div class="nv-shell rv">
+      <div class="nv-top">
+        <div class="nv-warn-ic">!</div>
+        <div><b>BOSS直聘不允许第三方工具自动操作</b><p>账号可能被限流、冻结或封号；本工具只能降低风险，不能保证安全。</p></div>
+        <span class="nv-status"><i></i>截至目前：未收到封禁反馈<br>但不代表没有风险</span>
+      </div>
+      <div class="nv-grid">
+        <div class="nv-tile nv-risk">
+          <div class="nv-art">
+            <div class="nv-pings"><i></i><i></i><i></i></div>
+            <div class="nv-phone"><span class="nv-alert">!</span><span class="nv-line red"></span><span class="nv-line"></span><span class="nv-line short"></span></div>
+          </div>
+          <h3>可能发生什么</h3>
+          <div class="nv-chips"><span>频繁验证</span><span>功能受限</span><span>冻结封号</span></div>
+        </div>
+        <div class="nv-tile nv-guard">
+          <div class="nv-art">
+            <div class="nv-shield"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+            <div class="nv-sliders">
+              <span><i style="width:64%"></i><b>随机间隔</b></span>
+              <span><i style="width:42%"></i><b>每日限额</b></span>
+              <span class="stop"><b>遇验证即停</b></span>
+            </div>
+          </div>
+          <h3>它怎么帮你避险</h3>
+          <div class="nv-chips"><span>随机等待</span><span>限制招呼</span><span>异常即停</span></div>
+        </div>
+        <div class="nv-tile nv-limit">
+          <div class="nv-art">
+            <div class="nv-open"><svg viewBox="0 0 24 24"><path d="M12 3l8 4v6c0 4-3 7-8 8-5-1-8-4-8-8V7z"/><path d="M4 4l16 16"/></svg><span>仍是自动操作</span></div>
+            <div class="nv-not"><i>×</i>不能保证合规</div>
+            <div class="nv-not"><i>×</i>不能保证不被发现</div>
+          </div>
+          <h3>它保证不了什么</h3>
+          <div class="nv-chips"><span>不能变合规</span><span>不能保证安全</span></div>
+        </div>
+      </div>
+      <div class="nv-bottom">
+        <b>把风险握在自己手里</b>
+        <div class="nv-tips">
+          <span><i>1</i>小号先试跑</span>
+          <span><i>2</i>每天少打招呼</span>
+          <span><i>3</i>见验证或异地登录立刻停</span>
+          <span><i>4</i>优先用平台自带功能</span>
+        </div>
+      </div>
+    </div>
+  
+  </div>
+</section>
+<section id="privacy" class="legal-section">
+  <div class="wrap">
+    <div class="legal-card">
+      <h2>隐私与数据说明</h2>
+      <div class="legal-body">
+    <h3>程序与密钥</h3><p>程序运行在你自己的电脑上，配置与API密钥保存在本机。安装包不包含你的 .env或私钥文件。</p>
+    <h3>简历处理</h3><p>简历在本机完成解析与预处理；仅在调用AI判断时，向你所配置的服务发送当次需要判断的内容。</p>
+    <h3>撤销与留档</h3><p>授权码撤销名单用于校验授权状态；签发与撤销记录可写入你自己的 GitHub留档仓库。</p>
+    <h3>官网</h3><p>官网本身不收集简历、API密钥或授权码。页面中的联系信息仅用于沟通与反馈。</p>
+    <h3>平台规则与账号风险</h3><p>BOSS直聘的用户协议与平台规则禁止使用插件、外挂、脚本等第三方工具做自动化操作。本工具只降低被识别的概率，<b>不能完全消除账号被限流、冻结或封禁的风险</b>，该风险由使用者自行承担。完整说明见「<a href="notice.html">使用须知</a>」。</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
+    <div class="foot-links"><a href="features.html">功能</a><a href="demo.html">界面</a><a href="download.html">下载</a><a href="notice.html">使用须知</a><a href="faq.html">常见问题</a><a href="changelog.html">更新日志</a><a href="notice.html#privacy">隐私说明</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/newbie-guide.md">新手入门</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="demo/">简历评分示例</a></div>
+    <span>© 2026 BOSS智能筛选 · v1.6.3</span>
+  </div>
+  <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy连接或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="notice.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
+</footer>
+<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script src="assets/site.js"></script>
+</body>
+</html>

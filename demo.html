@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>真实界面 — BOSS智能筛选</title>
+<meta name="description" content="工作台、逐人明细、招聘日报三屏界面，点标签直接切换。">
+<meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://qscf6-live.github.io/demo.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="BOSS智能筛选">
+<meta property="og:title" content="真实界面 — BOSS智能筛选">
+<meta property="og:description" content="工作台、逐人明细、招聘日报三屏界面，点标签直接切换。">
+<meta property="og:url" content="https://qscf6-live.github.io/demo.html">
+<meta property="og:image" content="https://qscf6-live.github.io/assets/social-card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body data-page="demo" class="subpage">
+<a class="skip-link" href="#main">跳到主要内容</a>
+<div id="progress" aria-hidden="true"></div>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status" aria-live="polite"></div>
+<nav>
+  <div class="wrap nav-in">
+    <a class="brand" href="index.html"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lg)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</a>
+    <div class="nav-actions">
+      <div class="nav-r" id="nav-links">
+      <a href="demo.html" class="on" aria-current="page">界面</a>
+      <a href="features.html">功能</a>
+      <a href="download.html">下载</a>
+      <a href="notice.html">使用须知</a>
+      <a href="faq.html">常见问题</a>
+      </div>
+      <a class="nav-cta js-primary-dl" id="nav-cta" href="download.html">免费试用3天</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<main id="main">
+<div class="page-head"><span class="eyebrow">界面</span><h1>真实界面，点开看</h1><p>工作台、逐人明细、招聘日报，点标签切换。</p></div>
+<section id="demo">
+  <div class="wrap">
+    <figure class="demo-shot rv">
+      <div class="demo-bar"><span class="demo-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="demo-title">BOSS智能筛选 v1.6.3</span></div>
+      <div class="demo-tabs" role="tablist" aria-label="切换界面示意">
+        <button class="demo-tab on" type="button" role="tab" id="demo-tab-0" aria-selected="true" aria-controls="demoStage" data-title="工作台" data-note="选岗位，点开始。"><span class="n">01</span>工作台</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-1" aria-selected="false" aria-controls="demoStage" data-title="看结果 · 逐人明细" data-note="每个人的结论和原文依据。"><span class="n">02</span>逐人明细</button>
+        <button class="demo-tab" type="button" role="tab" id="demo-tab-2" aria-selected="false" aria-controls="demoStage" data-title="招聘日报" data-note="每天定时发到飞书、企业微信或钉钉群。"><span class="n">03</span>招聘日报</button>
+      </div>
+      <div class="demo-stage" id="demoStage" role="tabpanel" aria-labelledby="demo-tab-0">
+        <svg class="ui-sprite" aria-hidden="true" focusable="false"><defs>
+<symbol id="uic-logo" viewBox="0 0 24 24"><path d="M3.4 4.6h17.2l-6.9 8v6.3l-3.4-2.3v-4z"/></symbol>
+<symbol id="uic-quick" viewBox="0 0 24 24"><path d="M5 19c2.2-4.8 5.4-8 10.2-10l4.3-1.8-1.8 4.3c-2 4.8-5.2 8-10 10.2L5 19z"/><path d="M9.3 14.7l-2.1-2.1M15 7.2l1.8 1.8"/></symbol>
+<symbol id="uic-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M10 8.6l5.3 3.4-5.3 3.4z"/></symbol>
+<symbol id="uic-chart" viewBox="0 0 24 24"><path d="M4 4.5v15h16"/><path d="M8 16v-4M12.5 16V8M17 16v-6.5"/></symbol>
+<symbol id="uic-score" viewBox="0 0 24 24"><path d="M6 3.8h9.5l3 3v13.4H6z"/><path d="M15.5 3.8v3.2h3M9 12.5h7M9 16h5M9 9h3"/></symbol>
+<symbol id="uic-fact" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 12.4l2.7 2.7 5.3-5.6"/></symbol>
+<symbol id="uic-wb" viewBox="0 0 24 24"><rect x="3.5" y="6" width="17" height="12" rx="3"/><path d="M7.5 12h1.8M8.4 11.1v1.8M15.7 11.4h.01M18 13.1h.01"/></symbol>
+<symbol id="uic-job" viewBox="0 0 24 24"><rect x="3.5" y="7" width="17" height="12.5" rx="2.5"/><path d="M9 7V5.4A1.4 1.4 0 0110.4 4h3.2A1.4 1.4 0 0115 5.4V7M3.5 12.2h17"/></symbol>
+<symbol id="uic-set" viewBox="0 0 24 24"><path d="M4 7h9M17 7h3M4 12h3M11 12h9M4 17h11M19 17h1"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17" r="2"/></symbol>
+<symbol id="uic-lic" viewBox="0 0 24 24"><circle cx="8.5" cy="12" r="4"/><path d="M12.5 12h8M17 12v3M20 12v2.2"/></symbol>
+<symbol id="uic-list" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h13"/></symbol>
+<symbol id="uic-check" viewBox="0 0 24 24"><path d="M5 12.5l4.4 4.4L19 7.5"/></symbol>
+<symbol id="uic-checkcircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.6"/><path d="M8.2 12.3l2.6 2.6 5-5.2"/></symbol>
+<symbol id="uic-doc" viewBox="0 0 24 24"><path d="M6.5 3.8h8l3.5 3.5v12.9h-11.5z"/><path d="M14.5 3.8v3.6h3.5M9.5 11h5M9.5 14.5h5"/></symbol>
+<symbol id="uic-user" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M2.9 19.6c.8-3.2 3.2-5 6.1-5s5.3 1.8 6.1 5"/></symbol>
+<symbol id="uic-eye" viewBox="0 0 24 24"><path d="M2.6 12S6 6.6 12 6.6 21.4 12 21.4 12 18 17.4 12 17.4 2.6 12 2.6 12z"/><circle cx="12" cy="12" r="2.6"/></symbol>
+<symbol id="uic-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1"/></symbol>
+<symbol id="uic-send" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+</defs></svg>
+<div class="demo-pane on" id="demo-pane-0" role="img" aria-label="工作台界面复刻：顶部筛选任务条选岗位和开始筛选，下方左侧筛选对话、右侧过程流逐个显示候选人的判断步骤、匹配度和通过或跳过。" aria-hidden="false"><div class="ui-canvas" aria-hidden="true">
+<div class="u-top">
+  <div class="u-top-title"><b>工作台</b><span>选岗位、点开始、边跑边问</span></div>
+  <div class="u-top-r"><span class="u2-dots">···</span><span class="u-conn"><i></i>实时连接</span></div>
+</div>
+<div class="u-body">
+<aside class="u-side">
+  <div class="u-brand">
+    <span class="u-logo"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-logo"/></svg></span>
+    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.6.3 · 本机运行</div></div>
+  </div>
+  <div class="u2-navlab">招聘</div>
+  <div class="u-nav"><div class="u-nav-i on"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>工作台</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-chart"/></svg>看结果</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-job"/></svg>岗位与条件</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-score"/></svg>简历评分</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-fact"/></svg>招聘核对</div></div>
+  <div class="u2-navlab">自动化</div>
+  <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-send"/></svg>招聘日报</div></div>
+  <div class="u2-sb-gap"></div>
+  <div class="u2-sbtools"><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-wb"/></svg>WorkBuddy连接</div><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-set"/></svg>设置</div><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-lic"/></svg>授权</div></div>
+  <div class="u2-health">
+    <div class="u2-ht">开工检查</div>
+    <div class="u2-hrow"><i></i><span>读简历</span><em>本机 Vision</em></div>
+    <div class="u2-hrow"><i></i><span>做判断</span><em>智谱 GLM</em></div>
+    <div class="u2-hrow"><i></i><span>授权</span><em>永久</em></div>
+  </div>
+  <div class="u2-stats"><div><b>52</b><span>处理</span></div><div><b>12</b><span>打招呼</span></div><div><b>23%</b><span>通过率</span></div></div>
+  <div class="u-side-foot">
+    <div class="u-sf-top"><i></i>本机服务 · 实时连接</div>
+    <div class="u-sf-links"><span>新手速通</span><span>官网</span><span>更新日志</span><span>遇到问题</span></div>
+  </div>
+</aside>
+<div class="u-main u2-main-wb">
+  <div class="u2-task">
+    <div class="u2-task-head"><b>要筛哪个岗位？</b><span>5个启用岗位 · 每次只跑一个</span><em>调整</em></div>
+    <div class="u2-task-row">
+      <div class="u2-jlist">
+        <div class="u2-jpill on"><i class="u2-radio"></i><b>海外社媒增长负责人（TikTok/IG）</b><span>筛人标准14条·上次：今天09:12·处理40·招呼10</span></div>
+        <div class="u2-jpill"><i class="u2-radio"></i><b>GEO运营（AI搜索优化）</b></div>
+        <div class="u2-jpill"><i class="u2-radio"></i><b>AI招聘运营（HRBP方向）</b></div>
+        <div class="u2-jpill"><i class="u2-radio"></i><b>前端工程师（React/Electron）</b></div>
+        <div class="u2-jpill"><i class="u2-radio"></i><b>海外市场经理（Web3）</b></div>
+      </div>
+      <div class="u2-task-side">
+        <div class="u2-task-meta">每批5人·招呼上限100·节奏自动</div>
+        <div class="u2-start">▶ 开始筛选</div>
+        <div class="u2-task-hint">只跑当前选中的岗位，点开始后再选「自动/手动打招呼」。</div>
+      </div>
+    </div>
+  </div>
+  <div class="u2-wb">
+    <div class="u2-panel">
+      <div class="u2-phead"><span class="t"><b class="u2-mono">&gt;_</b> 筛选对话</span><span class="sub">随时间这批的结果、卡点或怎么改</span></div>
+      <div class="u2-thread">
+        <div class="u2-asst"><div class="u2-asst-h"><b>✦ 小助手 · 昨日观察</b><em>海外社媒增长负责人</em><i>×</i></div><p>昨天筛了40人，跳过31人、9人打招呼；最常卡在「自然流增长缺可验证数据」（27人），其中8人简历没写清。</p><p>可以复核这条：是必须简历直接看到，还是能留到电话或面试确认；改不改由你决定。</p><div class="u2-asst-f"><b>去岗位条件看看 →</b><i>AI 整理</i></div></div>
+        <div class="u2-msg me"><span class="u2-bub">这一批为什么只有23%通过？被跳过的人主要卡在哪？</span><span class="u2-mavatar">我</span></div>
+        <div class="u2-msg"><span class="u2-mavatar ai">AI</span><div class="u2-bub"><b>先说结论：</b>今天52人里12人通过、40人跳过。卡点集中在「自然流增长缺可验证数据」和「只有投放买量经验」两项。<br><br>其中7人建议人工核实：简历写了账号增长结果，但没写清归因口径；可以直接点开逐人明细复盘。</div></div>
+        <div class="u2-msg me"><span class="u2-bub">那把「TikTok/IG双平台」从硬门槛改成加分项，下一次会不会更好？</span><span class="u2-mavatar">我</span></div>
+        <div class="u2-msg"><span class="u2-mavatar ai">AI</span><div class="u2-bub">可以。建议保留「自然流增长」为硬门槛，把双平台矩阵改成加分项，避免把单平台强候选人一刀切；改完可以先拿历史批次回放验证通过率变化。</div></div>
+      </div>
+      <div class="u2-composer">
+        <div class="u2-chips"><span class="u2-chip">停止</span><span class="u2-chip">这批通过率多少</span><span class="u2-chip">待重试的有几个</span><span class="u2-chip">快速筛选</span><span class="u2-chip">看复盘</span><span class="u2-chip">岗位条件</span><span class="u2-chip">设置</span><span class="u2-chip">帮助</span></div>
+        <div class="u2-input">
+          <div class="u2-ph">直接问：这批为什么只有3人通过？ / 跳过的人卡在哪？</div>
+          <div class="u2-ibar"><span>＋</span><span>WorkBuddy · glm-5.3-flash <i class="u2-chev"></i></span><span>＋ 中</span><span class="u2-send">↑</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="u2-panel">
+      <div class="u2-phead"><span class="t"><span class="u2-flowic">≡</span> 过程流</span><span class="u2-modes"><i class="on">简洁</i><i>详细</i></span><span class="u2-clear">清空</span></div>
+      <div class="u2-flowbody"><div class="u2-cand"><div><div class="u2-cname">Mia·林·34岁·硕士</div><div class="u2-csteps"><span class="u2-stage">读取简历</span><span class="u2-arr">→</span><span class="u2-stage">解析经历</span><span class="u2-arr">→</span><span class="u2-stage">按标准判断</span></div></div><div class="u2-cv"><span class="u2-score">92</span><span class="u2-pill pass">通过</span></div></div><div class="u2-cand"><div><div class="u2-cname">Leo·陈·31岁·本科</div><div class="u2-csteps"><span class="u2-stage">读取简历</span><span class="u2-arr">→</span><span class="u2-stage">解析经历</span><span class="u2-arr">→</span><span class="u2-stage">按标准判断</span></div></div><div class="u2-cv"><span class="u2-score">88</span><span class="u2-pill pass">通过</span></div></div><div class="u2-cand"><div><div class="u2-cname">Chloe·周·29岁·硕士</div><div class="u2-csteps"><span class="u2-stage">读取简历</span><span class="u2-arr">→</span><span class="u2-stage">解析经历</span><span class="u2-arr">→</span><span class="u2-stage">按标准判断</span></div></div><div class="u2-cv"><span class="u2-score">74</span><span class="u2-pill fail">跳过</span></div></div><div class="u2-cand"><div><div class="u2-cname">Ethan·沈·36岁·本科</div><div class="u2-csteps"><span class="u2-stage">读取简历</span><span class="u2-arr">→</span><span class="u2-stage">解析经历</span><span class="u2-arr">→</span><span class="u2-stage">按标准判断</span></div></div><div class="u2-cv"><span class="u2-score">58</span><span class="u2-pill fail">跳过</span></div></div><div class="u2-cand"><div><div class="u2-cname">Grace·许·33岁·硕士</div><div class="u2-csteps"><span class="u2-stage">读取简历</span><span class="u2-arr">→</span><span class="u2-stage">解析经历</span><span class="u2-arr">→</span><span class="u2-stage">按标准判断</span></div></div><div class="u2-cv"><span class="u2-score">86</span><span class="u2-pill pass">通过</span></div></div><div class="u2-cand"><div><div class="u2-cname">Ryan·顾·30岁·本科</div><div class="u2-csteps"><span class="u2-stage">读取简历</span><span class="u2-arr">→</span><span class="u2-stage">解析经历</span><span class="u2-arr">→</span><span class="u2-stage">按标准判断</span></div></div><div class="u2-cv"><span class="u2-score">52</span><span class="u2-pill fail">跳过</span></div></div></div>
+    </div>
+  </div>
+</div>
+</div>
+</div>
+    </div>
+<div class="demo-pane" id="demo-pane-1" role="img" aria-label="看结果逐人明细界面复刻：候选人匹配分、结论、原文摘录和跨批次搜索，点任意一位可复盘。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
+<div class="u-top">
+  <div class="u-top-title"><b>看结果 · 逐人明细</b><span>每个人的结论与依据；按姓名可搜全部批次</span></div>
+  <div class="u-top-r"><span class="u2-dots">···</span><span class="u-conn"><i></i>实时连接</span></div>
+</div>
+<div class="u-body">
+<aside class="u-side">
+  <div class="u-brand">
+    <span class="u-logo"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-logo"/></svg></span>
+    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.6.3 · 本机运行</div></div>
+  </div>
+  <div class="u2-navlab">招聘</div>
+  <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>工作台</div><div class="u-nav-i on"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-chart"/></svg>看结果</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-job"/></svg>岗位与条件</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-score"/></svg>简历评分</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-fact"/></svg>招聘核对</div></div>
+  <div class="u2-navlab">自动化</div>
+  <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-send"/></svg>招聘日报</div></div>
+  <div class="u2-sb-gap"></div>
+  <div class="u2-sbtools"><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-wb"/></svg>WorkBuddy连接</div><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-set"/></svg>设置</div><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-lic"/></svg>授权</div></div>
+  <div class="u2-health">
+    <div class="u2-ht">开工检查</div>
+    <div class="u2-hrow"><i></i><span>读简历</span><em>本机 Vision</em></div>
+    <div class="u2-hrow"><i></i><span>做判断</span><em>智谱 GLM</em></div>
+    <div class="u2-hrow"><i></i><span>授权</span><em>永久</em></div>
+  </div>
+  <div class="u2-stats"><div><b>52</b><span>处理</span></div><div><b>12</b><span>打招呼</span></div><div><b>23%</b><span>通过率</span></div></div>
+  <div class="u-side-foot">
+    <div class="u-sf-top"><i></i>本机服务 · 实时连接</div>
+    <div class="u-sf-links"><span>新手速通</span><span>官网</span><span>更新日志</span><span>遇到问题</span></div>
+  </div>
+</aside>
+<div class="u-main u2-main-res">
+  <div class="u2-res-top">
+    <div class="u2-rtabs"><span>今日</span><span class="on">逐人明细</span><span>趋势</span><span>台账与导出</span><span>判断质量</span></div>
+    <span class="u2-topbtn">每天发到群 →</span>
+  </div>
+  <div class="u2-ppl">
+    <div class="u2-ppl-head">
+      <div>
+        <div class="u2-crumb">逐人明细</div>
+        <div class="u2-jobtitle">海外社媒增长负责人（TikTok/IG）</div>
+        <div class="u2-runmeta">12-23 09:12·处理40人·正常完成</div>
+      </div>
+      <div class="u2-scope"><span>查看范围</span><div class="u2-select">海外社媒增长负责人（TikTok/IG）·12-23 09:12·40人<i class="u2-chev"></i></div></div>
+    </div>
+    <div class="u2-ppl-tools">
+      <div class="u2-seg"><span class="on">全部 40</span><span>通过 10</span><span>淘汰 23</span><span>待核实 7</span><span>未判定 0</span></div>
+      <div class="u2-search">搜姓名 / 结论 / 关键词（全部批次）</div>
+      <div class="u2-sort">排序 <b>通过优先</b><i class="u2-chev"></i></div>
+    </div>
+    <div class="u2-plist"><div class="u2-prow"><div class="u2-pscore pass">92</div><div class="u2-pmain"><div class="u2-pname">Mia·林<span class="u2-tag green">通过</span><span class="u2-tag blue">已打招呼</span></div><div class="u2-pconcl">5年海外社媒自然流运营经验，TikTok从0做到月增粉12万，内容与达人矩阵都有可验证结果</div><div class="u2-pev">摘录：2023.06-2025.08负责品牌TikTok账号，粉丝从1.2万增长到15万，自然流占比78%</div><div class="u2-pmeta">耗时4s·简历面板·12-23 09:12</div></div><span class="u2-rev">复盘</span></div><div class="u2-prow"><div class="u2-pscore pass">91</div><div class="u2-pmain"><div class="u2-pname">Owen·程<span class="u2-tag green">通过</span><span class="u2-tag blue">已打招呼</span></div><div class="u2-pconcl">主导过IG/TikTok账号矩阵从0到1，单条爆款带来3万+新增，英语可作为工作语言</div><div class="u2-pev">摘录：主导Instagram矩阵从0到1，单月新增粉丝4.2万，合作海外达人120+</div><div class="u2-pmeta">耗时6s·简历面板·12-23 09:20</div></div><span class="u2-rev">复盘</span></div><div class="u2-prow"><div class="u2-pscore pass">90</div><div class="u2-pmain"><div class="u2-pname">Leo·陈<span class="u2-tag green">通过</span><span class="u2-tag blue">已打招呼</span><span class="u2-tag gray">已反馈·偏高</span></div><div class="u2-pconcl">主导过IG/TikTok账号矩阵从0到1，单条爆款带来3万+新增，英语可作为工作语言</div><div class="u2-pev">摘录：主导Instagram矩阵从0到1，单月新增粉丝4.2万，合作海外达人120+</div><div class="u2-pmeta">耗时5s·简历面板·12-23 09:13</div></div><span class="u2-rev">复盘</span></div><div class="u2-prow"><div class="u2-pscore pass">88</div><div class="u2-pmain"><div class="u2-pname">Chloe·周<span class="u2-tag green">通过</span><span class="u2-tag blue">已打招呼</span></div><div class="u2-pconcl">海外社媒增长链路完整，从选题、达人建联到归因复盘都能自己闭环</div><div class="u2-pev">摘录：负责TikTok Shop英国站内容运营，短视频自然流播放量提升3.6倍</div><div class="u2-pmeta">耗时6s·简历面板·12-23 09:14</div></div><span class="u2-rev">复盘</span></div><div class="u2-prow"><div class="u2-pscore pass">86</div><div class="u2-pmain"><div class="u2-pname">Ethan·沈<span class="u2-tag green">通过</span><span class="u2-tag blue">已打招呼</span></div><div class="u2-pconcl">有欧美市场TikTok自然流增长案例，近一年账号粉丝从3万增长到28万</div><div class="u2-pev">摘录：搭建海外社媒内容SOP，团队月产短视频80条，账号平均互动率4.8%</div><div class="u2-pmeta">耗时7s·简历面板·12-23 09:14</div></div><span class="u2-rev">复盘</span></div></div>
+  </div>
+</div>
+</div>
+</div>
+    </div>
+<div class="demo-pane" id="demo-pane-2" role="img" aria-label="招聘日报界面复刻：每天09:00把前一天的筛选结果发到飞书、企业微信或钉钉群，绑好机器人后点一键部署机器人，程序没开着也按时发。" aria-hidden="true"><div class="ui-canvas" aria-hidden="true">
+<div class="u-top">
+  <div class="u-top-title"><b>招聘日报</b><span>每天把筛选结果发到飞书、企业微信或钉钉群</span></div>
+  <div class="u-top-r"><span class="u2-dots">···</span><span class="u-conn"><i></i>实时连接</span></div>
+</div>
+<div class="u-body">
+<aside class="u-side">
+  <div class="u-brand">
+    <span class="u-logo"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-logo"/></svg></span>
+    <div><div class="u-brand-name">智能筛选</div><div class="u-brand-ver">v1.6.3 · 本机运行</div></div>
+  </div>
+  <div class="u2-navlab">招聘</div>
+  <div class="u-nav"><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-quick"/></svg>工作台</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-chart"/></svg>看结果</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-job"/></svg>岗位与条件</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-score"/></svg>简历评分</div><div class="u-nav-i"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-fact"/></svg>招聘核对</div></div>
+  <div class="u2-navlab">自动化</div>
+  <div class="u-nav"><div class="u-nav-i on"><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-send"/></svg>招聘日报</div></div>
+  <div class="u2-sb-gap"></div>
+  <div class="u2-sbtools"><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-wb"/></svg>WorkBuddy连接</div><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-set"/></svg>设置</div><div><svg class="ui-ic" viewBox="0 0 24 24"><use href="#uic-lic"/></svg>授权</div></div>
+  <div class="u2-health">
+    <div class="u2-ht">开工检查</div>
+    <div class="u2-hrow"><i></i><span>读简历</span><em>本机 Vision</em></div>
+    <div class="u2-hrow"><i></i><span>做判断</span><em>智谱 GLM</em></div>
+    <div class="u2-hrow"><i></i><span>授权</span><em>永久</em></div>
+  </div>
+  <div class="u2-stats"><div><b>52</b><span>处理</span></div><div><b>12</b><span>打招呼</span></div><div><b>23%</b><span>通过率</span></div></div>
+  <div class="u-side-foot">
+    <div class="u-sf-top"><i></i>本机服务 · 实时连接</div>
+    <div class="u-sf-links"><span>新手速通</span><span>官网</span><span>更新日志</span><span>遇到问题</span></div>
+  </div>
+</aside>
+<div class="u-main u2-main-dig">
+  <div class="u2-dig-intro">每天固定时间，把前一天的筛选结果（看了多少人、打了多少招呼、高分候选人）发到飞书、企业微信或钉钉群。选好平台、绑好群机器人后点「一键部署机器人」，之后每天到点自动发，程序不用开着。</div>
+  <div class="u2-dig-status">
+    <div><div class="u2-dig-on"><i></i>已开启：每天09:00发到飞书</div><div class="u2-dig-sub">发送到：飞书群机器人 · 上次发送：12-22 09:00</div></div>
+    <span class="u2-deploy-top">一键部署机器人</span>
+  </div>
+  <div class="u2-dig-card">
+    <div class="u2-dig-h">日报设置</div>
+    <div class="u2-dig-sub2">两步：定个时间，选一个群。绑好点「一键部署机器人」，之后就不用管了。</div>
+    <div class="u2-check"><i></i>开启每日群日报<span>每天09:00发前一天的日报</span></div>
+    <div class="u2-field">
+      <div class="u2-fnum">1</div>
+      <div class="u2-fbody">
+        <div class="u2-flab">每天几点发？</div>
+        <div class="u2-tinput">09:00<i>◷</i></div>
+        <div class="u2-fhint">发的是前一天的日报。点右上角「一键部署机器人」后，程序没开着也会按时发；没部署时只有程序开着才发。</div>
+      </div>
+    </div>
+    <div class="u2-field">
+      <div class="u2-fnum">2</div>
+      <div class="u2-fbody">
+        <div class="u2-flab">发到哪个飞书群？</div>
+        <div class="u2-platform"><span class="u2-plat on">飞书</span><span class="u2-plat">企业微信</span><span class="u2-plat">钉钉</span></div>
+        <div class="u2-frow"><div class="u2-winput">已绑定，要换就粘贴新的地址</div><span class="u2-unbind">解绑</span></div>
+        <div class="u2-fhint">怎么拿到飞书群机器人地址 ＋</div>
+      </div>
+    </div>
+    <div class="u2-deploybox"><b>一键部署机器人</b><p>自动验证群机器人能不能收到、保存设置，并装好每天定时的系统任务（之后程序不用开着）。群机器人的地址需要你先粘贴一次。</p></div>
+    <div class="u2-dbtns"><span class="u2-btn">只保存设置</span><span class="u2-btn">现在发一条测试日报</span></div>
+    <div class="u2-dfoot">今天已经看了52人，打了12个招呼，打招呼的人平均85.8分。日报内容只读本机的筛选结果：昨天看了多少人、打了多少招呼、高分候选人前5名、近7天趋势。</div>
+  </div>
+</div>
+</div>
+</div>
+      </div>
+      </div>
+      <div class="demo-progress" aria-hidden="true"><i></i></div>
+      <div class="demo-caption"><b id="demoTitle">工作台</b><span id="demoCaption">选岗位，点开始。</span></div>
+    </figure>
+  
+  </div>
+</section>
+<div class="page-end"><div class="wrap page-end-in"><span><b>想直接试试？</b>3天体验本机领取，默认只用免费通道。</span><a class="btn btn-p js-primary-dl" href="download.html">获取应用</a></div></div>
+</main>
+
+<footer>
+  <div class="wrap foot-in">
+    <span class="brand"><svg viewBox="0 0 64 64" style="width:16px;height:16px;display:inline;vertical-align:-3px" aria-hidden="true"><defs><linearGradient id="lgf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4f8cf0"/><stop offset="1" stop-color="#1f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(#lgf)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="#fff" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="#2f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg> BOSS智能筛选</span>
+    <div class="foot-links"><a href="features.html">功能</a><a href="demo.html">界面</a><a href="download.html">下载</a><a href="notice.html">使用须知</a><a href="faq.html">常见问题</a><a href="changelog.html">更新日志</a><a href="notice.html#privacy">隐私说明</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io/releases" target="_blank" rel="noopener">Releases</a><a href="https://github.com/QSCF6-live/QSCF6-live.github.io" target="_blank" rel="noopener">GitHub</a><a href="docs/newbie-guide.md">新手入门</a><a href="https://github.com/QSCF6-live/resume-screenshot-fields" target="_blank" rel="noopener">OCR 技能</a><a href="docs/mcp-server.md" target="_blank" rel="noopener">MCP 接入说明</a><a href="demo/">简历评分示例</a></div>
+    <span>© 2026 BOSS智能筛选 · v1.6.3</span>
+  </div>
+  <div class="foot-disclaimer">本工具为独立产品，与BOSS直聘官方无关联。默认可用WorkBuddy连接或智谱免费通道；付费AI/OCR服务需你自行填写Key并启用，可能产生第三方费用。平台规则禁止第三方工具做自动化操作，使用本工具导致的账号限流、冻结或封禁风险由使用者自行承担，详见「<a href="notice.html" style="color:inherit;text-decoration:underline;text-underline-offset:2px">使用须知</a>」。</div>
+</footer>
+<noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
+<script src="assets/site.js"></script>
+</body>
+</html>
