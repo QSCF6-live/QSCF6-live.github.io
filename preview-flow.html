@@ -2,9 +2,9 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>预览 · 滚动分镜 — BOSS智能筛选</title>
 <meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>预览 · 筛选流程 — BOSS智能筛选</title>
 <meta name="description" content="说清你要什么样的人，它先帮你看完简历、核对条件、写好招呼；每条结论都能点开看原话。支持macOS与Windows。">
 <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 </script>
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/cinema.css">
+<link rel="stylesheet" href="assets/flow.css">
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -240,145 +240,130 @@
   </div>
 </section>
 
-<section id="how" class="how how-cine">
+<section id="how" class="how how-flow">
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow">它是怎么筛的</span>
       <h2>从一堆简历，到值得聊的人</h2>
       <p>三步，都在你自己的电脑上完成；结论都能点开看原话。</p>
     </div>
-    <div class="cine" id="cine" data-act="0">
-      <div class="cine-pin" id="cinePin">
-        <div class="cine-card" id="cineCard" role="group" aria-label="筛选流程演示">
-          <div class="cine-top">
-            <span class="cine-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="cine-kicker">跟着张*走一遍</span>
-            <span class="cine-mock">界面示意</span>
-            <div class="cine-tabs" role="tablist" aria-label="筛选流程">
-              <span class="cine-thumb" id="cineThumb" aria-hidden="true"></span>
-              <button class="cine-tab on" type="button" role="tab" id="cine-tab-0" aria-selected="true" aria-controls="cine-panel-0" data-go="0"><span class="n">01</span>说清岗位</button>
-              <button class="cine-tab" type="button" role="tab" id="cine-tab-1" aria-selected="false" aria-controls="cine-panel-1" data-go="1"><span class="n">02</span>读完核对</button>
-              <button class="cine-tab" type="button" role="tab" id="cine-tab-2" aria-selected="false" aria-controls="cine-panel-2" data-go="2"><span class="n">03</span>只看值得聊的</button>
+    <div class="hw rv" id="hw">
+      <div class="hw-top">
+        <span class="hw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="hw-kicker">跟着张*走一遍</span>
+        <span class="hw-mock">界面示意</span>
+        <span class="hw-note"><i aria-hidden="true"></i>本机运行 · 随时可停</span>
+      </div>
+      <div class="hw-stage">
+        <article class="hw-col">
+          <div class="hw-copy">
+            <span class="hw-step">第一步</span>
+            <h3>说清你要招什么人</h3>
+            <p>岗位描述贴进来，拆成能改的判据；保存前先由你确认。</p>
+          </div>
+          <div class="hw-scene">
+            <div class="cs-grid" aria-hidden="true"></div>
+            <div class="cj-wrap" aria-hidden="true">
+              <div class="cj-sheet s2"></div>
+              <div class="cj-sheet s1"></div>
+              <div class="cj-card">
+                <div class="cj-head anim" style="--d:80ms">
+                  <span class="cj-ic">岗</span>
+                  <div class="cj-title"><b>大客户销售</b><small>成都 · 15–25K</small></div>
+                  <em>岗位描述</em>
+                </div>
+                <div class="cj-jd anim" style="--d:170ms">
+                  <p><i>1</i>本科及以上，3年以上大客户销售经验</p>
+                  <p><i>2</i>负责华东区企业客户开拓与回款</p>
+                </div>
+                <div class="cj-split anim" style="--d:250ms"><span></span><b>拆成判据</b><span></span></div>
+                <div class="cj-rules">
+                  <span class="anim" style="--d:320ms">3年以上经验<i>✓</i></span>
+                  <span class="anim" style="--d:380ms">本科及以上<i>✓</i></span>
+                  <span class="anim ac" style="--d:440ms">大客户销售经验<i>✓</i></span>
+                  <span class="anim mut" style="--d:500ms">薪资15–25K<i>?</i></span>
+                </div>
+                <div class="cj-gen anim" style="--d:560ms"><i></i>4条判据 · 可逐条修改</div>
+                <i class="cj-beam"></i>
+              </div>
             </div>
           </div>
-          <div class="cine-stage" id="cineStage">
-            <article class="cine-act on" id="cine-panel-0" role="tabpanel" aria-labelledby="cine-tab-0" data-act="0">
-              <div class="cine-copy" data-no="01">
-                <span class="cine-step anim" style="--d:60ms">第一步</span>
-                <h3 class="anim" style="--d:130ms">说清你要招什么人</h3>
-                <p class="anim" style="--d:210ms">岗位描述贴进来，自动拆成一条条能改的判断依据；保存前先由你确认。</p>
-              </div>
-              <div class="cine-scene">
-                <div class="cs-grid" aria-hidden="true"></div>
-                <div class="cj-wrap" aria-hidden="true">
-                  <div class="cj-sheet s2"></div>
-                  <div class="cj-sheet s1"></div>
-                  <div class="cj-card">
-                    <div class="cj-head anim" style="--d:120ms">
-                      <span class="cj-ic">岗</span>
-                      <div class="cj-title"><b>大客户销售</b><small>成都 · 15–25K</small></div>
-                      <em>岗位描述</em>
-                    </div>
-                    <div class="cj-jd anim" style="--d:230ms">
-                      <p><i>1</i>本科及以上，3年以上大客户销售经验</p>
-                      <p><i>2</i>负责华东区企业客户开拓与回款</p>
-                    </div>
-                    <div class="cj-split anim" style="--d:360ms"><span></span><b>拆成判据</b><span></span></div>
-                    <div class="cj-rules">
-                      <span class="anim" style="--d:460ms">3年以上经验<i>✓</i></span>
-                      <span class="anim" style="--d:530ms">本科及以上<i>✓</i></span>
-                      <span class="anim ac" style="--d:600ms">大客户销售经验<i>✓</i></span>
-                      <span class="anim mut" style="--d:670ms">薪资在15–25K<i>?</i></span>
-                    </div>
-                    <div class="cj-gen anim" style="--d:760ms"><i></i>4条判据 · 可逐条修改</div>
-                    <i class="cj-beam"></i>
-                  </div>
-                  <div class="cj-float anim" style="--d:860ms"><i>✓</i>保存前由你确认</div>
-                </div>
-              </div>
-            </article>
+        </article>
 
-            <article class="cine-act" id="cine-panel-1" role="tabpanel" aria-labelledby="cine-tab-1" data-act="1">
-              <div class="cine-copy" data-no="02">
-                <span class="cine-step anim" style="--d:60ms">第二步</span>
-                <h3 class="anim" style="--d:130ms">它先逐份读完、核对</h3>
-                <p class="anim" style="--d:210ms">工作年限、空档、学历由程序先算；每条结论都回到简历原句。</p>
-              </div>
-              <div class="cine-scene">
-                <div class="cs-grid" aria-hidden="true"></div>
-                <div class="cr-wrap" aria-hidden="true">
-                  <span class="cr-count anim" style="--d:140ms"><b>128</b>份 · 2分14秒</span>
-                  <div class="cr-stack">
-                    <div class="cr-sheet b3"></div>
-                    <div class="cr-sheet b2"></div>
-                    <div class="cr-sheet b1"></div>
-                    <div class="cr-card">
-                      <div class="cr-head anim" style="--d:200ms">
-                        <span class="cr-ava">张</span>
-                        <div><b>张*</b><small>大客户销售 · 8年</small></div>
-                        <em>附件简历</em>
-                      </div>
-                      <div class="cr-body anim" style="--d:290ms">
-                        <div class="cr-sec"><span>工作经历</span><i></i></div>
-                        <p class="cr-line1"><mark>2021.03–2024.08</mark> · 大客户销售</p>
-                        <p class="cr-quote">“负责华东区大客户销售，2023年回款1200万”</p>
-                        <div class="cr-sk w88"></div>
-                        <div class="cr-sk w62"></div>
-                        <div class="cr-sk w76"></div>
-                        <div class="cr-sk w44"></div>
-                      </div>
-                      <i class="cr-scan"></i>
-                    </div>
+        <article class="hw-col">
+          <div class="hw-copy">
+            <span class="hw-step">第二步</span>
+            <h3>它先逐份读完、核对</h3>
+            <p>年限、空档、学历由程序先算；每条结论都回到简历原句。</p>
+          </div>
+          <div class="hw-scene">
+            <div class="cs-grid" aria-hidden="true"></div>
+            <div class="cr-wrap" aria-hidden="true">
+              <span class="cr-count anim" style="--d:120ms"><b data-count="128">128</b>份 · 2分14秒</span>
+              <div class="cr-stack">
+                <div class="cr-sheet b3"></div>
+                <div class="cr-sheet b2"></div>
+                <div class="cr-sheet b1"></div>
+                <div class="cr-card">
+                  <div class="cr-head anim" style="--d:180ms">
+                    <span class="cr-ava">张</span>
+                    <div><b>张*</b><small>大客户销售 · 8年</small></div>
+                    <em>附件简历</em>
                   </div>
-                  <div class="cr-checks">
-                    <span class="anim ok" style="--d:520ms">年限 3年5个月<i>✓</i></span>
-                    <span class="anim ok" style="--d:610ms">空档 无异常<i>✓</i></span>
-                    <span class="anim ok" style="--d:700ms">学历 本科<i>✓</i></span>
+                  <div class="cr-body anim" style="--d:250ms">
+                    <div class="cr-sec"><span>工作经历</span><i></i></div>
+                    <p class="cr-line1"><mark>2021.03–2024.08</mark> · 大客户销售</p>
+                    <p class="cr-quote">“负责华东区大客户销售，2023年回款1200万”</p>
+                    <div class="cr-sk w88"></div>
+                    <div class="cr-sk w62"></div>
+                    <div class="cr-sk w76"></div>
                   </div>
+                  <i class="cr-scan"></i>
                 </div>
               </div>
-            </article>
+              <div class="cr-checks">
+                <span class="anim ok" style="--d:380ms">年限 3年5个月<i>✓</i></span>
+                <span class="anim ok" style="--d:440ms">空档 无异常<i>✓</i></span>
+                <span class="anim ok" style="--d:500ms">学历 本科<i>✓</i></span>
+              </div>
+            </div>
+          </div>
+        </article>
 
-            <article class="cine-act" id="cine-panel-2" role="tabpanel" aria-labelledby="cine-tab-2" data-act="2">
-              <div class="cine-copy" data-no="03">
-                <span class="cine-step anim" style="--d:60ms">第三步</span>
-                <h3 class="anim" style="--d:130ms">你只看值得聊的</h3>
-                <p class="anim" style="--d:210ms">通过的、待核实的、跳过的分清楚；打过招呼的人不会发第二次。</p>
+        <article class="hw-col">
+          <div class="hw-copy">
+            <span class="hw-step">第三步</span>
+            <h3>你只看值得聊的</h3>
+            <p>通过的、待核实的、跳过的分清楚；打过招呼的人不会再发第二次。</p>
+          </div>
+          <div class="hw-scene">
+            <div class="cs-grid" aria-hidden="true"></div>
+            <div class="cres-wrap" aria-hidden="true">
+              <div class="cres-cand anim" style="--d:170ms">
+                <span class="cc-ava">张</span>
+                <div><b>张*</b><small>匹配度86</small></div>
+                <em>通过</em>
               </div>
-              <div class="cine-scene">
-                <div class="cs-grid" aria-hidden="true"></div>
-                <div class="cres-wrap" aria-hidden="true">
-                  <div class="cres-cand anim" style="--d:260ms">
-                    <span class="cc-ava">张</span>
-                    <div><b>张*</b><small>匹配度 86 · 大客户销售</small></div>
-                    <em>通过</em>
-                  </div>
-                  <div class="cres-main anim" style="--d:120ms">
-                    <div class="cres-head"><span>本批结果</span><em>128份简历已看完</em></div>
-                    <div class="cres-nums">
-                      <div class="anim ok" style="--d:320ms"><b>42</b><span>通过</span></div>
-                      <div class="anim warn" style="--d:400ms"><b>11</b><span>待人工核实</span></div>
-                      <div class="anim no" style="--d:480ms"><b>75</b><span>淘汰</span></div>
-                    </div>
-                    <div class="cres-bar"><i class="a" style="--d:560ms"></i><i class="b" style="--d:640ms"></i><i class="c" style="--d:720ms"></i></div>
-                    <div class="cres-ev anim" style="--d:680ms"><span>通过</span><p>“<mark>2021.03–2024.08</mark> · 大客户销售”</p><em>简历原话</em></div>
-                  </div>
-                  <div class="cres-warn anim" style="--d:700ms">
-                    <div class="cw-main">
-                      <div class="cw-head"><i></i><span>待人工核实 · 李*</span><em>留给你</em></div>
-                      <b>两段时间对不上</b>
-                    </div>
-                    <div class="cw-actions"><span class="ok">通过</span><span class="no">淘汰</span></div>
-                  </div>
+              <div class="cres-main anim" style="--d:80ms">
+                <div class="cres-head"><span>本批结果</span><em>128份已看完</em></div>
+                <div class="cres-nums">
+                  <div class="anim ok" style="--d:220ms"><b data-count="42">42</b><span>通过</span></div>
+                  <div class="anim warn" style="--d:290ms"><b data-count="11">11</b><span>待人工核实</span></div>
+                  <div class="anim no" style="--d:360ms"><b data-count="75">75</b><span>淘汰</span></div>
                 </div>
+                <div class="cres-bar"><i class="a" style="--d:420ms"></i><i class="b" style="--d:490ms"></i><i class="c" style="--d:560ms"></i></div>
+                <div class="cres-ev anim" style="--d:520ms"><span>通过</span><p>“<mark>2021.03–2024.08</mark>”</p><em>简历原话</em></div>
               </div>
-            </article>
+              <div class="cres-warn anim" style="--d:580ms">
+                <div class="cw-main">
+                  <div class="cw-head"><i></i><span>待人工核实 · 李*</span><em>留给你</em></div>
+                  <b>两段时间对不上</b>
+                </div>
+                <div class="cw-actions"><span class="ok">通过</span><span class="no">淘汰</span></div>
+              </div>
+            </div>
           </div>
-          <div class="cine-foot">
-            <div class="cine-progress" id="cineProg" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
-            <span class="cine-hint" id="cineHint">滚轮一格，看下一幕</span>
-          </div>
-        </div>
+        </article>
       </div>
     </div>
   </div>
@@ -431,6 +416,5 @@
 </footer>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script src="assets/site.js"></script>
-<script src="assets/cinema.js"></script>
 </body>
 </html>
