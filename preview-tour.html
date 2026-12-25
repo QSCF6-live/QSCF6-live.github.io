@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="robots" content="noindex">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>预览 · 筛选流程 — BOSS智能筛选</title>
+<title>预览 · 产品演示 — BOSS智能筛选</title>
 <meta name="description" content="说清你要什么样的人，它先帮你看完简历、核对条件、写好招呼；每条结论都能点开看原话。支持macOS与Windows。">
 <meta name="theme-color" content="#fbfbfc" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0e1014" media="(prefers-color-scheme: dark)">
@@ -26,7 +26,7 @@
 </script>
 <link rel="icon" type="image/svg+xml" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%234f8cf0"/><stop offset="1" stop-color="%231f56d6"/></linearGradient></defs><rect width="64" height="64" rx="15" fill="url(%23g)"/><path d="M19 19h26l-8.5 9.5v9.5L26 44V28.5z" fill="white" opacity=".96"/><circle cx="45" cy="44" r="9" fill="#fff"/><path d="M41 44l3 3 5.5-6" stroke="%232f6bf0" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>'>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/flow.css">
+<link rel="stylesheet" href="assets/tour.css">
 </head>
 <body data-page="home">
 <a class="skip-link" href="#main">跳到主要内容</a>
@@ -240,130 +240,186 @@
   </div>
 </section>
 
-<section id="how" class="how how-flow">
+<section id="how" class="how how-tour">
   <div class="wrap">
     <div class="sec-head rv">
-      <span class="eyebrow">它是怎么筛的</span>
-      <h2>从一堆简历，到值得聊的人</h2>
-      <p>三步，都在你自己的电脑上完成；结论都能点开看原话。</p>
+      <span class="eyebrow">产品演示</span>
+      <h2><span class="tf-h2a">从扫码到出结果，</span><em class="tf-pill">看它跑一遍</em></h2>
+      <p>不用装别的客户端；扫码连上，说清条件，它先读完简历，把值得聊的留给你。</p>
     </div>
-    <div class="hw rv" id="hw">
-      <div class="hw-top">
-        <span class="hw-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-        <span class="hw-kicker">跟着张*走一遍</span>
-        <span class="hw-mock">界面示意</span>
-        <span class="hw-note"><i aria-hidden="true"></i>本机运行 · 随时可停</span>
+    <div class="tf rv" id="tf">
+      <div class="tf-top">
+        <span class="tf-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="tf-kicker">跟着张*跑一批</span>
+        <span class="tf-mock">界面示意</span>
+        <div class="tf-tabs" role="tablist" aria-label="演示章节">
+          <span class="tf-thumb" id="tfThumb" aria-hidden="true"></span>
+          <button class="tf-tab on" type="button" role="tab" id="tf-tab-0" aria-selected="true" aria-controls="tf-scene-0" data-go="0"><span class="n">01</span>扫码连接</button>
+          <button class="tf-tab" type="button" role="tab" id="tf-tab-1" aria-selected="false" aria-controls="tf-scene-1" data-go="1" tabindex="-1"><span class="n">02</span>改条件</button>
+          <button class="tf-tab" type="button" role="tab" id="tf-tab-2" aria-selected="false" aria-controls="tf-scene-2" data-go="2" tabindex="-1"><span class="n">03</span>看结果</button>
+        </div>
+        <button class="tf-replay" id="tfReplay" type="button" title="从头再播一遍"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5a7 7 0 1 1-6.4 4.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M5 3v6h6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>重播</span></button>
       </div>
-      <div class="hw-stage">
-        <article class="hw-col">
-          <div class="hw-copy">
-            <span class="hw-step">第一步</span>
-            <h3>说清你要招什么人</h3>
-            <p>岗位描述贴进来，拆成能改的判据；保存前先由你确认。</p>
-          </div>
-          <div class="hw-scene">
-            <div class="cs-grid" aria-hidden="true"></div>
-            <div class="cj-wrap" aria-hidden="true">
-              <div class="cj-sheet s2"></div>
-              <div class="cj-sheet s1"></div>
-              <div class="cj-card">
-                <div class="cj-head anim" style="--d:80ms">
-                  <span class="cj-ic">岗</span>
-                  <div class="cj-title"><b>大客户销售</b><small>成都 · 15–25K</small></div>
-                  <em>岗位描述</em>
-                </div>
-                <div class="cj-jd anim" style="--d:170ms">
-                  <p><i>1</i>本科及以上，3年以上大客户销售经验</p>
-                  <p><i>2</i>负责华东区企业客户开拓与回款</p>
-                </div>
-                <div class="cj-split anim" style="--d:250ms"><span></span><b>拆成判据</b><span></span></div>
-                <div class="cj-rules">
-                  <span class="anim" style="--d:320ms">3年以上经验<i>✓</i></span>
-                  <span class="anim" style="--d:380ms">本科及以上<i>✓</i></span>
-                  <span class="anim ac" style="--d:440ms">大客户销售经验<i>✓</i></span>
-                  <span class="anim mut" style="--d:500ms">薪资15–25K<i>?</i></span>
-                </div>
-                <div class="cj-gen anim" style="--d:560ms"><i></i>4条判据 · 可逐条修改</div>
-                <i class="cj-beam"></i>
-              </div>
-            </div>
-          </div>
-        </article>
 
-        <article class="hw-col">
-          <div class="hw-copy">
-            <span class="hw-step">第二步</span>
-            <h3>它先逐份读完、核对</h3>
-            <p>年限、空档、学历由程序先算；每条结论都回到简历原句。</p>
-          </div>
-          <div class="hw-scene">
-            <div class="cs-grid" aria-hidden="true"></div>
-            <div class="cr-wrap" aria-hidden="true">
-              <span class="cr-count anim" style="--d:120ms"><b data-count="128">128</b>份 · 2分14秒</span>
-              <div class="cr-stack">
-                <div class="cr-sheet b3"></div>
-                <div class="cr-sheet b2"></div>
-                <div class="cr-sheet b1"></div>
-                <div class="cr-card">
-                  <div class="cr-head anim" style="--d:180ms">
-                    <span class="cr-ava">张</span>
-                    <div><b>张*</b><small>大客户销售 · 8年</small></div>
-                    <em>附件简历</em>
-                  </div>
-                  <div class="cr-body anim" style="--d:250ms">
-                    <div class="cr-sec"><span>工作经历</span><i></i></div>
-                    <p class="cr-line1"><mark>2021.03–2024.08</mark> · 大客户销售</p>
-                    <p class="cr-quote">“负责华东区大客户销售，2023年回款1200万”</p>
-                    <div class="cr-sk w88"></div>
-                    <div class="cr-sk w62"></div>
-                    <div class="cr-sk w76"></div>
-                  </div>
-                  <i class="cr-scan"></i>
-                </div>
-              </div>
-              <div class="cr-checks">
-                <span class="anim ok" style="--d:380ms">年限 3年5个月<i>✓</i></span>
-                <span class="anim ok" style="--d:440ms">空档 无异常<i>✓</i></span>
-                <span class="anim ok" style="--d:500ms">学历 本科<i>✓</i></span>
-              </div>
-            </div>
-          </div>
-        </article>
+      <div class="tf-stage">
+        <div class="tf-track" id="tfTrack">
 
-        <article class="hw-col">
-          <div class="hw-copy">
-            <span class="hw-step">第三步</span>
-            <h3>你只看值得聊的</h3>
-            <p>通过的、待核实的、跳过的分清楚；打过招呼的人不会再发第二次。</p>
-          </div>
-          <div class="hw-scene">
-            <div class="cs-grid" aria-hidden="true"></div>
-            <div class="cres-wrap" aria-hidden="true">
-              <div class="cres-cand anim" style="--d:170ms">
-                <span class="cc-ava">张</span>
-                <div><b>张*</b><small>匹配度86</small></div>
-                <em>通过</em>
-              </div>
-              <div class="cres-main anim" style="--d:80ms">
-                <div class="cres-head"><span>本批结果</span><em>128份已看完</em></div>
-                <div class="cres-nums">
-                  <div class="anim ok" style="--d:220ms"><b data-count="42">42</b><span>通过</span></div>
-                  <div class="anim warn" style="--d:290ms"><b data-count="11">11</b><span>待人工核实</span></div>
-                  <div class="anim no" style="--d:360ms"><b data-count="75">75</b><span>淘汰</span></div>
+          <article class="tf-scene on" id="tf-scene-0" role="tabpanel" aria-labelledby="tf-tab-0" data-sc="0" aria-hidden="true" style="--cd:.35s;--rk:1.42s">
+            <div class="qr-grid">
+              <div class="qr-app">
+                <div class="qr-bar">
+                  <span class="qr-ic">筛</span>
+                  <b>AI通道</b>
+                  <span class="qr-sub">授权</span>
+                  <span class="qr-status">
+                    <em class="qr-state off o" style="--d:3.72s">未连接</em>
+                    <em class="qr-state on n" style="--d:3.85s"><i></i>WorkBuddy已连接</em>
+                  </span>
                 </div>
-                <div class="cres-bar"><i class="a" style="--d:420ms"></i><i class="b" style="--d:490ms"></i><i class="c" style="--d:560ms"></i></div>
-                <div class="cres-ev anim" style="--d:520ms"><span>通过</span><p>“<mark>2021.03–2024.08</mark>”</p><em>简历原话</em></div>
-              </div>
-              <div class="cres-warn anim" style="--d:580ms">
-                <div class="cw-main">
-                  <div class="cw-head"><i></i><span>待人工核实 · 李*</span><em>留给你</em></div>
-                  <b>两段时间对不上</b>
+                <div class="qr-panel">
+                  <div class="qr-start">
+                    <span class="qr-lgic" aria-hidden="true"><i></i><i></i><i></i></span>
+                    <b>默认用WorkBuddy连接</b>
+                    <p>不用装客户端，也不用另外注册；扫一下就能用。</p>
+                    <span class="qr-btn" data-cursor>微信扫码登录</span>
+                  </div>
+                  <div class="qr-scan">
+                    <div class="qr-box">
+                      <svg class="qr-code" viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/><rect x="9" y="0" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/><rect x="3" y="9" width="6" height="3"/><rect x="12" y="9" width="3" height="3"/><rect x="18" y="9" width="3" height="6"/><rect x="9" y="12" width="3" height="6"/><rect x="15" y="15" width="3" height="3"/><rect x="12" y="18" width="9" height="3"/></svg>
+                      <i class="qr-pulse" aria-hidden="true"></i>
+                    </div>
+                    <div class="qr-scopy">
+                      <b>用微信扫一扫</b>
+                      <ol>
+                        <li><i>1</i>打开微信“扫一扫”</li>
+                        <li><i>2</i>扫左边的二维码</li>
+                        <li><i>3</i>在手机上点确认</li>
+                      </ol>
+                      <span class="qr-safe"><i>✓</i>登录态只存本机，随时可删</span>
+                    </div>
+                  </div>
+                  <div class="qr-done">
+                    <span class="qr-ok" aria-hidden="true"><i>✓</i></span>
+                    <b>已连接WorkBuddy</b>
+                    <p>可直接开始筛；失败自动回落智谱免费glm。</p>
+                    <span class="qr-note">默认只用免费额度，付费通道不自动加入</span>
+                  </div>
                 </div>
-                <div class="cw-actions"><span class="ok">通过</span><span class="no">淘汰</span></div>
+                <div class="qr-foot"><span>登录态只存本机</span><span>不用装WorkBuddy客户端</span></div>
+              </div>
+
+              <div class="qr-side">
+                <div class="qr-phone">
+                  <span class="qr-notch" aria-hidden="true"></span>
+                  <div class="qr-ptop">扫一扫</div>
+                  <div class="qr-pview">
+                    <svg class="qr-mini" viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/><rect x="9" y="0" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/><rect x="3" y="9" width="6" height="3"/><rect x="12" y="9" width="3" height="3"/><rect x="18" y="9" width="3" height="6"/><rect x="9" y="12" width="3" height="6"/><rect x="15" y="15" width="3" height="3"/><rect x="12" y="18" width="9" height="3"/></svg>
+                    <i class="qr-scanline" aria-hidden="true"></i>
+                    <span class="qr-pdone n" style="--d:3.32s" aria-hidden="true">✓</span>
+                  </div>
+                  <div class="qr-pinfo">
+                    <div class="qr-pstates">
+                      <span class="qr-pstate wait o" style="--d:3.22s">对准电脑上的二维码</span>
+                      <span class="qr-pstate ok n" style="--d:3.36s">已确认，登录成功</span>
+                    </div>
+                    <span class="qr-pfoot">微信·扫一扫</span>
+                  </div>
+                </div>
+                <span class="qr-badge n" style="--d:3.88s"><i>✓</i>不用装客户端</span>
               </div>
             </div>
-          </div>
-        </article>
+            <svg class="tf-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.2 19.4 12l-6.5 1.4L9.8 20z"/></svg>
+            <i class="tf-ripple" aria-hidden="true"></i>
+          </article>
+
+          <article class="tf-scene" id="tf-scene-1" role="tabpanel" aria-labelledby="tf-tab-1" data-sc="1" aria-hidden="true" style="--cd:1.15s;--rk:2.2s">
+            <div class="rule-grid">
+              <div class="rule-chat">
+                <div class="rule-bar"><span class="rule-ic">AI</span><b>AI规则助手</b><em>大客户销售</em></div>
+                <div class="rule-user n" style="--d:.25s"><span>你</span><p>把学历门槛改成大专，再加一条「门店督导经验」</p></div>
+                <div class="rule-ai n" style="--d:.6s">
+                  <div class="rule-ai-head"><span class="rule-ava">AI</span><b>看懂了两处，确认后才会生效</b></div>
+                  <div class="rule-changes">
+                    <div class="rule-chg n" style="--d:.82s"><em>修改</em><span><del>本科及以上</del><i>→</i><b>大专及以上</b></span></div>
+                    <div class="rule-chg n" style="--d:.98s"><em class="add">新增</em><span><b>门店督导经验</b></span></div>
+                  </div>
+                  <div class="rule-actions n" style="--d:1.14s">
+                    <span class="rule-ok" data-cursor>
+                      <span class="lbl o" style="--d:2.22s">确认应用并保存</span>
+                      <span class="lbl n" style="--d:2.26s">已应用 ✓</span>
+                    </span>
+                    <span class="rule-cancel">先不改</span>
+                  </div>
+                </div>
+                <div class="rule-inline n" style="--d:2.45s"><i>✓</i>已写入岗位条件，判据第3版</div>
+              </div>
+
+              <div class="rule-panel">
+                <div class="rule-phead"><b>岗位与条件</b><span>筛选判据</span><span class="rule-ver"><em class="o" style="--d:2.42s">判据第2版</em><em class="n" style="--d:2.5s">判据第3版，已保存</em></span></div>
+                <div class="rule-list">
+                  <div class="rule-row"><i>✓</i><span>3年以上经验</span><em>硬门槛</em></div>
+                  <div class="rule-row swap-row"><i>✓</i><span class="rule-swap"><em class="o" style="--d:2.3s">本科及以上</em><em class="n" style="--d:2.32s">大专及以上</em></span><em>硬门槛</em></div>
+                  <div class="rule-row"><i>✓</i><span>大客户销售经验</span><em>加分项</em></div>
+                  <div class="rule-row mut"><i>?</i><span>薪资15–25K</span><em>参考</em></div>
+                  <div class="rule-slot">
+                    <div class="rule-row ghost o" style="--d:2.34s"><i>＋</i><span>新增一条判据</span><em>待确认</em></div>
+                    <div class="rule-row added n" style="--d:2.44s"><i>✓</i><span>门店督导经验</span><em>新增</em></div>
+                  </div>
+                </div>
+                <div class="rule-toast n" style="--d:2.62s"><i>✓</i>只改了你确认的这两处</div>
+              </div>
+            </div>
+            <svg class="tf-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.2 19.4 12l-6.5 1.4L9.8 20z"/></svg>
+            <i class="tf-ripple" aria-hidden="true"></i>
+          </article>
+
+          <article class="tf-scene" id="tf-scene-2" role="tabpanel" aria-labelledby="tf-tab-2" data-sc="2" aria-hidden="true" style="--cd:.9s;--rk:2.0s">
+            <div class="res-grid">
+              <div class="res-batch">
+                <div class="res-head"><b>本批结果</b><span>128份简历已看完</span></div>
+                <div class="res-nums">
+                  <div class="ok n" style="--d:.2s"><b>42</b><span>通过</span></div>
+                  <div class="warn n" style="--d:.3s"><b>11</b><span>待人工核实</span></div>
+                  <div class="no n" style="--d:.4s"><b>75</b><span>淘汰</span></div>
+                </div>
+                <div class="res-bar"><i class="a"></i><i class="b"></i><i class="c"></i></div>
+                <div class="res-list">
+                  <div class="res-row pass n" style="--d:.55s"><span class="ava">张</span><div><b>张*</b><small>匹配度86，大专及以上</small></div><em>通过</em><span class="res-view" data-cursor><span class="o" style="--d:2.0s">看原话</span><span class="n" style="--d:2.04s">已打开</span></span></div>
+                  <div class="res-row warn n" style="--d:.68s"><span class="ava">李</span><div><b>李*</b><small>两段时间对不上</small></div><em>待核实</em></div>
+                  <div class="res-row no n" style="--d:.81s"><span class="ava">王</span><div><b>王*</b><small>硬门槛未过</small></div><em>淘汰</em></div>
+                </div>
+              </div>
+
+              <div class="res-side">
+                <div class="res-empty o" style="--d:2.0s">
+                  <span class="res-empty-ic" aria-hidden="true">✓</span>
+                  <b>点开任意一条</b>
+                  <p>为什么通过、为什么没通过，都能回到简历原话。</p>
+                </div>
+                <div class="res-detail n" style="--d:2.16s">
+                  <div class="res-dhead"><b>为什么通过</b><em>系统已核对</em></div>
+                  <div class="res-dcand"><span class="ava">张</span><div><b>张*</b><small>大客户销售，8年</small></div><em>通过</em></div>
+                  <div class="res-quote"><span>简历原话</span><p>“<mark>2021.03–2024.08</mark> · 大客户销售”</p></div>
+                  <div class="res-checks">
+                    <span class="n" style="--d:2.32s"><i>✓</i>年限3年5个月</span>
+                    <span class="n" style="--d:2.42s"><i>✓</i>大专及以上</span>
+                    <span class="n" style="--d:2.52s"><i>✓</i>空档无异常</span>
+                  </div>
+                  <div class="res-okbar n" style="--d:2.66s"><i>✓</i>已记进台账，打过招呼不会发第二次</div>
+                </div>
+              </div>
+            </div>
+            <svg class="tf-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.2 19.4 12l-6.5 1.4L9.8 20z"/></svg>
+            <i class="tf-ripple" aria-hidden="true"></i>
+          </article>
+
+        </div>
+      </div>
+
+      <div class="tf-foot">
+        <div class="tf-prog" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i></div>
+        <span class="tf-cap" id="tfCap">扫码连接｜微信扫一扫就能连上</span>
+        <span class="tf-time" id="tfTime">约15秒</span>
       </div>
     </div>
   </div>
@@ -416,5 +472,6 @@
 </footer>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}</style></noscript>
 <script src="assets/site.js"></script>
+<script src="assets/tour.js"></script>
 </body>
 </html>
