@@ -1606,6 +1606,23 @@ body.modal-open{overflow:hidden}
   .ct-route span{display:none}
 }
 
+/* ---------- 信息架构调整：移动端底部常驻下载条 ---------- */
+.nav-cta{white-space:nowrap}
+.m-bar{display:none}
+@media (min-width:761px) and (max-width:920px){
+  .nav-r{gap:15px;font-size:13px}
+  .nav-cta{padding:7px 11px}
+}
+@media (max-width:760px){
+  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+  .m-bar{display:block;position:fixed;left:0;right:0;bottom:0;z-index:60;padding:8px 14px calc(8px + env(safe-area-inset-bottom));background:var(--navbg);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 26px -20px rgba(15,18,30,.4)}
+  .m-bar-in{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:560px;margin:0 auto}
+  .m-bar-in>span{font-size:11.5px;line-height:1.45;color:var(--tx2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .m-bar .btn{padding:10px 18px;font-size:14px;flex:none;white-space:nowrap}
+  .hero .meta{flex-direction:row;flex-wrap:wrap;gap:5px 12px;margin-top:13px;font-size:12px}
+  .hero .meta span+span{margin-left:0;padding-left:0;border-left:0}
+}
+
 
 </style>
 <noscript><style>.rv,.stg{opacity:1!important;transform:none!important;filter:none!important}
@@ -1624,12 +1641,12 @@ body.modal-open{overflow:hidden}
       BOSS智能筛选
     </a>
     <div class="nav-r" id="nav-links">
-      <a href="#capabilities">亮点</a>
       <a href="#demo">界面</a>
-      <a href="#flow">怎么用</a>
+      <a href="#capabilities">能力</a>
       <a href="#download">下载</a>
+      <a href="#notice">使用须知</a>
       <a href="#support">常见问题</a>
-      <a class="nav-cta" href="#download">获取应用</a>
+      <a class="nav-cta js-primary-dl" id="nav-cta" href="#download">获取应用</a>
     </div>
     <button class="nav-toggle" id="nav-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
   </div>
@@ -1638,11 +1655,11 @@ body.modal-open{overflow:hidden}
 <main id="main">
 <header class="hero">
   <div class="wrap hero-copy">
-    <span class="badge"><i></i>v1.6.3 · 昨日小助手 · 群日报多平台</span>
+    <span class="badge"><i></i>v1.6.3 · 本机运行</span>
     <h1>它先看一遍简历<br>你只看<em>值得看的</em></h1>
-    <p class="sub"><strong>装在你自己电脑上的招聘初筛助手。</strong>说清你要什么样的人，它先读完简历、核对条件，再把值得聊的留给你；每条结论都能点开看原话，次日还会用一句小助手观察告诉你卡在哪。</p>
+    <p class="sub"><strong>装在你自己电脑上的招聘初筛助手。</strong><br>说清你要招什么人，它先读完简历、核对条件，把值得聊的留给你。</p>
     <div class="cta-row">
-      <a class="btn btn-p" id="btn-primary" href="#download">下载macOS版</a>
+      <a class="btn btn-p js-primary-dl" id="btn-primary" href="#download">获取应用</a>
       <a class="btn btn-s" href="#demo">看真实界面</a>
     </div>
     <div class="meta"><span>本机领取3天体验</span><span>macOS / Windows</span><span>数据与密钥只存本机</span></div>
@@ -1781,214 +1798,6 @@ body.modal-open{overflow:hidden}
   </div>
 </header>
 
-<section id="capabilities">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>快，也要靠得住</h2><p>看简历最怕三件事：算错、说不清、拿不准还乱发。它都替你想到了。</p></div>
-    <div class="frow rv">
-      <article class="fcard">
-        <div class="fdemo fdate" aria-hidden="true">
-          <div class="fd-range"><span>2021.03</span><i></i><span>2024.08</span></div>
-          <div class="fd-eq"><b>3年5个月</b><span class="fd-ok">对得上</span></div>
-        </div>
-        <h3>数字不会算错</h3>
-        <p>工作年限、空档、学历，程序自己算；对不上就标出来，不让AI猜。</p>
-      </article>
-      <article class="fcard">
-        <div class="fdemo fquote" aria-hidden="true">
-          <span class="fd-tag">通过</span>
-          <p>“2021.03–2024.08 · 大客户销售”</p>
-          <span class="fd-link">简历原话</span>
-        </div>
-        <h3>每条结论都有原话</h3>
-        <p>为什么通过、为什么没通过，点开就回到简历原文，判定引用的原句直接标黄。</p>
-      </article>
-      <article class="fcard">
-        <div class="fdemo freview" aria-hidden="true">
-          <div class="fr-item"><span class="fr-dot warn"></span><span>两段工作时间对不上</span><b>待确认</b></div>
-          <div class="fr-item"><span class="fr-dot ok"></span><span>学历：本科</span><b>通过</b></div>
-        </div>
-        <h3>拿不准的，留给你</h3>
-        <p>信息对不上或证据不够时，它会标出来等你确认，不会自己乱判。</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="controls">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>每一笔用量、每一批结果、每个疑点，都看得见。</p></div>
-    <div class="ctrl-bento rv">
-      <article class="ctrl-tile span7">
-        <div class="ct-visual ct-quota">
-          <div class="ct-head"><span class="ct-title">今日用量</span><span class="ct-pill">12月24日 · 本机统计</span></div>
-          <div class="ct-quota-grid">
-            <div class="ct-qcard" style="--d:40ms">
-              <div class="ct-qlabel"><span>今日查看简历</span><b>12<span>/30</span></b></div>
-              <div class="ct-bar"><i style="width:40%"></i></div>
-              <div class="ct-foot"><span>今日实际处理</span><em class="ct-ok">用完即停</em></div>
-            </div>
-            <div class="ct-qcard" style="--d:140ms">
-              <div class="ct-qlabel"><span>今日打招呼</span><b>26<span>/60</span></b></div>
-              <div class="ct-bar"><i style="width:43%"></i></div>
-              <div class="ct-foot"><span>剩余34次</span><em class="ct-ok">到上限自动停</em></div>
-            </div>
-          </div>
-          <div class="ct-micro"><i class="ct-dot"></i>查看简历、打招呼、AI调用都记在本机 · <b>用完即停</b></div>
-        </div>
-        <div class="ct-cap"><h3>权益不白花</h3><p>用量看在眼里，到上限自动停。</p></div>
-      </article>
-      <article class="ctrl-tile span5">
-        <div class="ct-visual ct-ledger">
-          <div class="ct-head"><span class="ct-title">运行台账</span><span class="ct-pill">近7天</span></div>
-          <div class="ct-ledger-table">
-            <div class="ct-lrow head"><span>岗位</span><span>判定</span><span>招呼</span></div>
-            <div class="ct-lrow" style="--d:60ms"><span><i></i>GEO运营</span><span>412</span><b>56</b></div>
-            <div class="ct-lrow" style="--d:120ms"><span><i></i>前端工程师</span><span>286</span><b>4</b></div>
-            <div class="ct-lrow stop" style="--d:180ms"><span><i></i>中断</span><span>手动停止</span><b>45</b></div>
-          </div>
-          <div class="ct-ledger-foot">
-            <div class="ct-spark"><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:72%"></i></div>
-            <div class="ct-save"><b>8个批次已保存</b><span>中断也留档 · 可导出CSV</span></div>
-          </div>
-        </div>
-        <div class="ct-cap"><h3>每批都有账</h3><p>每批留着，复盘能回看。</p></div>
-      </article>
-      <article class="ctrl-tile span5">
-        <div class="ct-visual ct-signal">
-          <div class="ct-head"><span class="ct-title">信号质量</span><span class="ct-pill warn">3条待核实</span></div>
-          <div class="ct-srow" style="--d:40ms"><span class="ct-sic">!</span><div><b>在职时间重叠</b><span>两段经历重叠2个月</span></div><em>待核实</em></div>
-          <div class="ct-srow" style="--d:110ms"><span class="ct-sic">≈</span><div><b>同质化（疑似模板）</b><span>自我评价与同批高度相似</span></div><em>待核实</em></div>
-          <div class="ct-srow" style="--d:180ms"><span class="ct-sic">?</span><div><b>投递意图不符</b><span>期望岗位：内容运营</span></div><em>待核实</em></div>
-          <div class="ct-extra"><span>时间线冲突</span><span>同质化</span><span>技能错位</span><span>意图不符</span><span>站外引流</span></div>
-          <div class="ct-note"><i class="ct-dot blue"></i>只提示，不自动淘汰</div>
-        </div>
-        <div class="ct-cap"><h3>疑点先标给你</h3><p>拿不准的，不替你下结论。</p></div>
-      </article>
-      <article class="ctrl-tile span7">
-        <div class="ct-visual ct-local">
-          <div class="ct-head"><span class="ct-title">数据与隐私</span><span class="ct-pill">最小化发送</span></div>
-          <div class="ct-local-body">
-            <div class="ct-device">
-              <div class="ct-screen"><span></span><span></span><span></span><span></span></div>
-              <div class="ct-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
-              <b>本机</b>
-            </div>
-            <div class="ct-route"><span>只发本次所需</span><i></i><em></em></div>
-            <div class="ct-ai"><b>AI</b><span>判断摘要</span></div>
-          </div>
-          <div class="ct-chips">
-            <span>简历原文件<b>不出本机</b></span>
-            <span>API密钥<b>只存本机</b></span>
-            <span>云端账号<b>0个</b></span>
-            <span>扫码登录态<b>随时可删</b></span>
-          </div>
-        </div>
-        <div class="ct-cap"><h3>数据留在本机</h3><p>只把当次要判断的内容发出去。</p></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section id="more">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>还有这些，用过就知道</h2><p>新版本补上的能力，直接看图。</p></div>
-    <div class="moregrid rv">
-      <article class="morecard">
-        <div class="mv mv-jd">
-          <span class="mi">01</span>
-          <span class="mv-pill ok">试跑一致率 92%</span>
-          <div class="mv-jdflow">
-            <div class="mv-doc"><i></i><i></i><i></i><i></i><span>JD</span></div>
-            <span class="mv-arrow">→</span>
-            <div class="mv-rules">
-              <div class="mv-rule" style="--d:60ms"><div><b>硬门槛</b><em>30</em></div><i><u style="width:76%"></u></i></div>
-              <div class="mv-rule" style="--d:140ms"><div><b>加分项</b><em>12</em></div><i><u style="width:48%"></u></i></div>
-              <div class="mv-rule" style="--d:220ms"><div><b>参考项</b><em>5</em></div><i><u style="width:26%"></u></i></div>
-            </div>
-          </div>
-        </div>
-        <h3>岗位描述拆成判据</h3>
-        <p>贴JD自动拆，保存前先拿历史简历试跑。</p>
-      </article>
-      <article class="morecard">
-        <div class="mv mv-wx">
-          <span class="mi">02</span>
-          <div class="mv-phone">
-            <div class="mv-qr"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/><rect x="9" y="0" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/><rect x="3" y="9" width="6" height="3"/><rect x="12" y="9" width="3" height="3"/><rect x="18" y="9" width="3" height="6"/><rect x="9" y="12" width="3" height="6"/><rect x="15" y="15" width="3" height="3"/><rect x="12" y="18" width="9" height="3"/></svg></div>
-            <span class="mv-scan"></span>
-          </div>
-          <div class="mv-wxside">
-            <span class="mv-pill blue">微信扫码</span>
-            <div class="mv-conn"><i></i>已连接</div>
-            <div class="mv-mini">登录态只存本机</div>
-          </div>
-        </div>
-        <h3>WorkBuddy微信扫码</h3>
-        <p>不用装客户端，扫码就能登录。</p>
-      </article>
-      <article class="morecard">
-        <div class="mv mv-asst">
-          <span class="mi">03</span>
-          <div class="mv-asstcard">
-            <div class="mv-ah"><b>✦ 小助手 · 昨日观察</b><span>×</span></div>
-            <div class="mv-at">昨天筛了76人，0人打招呼</div>
-            <div class="mv-ac"><span>卡C1 76人</span><span>22人没写清</span></div>
-            <div class="mv-af"><b>去岗位条件 →</b><i>改不改你定</i></div>
-          </div>
-        </div>
-        <h3>昨日小助手</h3>
-        <p>筛完给一句诊断，只提醒不替你改条件。</p>
-      </article>
-      <article class="morecard">
-        <div class="mv mv-check">
-          <span class="mi">04</span>
-          <div class="mv-ccol">
-            <span class="mv-ctitle">筛前 · 对口径</span>
-            <div class="mv-crow"><i>✓</i>硬门槛</div>
-            <div class="mv-crow"><i>✓</i>加分项</div>
-          </div>
-          <span class="mv-arrow">→</span>
-          <div class="mv-ccol">
-            <span class="mv-ctitle blue">筛后 · 核实清单</span>
-            <div class="mv-crow"><i>?</i>面试确认</div>
-            <div class="mv-crow"><i>↺</i>回填结果</div>
-          </div>
-        </div>
-        <h3>招聘核对</h3>
-        <p>筛前定口径，筛后给面试核实清单。</p>
-      </article>
-      <article class="morecard">
-        <div class="mv mv-sched">
-          <span class="mi">05</span>
-          <div class="mv-clock"><b>09:00</b><span>每天</span></div>
-          <div class="mv-schedside">
-            <div class="mv-week"><i class="on">一</i><i class="on">二</i><i class="on">三</i><i class="on">四</i><i class="on">五</i><i>六</i><i>日</i></div>
-            <div class="mv-toggle"><span>错过补跑</span><b>开</b></div>
-          </div>
-        </div>
-        <h3>到点自动跑</h3>
-        <p>设好时间自动开始，错过会补跑。</p>
-      </article>
-      <article class="morecard">
-        <div class="mv mv-verify">
-          <span class="mi">06</span>
-          <div class="mv-resume">
-            <span class="mv-rh">简历原文</span>
-            <i class="l"></i><i class="l"></i>
-            <mark>负责TikTok账号从0到12万粉</mark>
-            <i class="l short"></i>
-            <span class="mv-checkb">✓ 原话回验</span>
-          </div>
-          <div class="mv-vtags"><span>JD体检</span><span>原文标黄</span><span>跟进进群日报</span></div>
-        </div>
-        <h3>JD体检 · 原文回验</h3>
-        <p>结论有原文支撑，跟进提醒进日报。</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 真实界面：v1.6.3 代码复刻三屏 ===== -->
 <section id="demo">
   <div class="wrap">
     <div class="sec-head rv"><h2>真实界面，点开看</h2><p>工作台、逐人明细、招聘日报。</p></div>
@@ -2219,6 +2028,254 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
+<section id="capabilities">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>快，也要靠得住</h2><p>看简历最怕三件事：算错、说不清、拿不准还乱发。它都替你想到了。</p></div>
+    <div class="frow rv">
+      <article class="fcard">
+        <div class="fdemo fdate" aria-hidden="true">
+          <div class="fd-range"><span>2021.03</span><i></i><span>2024.08</span></div>
+          <div class="fd-eq"><b>3年5个月</b><span class="fd-ok">对得上</span></div>
+        </div>
+        <h3>数字不会算错</h3>
+        <p>工作年限、空档、学历，程序自己算；对不上就标出来，不让AI猜。</p>
+      </article>
+      <article class="fcard">
+        <div class="fdemo fquote" aria-hidden="true">
+          <span class="fd-tag">通过</span>
+          <p>“2021.03–2024.08 · 大客户销售”</p>
+          <span class="fd-link">简历原话</span>
+        </div>
+        <h3>每条结论都有原话</h3>
+        <p>为什么通过、为什么没通过，点开就回到简历原文，判定引用的原句直接标黄。</p>
+      </article>
+      <article class="fcard">
+        <div class="fdemo freview" aria-hidden="true">
+          <div class="fr-item"><span class="fr-dot warn"></span><span>两段工作时间对不上</span><b>待确认</b></div>
+          <div class="fr-item"><span class="fr-dot ok"></span><span>学历：本科</span><b>通过</b></div>
+        </div>
+        <h3>拿不准的，留给你</h3>
+        <p>信息对不上或证据不够时，它会标出来等你确认，不会自己乱判。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>macOS / Windows · 3天体验本机直接领</p></div>
+    <div class="dl2 rv">
+      <div class="dl-pick">
+        <div class="dl-os">
+          <div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div>
+          <div class="dl-ver">v1.6.3 · 昨日小助手 · 群日报多平台</div>
+        </div>
+        <h3 id="dl-title">macOS</h3>
+        <div id="dl-body"></div>
+        <div class="dl-badges"><span>本机运行</span><span>无需注册</span><span>3天体验</span><span>默认免费AI通道</span></div>
+      </div>
+      <div class="dl-info">
+        <div class="dl-icard">
+          <span class="dl-iic">↗</span>
+          <div><b>首次打开</b><p>macOS右键→打开；Windows点「更多信息→仍要运行」。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">⌕</span>
+          <div><b>读简历OCR</b><p>macOS自带Vision；Windows可装离线扩展包，或填云端OCR密钥。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">✦</span>
+          <div><b>3天体验本机领</b><p>授权页点一下，免注册、免手机号、不用联网。</p></div>
+        </div>
+        <div class="dl-icard">
+          <span class="dl-iic">∞</span>
+          <div><b>默认只用免费额度</b><p>WorkBuddy连接→智谱免费GLM；付费通道需你主动填写启用。</p></div>
+        </div>
+      </div>
+      <div class="dl-riskbar"><span class="dl-risk-ic">!</span><span>平台不允许第三方工具自动操作，账号可能被限流或封禁；本工具只能降低风险，不能保证安全。</span><a href="#notice">看使用须知 →</a></div>
+    </div>
+    <div class="pair rv">
+      <span class="pair-ic">⇄</span>
+      <div><b>配套：招聘分析与面试工具包</b><p>把这个岗位到底要什么人写清楚，导出后直接导入。</p></div>
+      <a class="btn btn-s" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener">看看这个工具</a>
+    </div>
+  </div>
+</section>
+
+<section id="controls">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>账算得清，疑点留得下</h2><p>每一笔用量、每一批结果、每个疑点，都看得见。</p></div>
+    <div class="ctrl-bento rv">
+      <article class="ctrl-tile span7">
+        <div class="ct-visual ct-quota">
+          <div class="ct-head"><span class="ct-title">今日用量</span><span class="ct-pill">12月24日 · 本机统计</span></div>
+          <div class="ct-quota-grid">
+            <div class="ct-qcard" style="--d:40ms">
+              <div class="ct-qlabel"><span>今日查看简历</span><b>12<span>/30</span></b></div>
+              <div class="ct-bar"><i style="width:40%"></i></div>
+              <div class="ct-foot"><span>今日实际处理</span><em class="ct-ok">用完即停</em></div>
+            </div>
+            <div class="ct-qcard" style="--d:140ms">
+              <div class="ct-qlabel"><span>今日打招呼</span><b>26<span>/60</span></b></div>
+              <div class="ct-bar"><i style="width:43%"></i></div>
+              <div class="ct-foot"><span>剩余34次</span><em class="ct-ok">到上限自动停</em></div>
+            </div>
+          </div>
+          <div class="ct-micro"><i class="ct-dot"></i>查看简历、打招呼、AI调用都记在本机 · <b>用完即停</b></div>
+        </div>
+        <div class="ct-cap"><h3>权益不白花</h3><p>用量看在眼里，到上限自动停。</p></div>
+      </article>
+      <article class="ctrl-tile span5">
+        <div class="ct-visual ct-ledger">
+          <div class="ct-head"><span class="ct-title">运行台账</span><span class="ct-pill">近7天</span></div>
+          <div class="ct-ledger-table">
+            <div class="ct-lrow head"><span>岗位</span><span>判定</span><span>招呼</span></div>
+            <div class="ct-lrow" style="--d:60ms"><span><i></i>GEO运营</span><span>412</span><b>56</b></div>
+            <div class="ct-lrow" style="--d:120ms"><span><i></i>前端工程师</span><span>286</span><b>4</b></div>
+            <div class="ct-lrow stop" style="--d:180ms"><span><i></i>中断</span><span>手动停止</span><b>45</b></div>
+          </div>
+          <div class="ct-ledger-foot">
+            <div class="ct-spark"><i style="height:36%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:82%"></i><i style="height:58%"></i><i style="height:100%"></i><i style="height:72%"></i></div>
+            <div class="ct-save"><b>8个批次已保存</b><span>中断也留档 · 可导出CSV</span></div>
+          </div>
+        </div>
+        <div class="ct-cap"><h3>每批都有账</h3><p>每批留着，复盘能回看。</p></div>
+      </article>
+      <article class="ctrl-tile span5">
+        <div class="ct-visual ct-signal">
+          <div class="ct-head"><span class="ct-title">信号质量</span><span class="ct-pill warn">3条待核实</span></div>
+          <div class="ct-srow" style="--d:40ms"><span class="ct-sic">!</span><div><b>在职时间重叠</b><span>两段经历重叠2个月</span></div><em>待核实</em></div>
+          <div class="ct-srow" style="--d:110ms"><span class="ct-sic">≈</span><div><b>同质化（疑似模板）</b><span>自我评价与同批高度相似</span></div><em>待核实</em></div>
+          <div class="ct-srow" style="--d:180ms"><span class="ct-sic">?</span><div><b>投递意图不符</b><span>期望岗位：内容运营</span></div><em>待核实</em></div>
+          <div class="ct-extra"><span>时间线冲突</span><span>同质化</span><span>技能错位</span><span>意图不符</span><span>站外引流</span></div>
+          <div class="ct-note"><i class="ct-dot blue"></i>只提示，不自动淘汰</div>
+        </div>
+        <div class="ct-cap"><h3>疑点先标给你</h3><p>拿不准的，不替你下结论。</p></div>
+      </article>
+      <article class="ctrl-tile span7">
+        <div class="ct-visual ct-local">
+          <div class="ct-head"><span class="ct-title">数据与隐私</span><span class="ct-pill">最小化发送</span></div>
+          <div class="ct-local-body">
+            <div class="ct-device">
+              <div class="ct-screen"><span></span><span></span><span></span><span></span></div>
+              <div class="ct-lock"><svg viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
+              <b>本机</b>
+            </div>
+            <div class="ct-route"><span>只发本次所需</span><i></i><em></em></div>
+            <div class="ct-ai"><b>AI</b><span>判断摘要</span></div>
+          </div>
+          <div class="ct-chips">
+            <span>简历原文件<b>不出本机</b></span>
+            <span>API密钥<b>只存本机</b></span>
+            <span>云端账号<b>0个</b></span>
+            <span>扫码登录态<b>随时可删</b></span>
+          </div>
+        </div>
+        <div class="ct-cap"><h3>数据留在本机</h3><p>只把当次要判断的内容发出去。</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="more">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>还有这些，用过就知道</h2><p>新版本补上的能力，直接看图。</p></div>
+    <div class="moregrid rv">
+      <article class="morecard">
+        <div class="mv mv-jd">
+          <span class="mi">01</span>
+          <span class="mv-pill ok">试跑一致率 92%</span>
+          <div class="mv-jdflow">
+            <div class="mv-doc"><i></i><i></i><i></i><i></i><span>JD</span></div>
+            <span class="mv-arrow">→</span>
+            <div class="mv-rules">
+              <div class="mv-rule" style="--d:60ms"><div><b>硬门槛</b><em>30</em></div><i><u style="width:76%"></u></i></div>
+              <div class="mv-rule" style="--d:140ms"><div><b>加分项</b><em>12</em></div><i><u style="width:48%"></u></i></div>
+              <div class="mv-rule" style="--d:220ms"><div><b>参考项</b><em>5</em></div><i><u style="width:26%"></u></i></div>
+            </div>
+          </div>
+        </div>
+        <h3>岗位描述拆成判据</h3>
+        <p>贴JD自动拆，保存前先拿历史简历试跑。</p>
+      </article>
+      <article class="morecard">
+        <div class="mv mv-wx">
+          <span class="mi">02</span>
+          <div class="mv-phone">
+            <div class="mv-qr"><svg viewBox="0 0 21 21" aria-hidden="true"><rect x="0" y="0" width="7" height="7"/><rect x="14" y="0" width="7" height="7"/><rect x="0" y="14" width="7" height="7"/><rect x="9" y="0" width="3" height="3"/><rect x="9" y="6" width="3" height="3"/><rect x="3" y="9" width="6" height="3"/><rect x="12" y="9" width="3" height="3"/><rect x="18" y="9" width="3" height="6"/><rect x="9" y="12" width="3" height="6"/><rect x="15" y="15" width="3" height="3"/><rect x="12" y="18" width="9" height="3"/></svg></div>
+            <span class="mv-scan"></span>
+          </div>
+          <div class="mv-wxside">
+            <span class="mv-pill blue">微信扫码</span>
+            <div class="mv-conn"><i></i>已连接</div>
+            <div class="mv-mini">登录态只存本机</div>
+          </div>
+        </div>
+        <h3>WorkBuddy微信扫码</h3>
+        <p>不用装客户端，扫码就能登录。</p>
+      </article>
+      <article class="morecard">
+        <div class="mv mv-asst">
+          <span class="mi">03</span>
+          <div class="mv-asstcard">
+            <div class="mv-ah"><b>✦ 小助手 · 昨日观察</b><span>×</span></div>
+            <div class="mv-at">昨天筛了76人，0人打招呼</div>
+            <div class="mv-ac"><span>卡C1 76人</span><span>22人没写清</span></div>
+            <div class="mv-af"><b>去岗位条件 →</b><i>改不改你定</i></div>
+          </div>
+        </div>
+        <h3>昨日小助手</h3>
+        <p>筛完给一句诊断，只提醒不替你改条件。</p>
+      </article>
+      <article class="morecard">
+        <div class="mv mv-check">
+          <span class="mi">04</span>
+          <div class="mv-ccol">
+            <span class="mv-ctitle">筛前 · 对口径</span>
+            <div class="mv-crow"><i>✓</i>硬门槛</div>
+            <div class="mv-crow"><i>✓</i>加分项</div>
+          </div>
+          <span class="mv-arrow">→</span>
+          <div class="mv-ccol">
+            <span class="mv-ctitle blue">筛后 · 核实清单</span>
+            <div class="mv-crow"><i>?</i>面试确认</div>
+            <div class="mv-crow"><i>↺</i>回填结果</div>
+          </div>
+        </div>
+        <h3>招聘核对</h3>
+        <p>筛前定口径，筛后给面试核实清单。</p>
+      </article>
+      <article class="morecard">
+        <div class="mv mv-sched">
+          <span class="mi">05</span>
+          <div class="mv-clock"><b>09:00</b><span>每天</span></div>
+          <div class="mv-schedside">
+            <div class="mv-week"><i class="on">一</i><i class="on">二</i><i class="on">三</i><i class="on">四</i><i class="on">五</i><i>六</i><i>日</i></div>
+            <div class="mv-toggle"><span>错过补跑</span><b>开</b></div>
+          </div>
+        </div>
+        <h3>到点自动跑</h3>
+        <p>设好时间自动开始，错过会补跑。</p>
+      </article>
+      <article class="morecard">
+        <div class="mv mv-verify">
+          <span class="mi">06</span>
+          <div class="mv-resume">
+            <span class="mv-rh">简历原文</span>
+            <i class="l"></i><i class="l"></i>
+            <mark>负责TikTok账号从0到12万粉</mark>
+            <i class="l short"></i>
+            <span class="mv-checkb">✓ 原话回验</span>
+          </div>
+          <div class="mv-vtags"><span>JD体检</span><span>原文标黄</span><span>跟进进群日报</span></div>
+        </div>
+        <h3>JD体检 · 原文回验</h3>
+        <p>结论有原文支撑，跟进提醒进日报。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
 <section id="flow">
   <div class="wrap">
     <div class="sec-head rv"><h2>三步就能用上</h2><p>不用学，像跟同事交代工作一样。</p></div>
@@ -2284,47 +2341,6 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 
-<section id="download">
-  <div class="wrap">
-    <div class="sec-head"><h2>获取BOSS智能筛选</h2><p>macOS / Windows · 3天体验本机直接领</p></div>
-    <div class="dl2 rv">
-      <div class="dl-pick">
-        <div class="dl-os">
-          <div class="seg" id="seg" role="group" aria-label="选择下载平台"><span class="seg-thumb" id="seg-thumb" aria-hidden="true"></span><button id="seg-mac" class="on" aria-pressed="true" onclick="pick('mac')">macOS</button><button id="seg-win" aria-pressed="false" onclick="pick('win')">Windows</button></div>
-          <div class="dl-ver">v1.6.3 · 昨日小助手 · 群日报多平台</div>
-        </div>
-        <h3 id="dl-title">macOS</h3>
-        <div id="dl-body"></div>
-        <div class="dl-badges"><span>本机运行</span><span>无需注册</span><span>3天体验</span><span>默认免费AI通道</span></div>
-      </div>
-      <div class="dl-info">
-        <div class="dl-icard">
-          <span class="dl-iic">↗</span>
-          <div><b>首次打开</b><p>macOS右键→打开；Windows点「更多信息→仍要运行」。</p></div>
-        </div>
-        <div class="dl-icard">
-          <span class="dl-iic">⌕</span>
-          <div><b>读简历OCR</b><p>macOS自带Vision；Windows可装离线扩展包，或填云端OCR密钥。</p></div>
-        </div>
-        <div class="dl-icard">
-          <span class="dl-iic">✦</span>
-          <div><b>3天体验本机领</b><p>授权页点一下，免注册、免手机号、不用联网。</p></div>
-        </div>
-        <div class="dl-icard">
-          <span class="dl-iic">∞</span>
-          <div><b>默认只用免费额度</b><p>WorkBuddy连接→智谱免费GLM；付费通道需你主动填写启用。</p></div>
-        </div>
-      </div>
-      <div class="dl-riskbar"><span class="dl-risk-ic">!</span><span>平台不允许第三方工具自动操作，账号可能被限流或封禁；本工具只能降低风险，不能保证安全。</span><a href="#notice">看使用须知 →</a></div>
-    </div>
-    <div class="pair rv">
-      <span class="pair-ic">⇄</span>
-      <div><b>配套：招聘分析与面试工具包</b><p>把这个岗位到底要什么人写清楚，导出后直接导入。</p></div>
-      <a class="btn btn-s" href="https://qscf6-live.github.io/hire-insight-site/" target="_blank" rel="noopener">看看这个工具</a>
-    </div>
-  </div>
-</section>
-
 <section id="support">
   <div class="wrap">
     <div class="sec-head rv"><h2>还有问题？</h2></div>
@@ -2354,6 +2370,10 @@ body.modal-open{overflow:hidden}
   </div>
 </section>
 </main>
+
+<div class="m-bar" id="m-bar" role="region" aria-label="下载入口">
+  <div class="m-bar-in"><span>3天体验 · 本机领取</span><a class="btn btn-p js-primary-dl" id="m-cta" href="#download">获取应用</a></div>
+</div>
 
 <footer>
   <div class="wrap foot-in">
@@ -2451,14 +2471,26 @@ const FILES={
   mac:{label:'macOS',primary:{href:REL+'/BOSS.1.6.3-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版支持Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.6.3-universal-mac.zip',t:'下载ZIP备用包',sz:'185 MB'}},
   win:{label:'Windows',primary:{href:REL+'/BOSS.1.6.3-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
 };
-let os=/Windows/i.test(navigator.userAgent)?'win':'mac';
+const detectedOS=/Windows/i.test(navigator.userAgent)?'win':(/Macintosh/i.test(navigator.userAgent)?'mac':'');
+let os=detectedOS||'mac';
+function syncCTA(){
+  const direct=!!detectedOS;
+  [].slice.call(document.querySelectorAll('.js-primary-dl')).forEach(a=>{
+    a.setAttribute('href',direct?FILES[os].primary.href:'#download');
+    if(direct)a.setAttribute('download','');else a.removeAttribute('download');
+    if(a.id==='nav-cta')a.textContent=direct?'下载应用':'获取应用';
+    else if(a.id==='m-cta')a.textContent=direct?'免费试用3天':'获取应用';
+    else a.textContent=direct?FILES[os].primary.t:'获取应用';
+    a.setAttribute('aria-label',direct?FILES[os].primary.t:'获取应用');
+  });
+}
 function pick(o){if(o===os)return;os=o;const body=document.getElementById('dl-body');body.classList.add('sw');setTimeout(()=>{render();body.classList.remove('sw')},190);render()}
 function moveThumb(){const btn=document.getElementById(os==='win'?'seg-win':'seg-mac'),th=document.getElementById('seg-thumb');if(!btn||!th)return;th.style.width=btn.offsetWidth+'px';th.style.transform='translateX('+(btn.offsetLeft-3)+'px)'}
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
 function render(){
   document.getElementById('seg-mac').classList.toggle('on',os==='mac');document.getElementById('seg-win').classList.toggle('on',os==='win');
   document.getElementById('seg-mac').setAttribute('aria-pressed',os==='mac'?'true':'false');document.getElementById('seg-win').setAttribute('aria-pressed',os==='win'?'true':'false');
-  document.getElementById('dl-title').textContent=FILES[os].label;document.getElementById('btn-primary').textContent=(os==='mac'?'下载macOS版':'获取Windows版');
+  document.getElementById('dl-title').textContent=FILES[os].label;syncCTA();
   const p=FILES[os],body=document.getElementById('dl-body');
   const quark=QUARK_URL?`<a class="dl-quark" href="${esc(QUARK_URL)}" target="_blank" rel="noopener"><span>夸克网盘备用</span><span class="q-tag">备用</span></a>`:'';
   const alt=p.alt?`<a class="dl-alt" href="${esc(p.alt.href)}" download><span>${esc(p.alt.t)}</span><span>${esc(p.alt.sz)}</span></a>`:'';
@@ -2553,7 +2585,7 @@ render();window.addEventListener('resize',moveThumb);
   [].slice.call(document.querySelectorAll('.qa')).forEach(qa=>{const h=qa.querySelector('h3 button'),ans=qa.querySelector('.ans');if(!h||!ans)return;h.setAttribute('aria-expanded','false');function toggle(){const willOpen=!qa.classList.contains('open');if(openQA&&openQA!==qa)setOpen(openQA,false);setOpen(qa,willOpen);openQA=willOpen?qa:null}h.addEventListener('click',toggle)});
   window.addEventListener('resize',()=>{if(openQA)setOpen(openQA,true)});
 
-  const links=[].slice.call(document.querySelectorAll('.nav-r a[href^="#"]')),secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  const links=[].slice.call(document.querySelectorAll('.nav-r a:not(.nav-cta)[href^="#"]')),secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
   if(hasIO&&secs.length){const navIO=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))})},{rootMargin:'-45% 0px -50% 0px',threshold:0});secs.forEach(s=>navIO.observe(s))}
 
   (function(){
