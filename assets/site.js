@@ -114,8 +114,8 @@ render();window.addEventListener('resize',moveThumb);
     const io=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');[].slice.call(e.target.children).forEach(c=>c.classList.add('in'));io.unobserve(e.target)})},{threshold:0.12,rootMargin:'0px 0px -6% 0px'});
     [].slice.call(document.querySelectorAll('.rv')).concat(groups).forEach(el=>io.observe(el));
     const numIO=new IntersectionObserver(entries=>{entries.forEach(e=>{if(!e.isIntersecting)return;countUp(e.target);numIO.unobserve(e.target)})},{threshold:0.4});[].slice.call(document.querySelectorAll('[data-count]')).forEach(el=>numIO.observe(el));
-  }else{[].slice.call(document.querySelectorAll('.rv')).forEach(el=>el.classList.add('in'));[].slice.call(document.querySelectorAll('[data-count]')).forEach(el=>el.textContent=el.dataset.count)}
-  function countUp(el){const target=parseFloat(el.dataset.count)||0;if(reduce){el.textContent=target;return}const dur=900,t0=performance.now();function frame(t){const k=Math.min(1,(t-t0)/dur),e=k===1?1:1-Math.pow(2,-10*k);el.textContent=Math.round(target*e);if(k<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
+  }else{[].slice.call(document.querySelectorAll('.rv')).forEach(el=>el.classList.add('in'));[].slice.call(document.querySelectorAll('[data-count]')).forEach(el=>el.textContent=el.dataset.count+(el.dataset.suffix||''))}
+  function countUp(el){const target=parseFloat(el.dataset.count)||0,suf=el.dataset.suffix||'';if(reduce){el.textContent=target+suf;return}const dur=900,t0=performance.now();function frame(t){const k=Math.min(1,(t-t0)/dur),e=k===1?1:1-Math.pow(2,-10*k);el.textContent=Math.round(target*e)+suf;if(k<1)requestAnimationFrame(frame)}requestAnimationFrame(frame)}
 
   let openQA=null;
   function setOpen(qa,open){const h=qa.querySelector('h3 button'),ans=qa.querySelector('.ans');if(!h||!ans)return;qa.classList.toggle('open',open);h.setAttribute('aria-expanded',open?'true':'false');ans.style.maxHeight=open?(ans.scrollHeight+'px'):'0px'}
@@ -257,6 +257,88 @@ render();window.addEventListener('resize',moveThumb);
       },{threshold:0.12});
       io.observe(root);
     }else{running=true;loop()}
+  })();
+
+
+  /* 首页能力卡：工作年限按月滚动 */
+  (function(){
+    const els=[].slice.call(document.querySelectorAll('[data-months]'));
+    if(!els.length||reduce)return;
+    function fmt(m){const mo=Math.max(0,Math.round(m));return Math.floor(mo/12)+'年'+(mo%12)+'个月'}
+    function run(el){const to=parseInt(el.dataset.months,10)||0,t0=performance.now();function step(t){const k=Math.min(1,(t-t0)/760),e=1-Math.pow(1-k,3);el.textContent=fmt(to*e);if(k<1)requestAnimationFrame(step)}requestAnimationFrame(step)}
+    if(hasIO){const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;run(e.target);io.unobserve(e.target)}),{threshold:.5});els.forEach(el=>io.observe(el))}
+    else els.forEach(el=>el.textContent=fmt(parseInt(el.dataset.months,10)||0));
+  })();
+
+  /* 首页：三步筛简历横向故事滑块（自动播放，悬停/键盘聚焦暂停，支持触摸横滑） */
+  (function(){
+    const root=document.getElementById('howCard');
+    if(!root)return;
+    const tabs=[].slice.call(root.querySelectorAll('.how-tab'));
+    const track=document.getElementById('howTrack');
+    const thumb=document.getElementById('howThumb');
+    const stage=document.getElementById('howStage');
+    if(!tabs.length||!track||!stage)return;
+    const slides=[].slice.call(track.children);
+    let idx=0,timer=0,hover=false,kbdFocus=false,visible=!hasIO;
+
+    function fitThumb(){
+      const t=tabs[idx];if(!t||!thumb)return;
+      thumb.style.width=t.offsetWidth+'px';
+      thumb.style.transform='translateX('+t.offsetLeft+'px)';
+    }
+    function paint(i){
+      idx=(i+tabs.length)%tabs.length;
+      tabs.forEach((t,j)=>{const on=j===idx;t.classList.toggle('on',on);t.setAttribute('aria-selected',on?'true':'false')});
+      track.style.transform='translateX(-'+(idx*100)+'%)';
+      slides.forEach((s,j)=>{const on=j===idx;s.classList.toggle('on',on);s.setAttribute('aria-hidden',on?'false':'true')});
+      stage.setAttribute('aria-labelledby',tabs[idx].id);
+      fitThumb();
+    }
+    function stop(){if(timer){clearTimeout(timer);timer=0}root.classList.remove('playing')}
+    function start(){
+      stop();
+      if(reduce||document.hidden||!visible||hover||kbdFocus)return;
+      void root.offsetWidth;
+      root.classList.add('playing');
+      timer=setTimeout(function(){paint(idx+1);start()},5200);
+    }
+    function sync(){if(hover||kbdFocus)stop();else start()}
+    function jump(i){if(i===idx)return;paint(i);start()}
+
+    tabs.forEach(function(t,j){
+      t.addEventListener('click',function(){jump(j)});
+      t.addEventListener('keydown',function(e){
+        if(e.key!=='ArrowRight'&&e.key!=='ArrowLeft')return;
+        e.preventDefault();
+        const n=(j+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+        tabs[n].focus();jump(n);
+      });
+    });
+    root.addEventListener('mouseenter',function(){hover=true;sync()});
+    root.addEventListener('mouseleave',function(){hover=false;sync()});
+    root.addEventListener('focusin',function(e){if(e.target.matches&&e.target.matches(':focus-visible')){kbdFocus=true;sync()}});
+    root.addEventListener('focusout',function(e){if(root.contains(e.relatedTarget))return;kbdFocus=false;sync()});
+    document.addEventListener('visibilitychange',function(){if(document.hidden)stop();else sync()});
+    window.addEventListener('resize',fitThumb);
+
+    let tx=0,ty=0;
+    stage.addEventListener('touchstart',function(e){if(e.touches.length!==1)return;tx=e.touches[0].clientX;ty=e.touches[0].clientY},{passive:true});
+    stage.addEventListener('touchend',function(e){
+      if(!tx)return;
+      const t=e.changedTouches[0],dx=t.clientX-tx,dy=t.clientY-ty;tx=0;
+      if(Math.abs(dx)>42&&Math.abs(dx)>Math.abs(dy)*1.4){paint(idx+(dx<0?1:-1));start()}
+    },{passive:true});
+
+    if(hasIO){
+      const vio=new IntersectionObserver(function(es){
+        es.forEach(function(e){visible=e.isIntersecting;sync()});
+      },{threshold:.35});
+      vio.observe(root);
+    }
+    paint(0);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitThumb);
+    if(visible)start();
   })();
 
   const toast=document.getElementById('toast');let toastTimer;
