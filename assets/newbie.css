@@ -173,6 +173,21 @@
 
 /* ───────── 安装与体验速查 ───────── */
 #newbie-extra{padding:8px 0 14px}
+.nb-dl{display:flex;align-items:center;justify-content:space-between;gap:14px 20px;flex-wrap:wrap;max-width:1080px;margin:0 auto 12px;padding:15px 18px;background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--sh-sm)}
+.nb-dl-copy{min-width:0;flex:1 1 240px}
+.nb-dl-copy b{display:block;font-size:15px;letter-spacing:-.01em;line-height:1.4}
+.nb-dl-copy span{display:block;font-size:11.5px;color:var(--tx3);margin-top:3px;line-height:1.55}
+.nb-dl-btns{display:flex;align-items:center;gap:8px;flex:0 0 auto}
+.nb-dlbtn{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 14px 0 12px;border-radius:11px;border:1px solid transparent;font-size:12px;font-weight:600;white-space:nowrap;transition:transform .16s,opacity .16s,background .16s,border-color .16s}
+.nb-dlbtn svg{width:17px;height:17px;flex:none;fill:currentColor}
+.nb-dlbtn>span{display:flex;flex-direction:column;line-height:1.25;text-align:left}
+.nb-dlbtn b{font-size:12px;font-weight:600}
+.nb-dlbtn small{font-size:9.5px;font-weight:500;opacity:.78;margin-top:1px}
+.nb-dlbtn.win{background:var(--ac);color:#fff;box-shadow:0 10px 20px -13px rgba(47,107,240,.9)}
+.nb-dlbtn.win:hover{background:var(--ac-deep);transform:translateY(-1px)}
+.nb-dlbtn.mac{background:var(--panel);border-color:var(--line2);color:var(--tx)}
+.nb-dlbtn.mac:hover{border-color:var(--line3);background:var(--tipsbg);transform:translateY(-1px)}
+
 .nb-extra{padding:8px 0 14px}
 .nb-tips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:1080px;margin:0 auto}
 .nb-tip{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px 13px;display:grid;grid-template-columns:29px 1fr;gap:3px 9px;align-items:center;box-shadow:var(--sh-sm);min-width:0}
@@ -300,6 +315,15 @@
 
   #newbie-extra{padding:6px 0 10px}
   .nb-extra{padding:6px 0 10px}
+  .nb-dl{padding:13px 13px 12px;border-radius:16px;gap:10px;margin-bottom:9px}
+  .nb-dl-copy{flex-basis:100%}
+  .nb-dl-copy b{font-size:13.5px}
+  .nb-dl-copy span{font-size:10.5px}
+  .nb-dl-btns{width:100%;gap:7px}
+  .nb-dlbtn{flex:1 1 0;min-width:0;height:44px;padding:0 9px;gap:6px;border-radius:10px}
+  .nb-dlbtn svg{width:15px;height:15px}
+  .nb-dlbtn b{font-size:11px}
+  .nb-dlbtn small{font-size:8.5px}
   .nb-tips{grid-template-columns:1fr;gap:8px}
   .nb-tip{padding:10px 11px}
   .nb-tip>b{font-size:11.5px}
@@ -318,7 +342,7 @@
 /* 暗色细节 */
 @media (prefers-color-scheme:dark){
   .newbie-page{--nbi:#8fb5ff}
-  .nb-app,.nb-panel,.nb-tip{box-shadow:0 22px 48px -30px rgba(0,0,0,.7),var(--sh-sm)}
+  .nb-app,.nb-panel,.nb-tip,.nb-dl{box-shadow:0 22px 48px -30px rgba(0,0,0,.7),var(--sh-sm)}
   .nb-qrbox{box-shadow:0 12px 26px -18px rgba(0,0,0,.8)}
   .nb-qrcheck{color:#fff}
   .nb-save>em,.nb-tag.okn,.nb-step>em.ok{color:var(--oktx)}
