@@ -176,4 +176,3 @@
 ## 扩展（可选）
 
 - [MCP 接入说明](docs/mcp-server.md)：把本机台账检索（`search_candidates`）与简历评分（`evaluate_resume`）接进支持 MCP 的客户端（如 Claude Desktop）。只读，不上传数据。
-- [resume-screenshot-fields](https://github.com/QSCF6-live/resume-screenshot-fields)：简历截图字段识别技能（OCR，macOS Vision 协调 PP-OCR 兜底）。
