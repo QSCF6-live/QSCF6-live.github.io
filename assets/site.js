@@ -1,9 +1,9 @@
-const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.4';
+const REL='https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.6';
 /* 夸克网盘备用下载：拿到分享链接后填在这里（例如 https://pan.quark.cn/s/xxxx），留空则官网不显示该入口 */
-const QUARK_URL='https://pan.quark.cn/s/bd54b9db93df';
+const QUARK_URL='https://pan.quark.cn/s/035903a33a6f';
 const FILES={
-  mac:{label:'macOS',primary:{href:REL+'/BOSS.1.6.4-universal.dmg',t:'下载macOS版',d:'拖拽安装 · 通用版支持Apple芯片与Intel',sz:'191 MB'},alt:{href:REL+'/BOSS.1.6.4-universal-mac.zip',t:'下载ZIP备用包',sz:'185 MB'}},
-  win:{label:'Windows',primary:{href:REL+'/BOSS.1.6.4-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置',sz:'94 MB'},ocr:{href:REL+'/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
+  mac:{label:'macOS',primary:{href:REL+'/Hermo.1.6.6-universal-mac.zip',t:'下载macOS版',d:'通用压缩包 · 支持Apple芯片与Intel',sz:'188 MB'}},
+  win:{label:'Windows',primary:{href:REL+'/Hermo.1.6.6-win64.exe',t:'下载Windows版',d:'安装向导 · 可自选安装位置',sz:'93 MB'},ocr:{href:'https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.4/BOSS-OCR-Extension-1.0.0-win64.exe',sz:'61 MB'}}
 };
 const detectedOS=/Windows/i.test(navigator.userAgent)?'win':(/Macintosh/i.test(navigator.userAgent)?'mac':'');
 let os=detectedOS||'mac';

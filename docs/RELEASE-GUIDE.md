@@ -60,7 +60,7 @@ node release.js 1.5.3 \
 
 ## 3. GitHub 资产命名规则（坑）
 
-GitHub 剥离资产名中的中文字符：`BOSS智能筛选-1.0.0-arm64.dmg` 会变成 `BOSS.-1.0.0-arm64.dmg`。release.sh 已统一用 `BOSS.<版本>...` 作为上传名，页面链接与之一致，无需手工处理。
+GitHub 剥离资产名中的中文字符：`赫墨智能筛选-1.0.0-arm64.dmg` 会变成 `BOSS.-1.0.0-arm64.dmg`。release.sh 已统一用 `BOSS.<版本>...` 作为上传名，页面链接与之一致，无需手工处理。
 
 ## 4. 验证清单
 

@@ -1,4 +1,4 @@
-# BOSS智能筛选
+# 赫墨智能筛选
 
 一个装在自己电脑上的招聘筛选助手：读你的 BOSS 直聘简历，按你写的岗位要求逐份判断，给出「建议打招呼 / 不合适 / 要人工看看」和理由。条件可解释、数字可核对、过程可追溯。
 
@@ -65,16 +65,32 @@
 
 | 平台 | 安装包 | 说明 |
 |---|---|---|
-| macOS | [通用 DMG](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.4/BOSS.1.6.4-universal.dmg) · [ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.4/BOSS.1.6.4-universal-mac.zip) | 拖拽安装，通用版同时支持 Apple 芯片（M 系列）与 Intel；首次启动自动创建桌面快捷方式 |
-| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.4/BOSS.1.6.4-win64.exe) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
+| macOS | [通用 ZIP](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.6/Hermo.1.6.6-universal-mac.zip) · [夸克网盘](https://pan.quark.cn/s/035903a33a6f) | 解压后拖入「应用程序」；通用版同时支持 Apple 芯片（M 系列）与 Intel；首次打开需右键选择「打开」 |
+| Windows | [EXE](https://github.com/QSCF6-live/QSCF6-live.github.io/releases/download/v1.6.6/Hermo.1.6.6-win64.exe) · [夸克网盘](https://pan.quark.cn/s/035903a33a6f) | 中文安装向导，可自选安装位置并创建桌面快捷方式；64 位，支持 Windows 10 / 11 |
 
 > **首次打开**：应用未做付费签名。macOS 若提示「无法打开 / 已损坏」，请对图标**右键 → 打开**，或在「系统设置 → 隐私与安全性」点「仍要打开」；Windows 如遇 SmartScreen，点「更多信息 → 仍要运行」。
 
-最新版本：**v1.6.4 下班自动收尾 · 岗位数据包**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
+最新版本：**v1.6.6 品牌升级 · 更名赫墨智能筛选**。完整发布信息见 [Releases](https://github.com/QSCF6-live/QSCF6-live.github.io/releases)。
 
 ## 最近更新
 
 <!-- LATEST_RELEASE:START -->
+### v1.6.6 — 2026-12-29
+
+#### 新增
+- 品牌升级：产品更名为「赫墨智能筛选」，程序界面、安装包和官网统一启用新名字。
+
+#### 修复
+- WorkBuddy扫码登录改为独立登录窗口：右下角有「关闭并返回」按钮，按 Esc 也能关闭，关掉登录窗口不会再把主程序一起关掉；登录成功后自动回到设置页。
+- 恢复本地离线OCR入口与权限，本机免费优先的读简历方式可以正常使用。
+
+#### 调整
+- 安装包名称改为「Hermo智能筛选-1.6.6-Windows.exe」和「Hermo智能筛选-1.6.6-macOS.zip」；数据目录、授权码和旧台账保持兼容，覆盖安装不会丢数据。
+- macOS 版提供 Intel 与 Apple 芯片通用 zip 包；首次打开若遇系统提示，右键选择「打开」即可。
+
+#### 移除
+- 无。
+
 ### v1.6.4 — 2026-12-28
 
 #### 新增

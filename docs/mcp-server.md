@@ -1,4 +1,4 @@
-# BOSS智能筛选 · MCP Server
+# 赫墨智能筛选 · MCP Server
 
 给外部 AI 宿主（Claude Desktop、Cursor、DSH 等支持 MCP 的客户端）用的**只读** MCP Server。
 零依赖：MCP 的 stdio 传输就是「一行一条 JSON-RPC 2.0 消息」，用 Node 标准库实现。

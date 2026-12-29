@@ -341,7 +341,7 @@ function patchIndex(relInfo) {
       (m, a, b) => a + VER + ' · ' + suffixHtml + b);
     html = html.replace(/(<div class="dl-ver">v)\d+\.\d+\.\d+ · [^<]*(<\/div>)/,
       (m, a, b) => a + VER + ' · ' + suffixHtml + b);
-    html = html.replace(/(© \d{4} BOSS智能筛选 · v)[\d.]+/, (m, a) => a + VER);
+    html = html.replace(/(© \d{4} 赫墨智能筛选 · v)[\d.]+/, (m, a) => a + VER);
     if (name === 'changelog.html') {
       if (!html.includes('<span class="version">v' + VER + '</span>')) {
         const first = /([ \t]*)<h3><span class="version">v/.exec(html);
